@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>数学证明能力实测 · 知序</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15233b;--muted:#56677c;--line:#dde4ef;--q:#5644c5;--d:#006e72}
+body{margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1140px,93%);margin:auto}
+header{background:#121f3c;color:white;border-bottom:4px solid #938aff}
+header>div{padding:29px 0 34px}
+nav,.line,.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{font-size:13px;color:#bbcae2;letter-spacing:.5px}
+nav b{color:#e5e7ff;letter-spacing:1.3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.1vw,39px);letter-spacing:1px;margin:16px 0 4px}
+header p{color:#d9e1f0;font-size:16px}
+main{padding:24px 0 44px}
+small,.muted{color:var(--muted);font-size:13px}
+h2{font-size:21px}
+h3{font-size:17px}
+section{margin:24px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article,.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow-wrap:anywhere;padding:21px 23px}
+.q{--accent:var(--q);--pale:#f1efff}
+.d{--accent:var(--d);--pale:#e5f6f4}
+.tag{font-size:12px;border-radius:7px;padding:4px 10px;background:var(--pale,#edf1f8);color:var(--accent,var(--muted))}
+h3 i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin:0 9px 2px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;margin:16px 0;gap:8px}
+.metrics strong{display:block;font-size:clamp(21px,2.2vw,31px);letter-spacing:-.6px;color:var(--accent)}
+.tip{font-size:14px;background:#eef2fa;padding:14px 18px;margin-top:14px;border-radius:10px}
+.heading{margin:26px 0 13px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th{color:var(--muted);font-size:13px;font-weight:500}
+td,th{padding:9px 10px;white-space:nowrap}
+td{border-top:1px solid #e9edf4}
+tr:last-child td{padding-bottom:4px}
+.compare{padding:10px 14px 14px;overflow:auto}
+.graph{display:flex;align-items:center;gap:8px;min-width:128px}
+.graph div{height:8px;background:#eef1f6;flex:auto;border-radius:6px;overflow:hidden}
+.graph i{display:block;width:var(--width);height:100%;background:var(--accent);border-radius:6px}
+.graph span{width:57px;text-align:right;font-weight:600;color:var(--accent)}
+.toggle{display:flex;gap:5px;border-radius:9px;background:#e9edf6;padding:4px}
+button{font:inherit;cursor:pointer;border:0;font-size:14px;color:var(--muted);border-radius:7px;padding:5px 13px;background:transparent}
+button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #20335720;font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:12px}
+.tabs button{padding:11px 3px;border:1px solid var(--line);background:white}
+.tabs .active{color:#fff;background:#23385d;border-color:#23385d}
+button:hover,summary:hover{text-decoration:underline}
+button:focus-visible,summary:focus-visible{outline:3px solid #906dea}
+.note{font-size:14px;margin:11px 0 0}
+.detail h3{margin:0 0 7px}
+.detail .pair{margin-top:12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:14px;margin-top:14px}
+.checks span{display:flex;align-items:baseline;gap:8px}
+.checks b{font-weight:500;color:#586ca3}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+summary{cursor:pointer;color:#29497f;font-weight:600;font-size:14px}
+pre{font:14px/1.86 "Microsoft YaHei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fc;border-radius:10px;padding:13px;margin:12px 0 0;word-break:break-word}
+label{font-size:14px;cursor:pointer}
+input{accent-color:var(--q);vertical-align:middle}
+a{color:#334aa8}
+footer{margin-top:22px;font-size:13px;color:var(--muted)}
+footer p{margin-bottom:8px}
+@media(max-width:780px){.pair,.checks{grid-template-columns:1fr}.pair{gap:12px}.tabs{grid-template-columns:repeat(3,1fr)}.metrics strong{font-size:23px}.metrics small{font-size:12px}article,.card{padding:15px}.compare{padding:6px}.graph{min-width:83px}.graph span{width:50px}td,th{padding:8px 5px}h3{font-size:16px}.tag{font-size:11px}.line{gap:5px}}
+@media print{.detail[hidden]{display:block}.tabs,.toggle,label{display:none}header{background:#fff;color:#142138}header p,nav b,nav{color:#142138}.detail{break-before:page}.pair{grid-template-columns:1fr}.note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<nav><b>知序　/　数学证明智能体</b><span>第 2.1.04 步　·　2026 年 12 月 16 日</span></nav>
+<h1>数学证明能力实测</h1>
+<p>$intro</p>
+</div></header>
+<main>
+<div class="pair">$overview</div>
+<div class="tip">$finding</div>
+<section>
+<div class="heading"><h2>同一道题的两份回答</h2>
+<div class="toggle" aria-label="比较指标"><button class="active" data-metric="0" aria-pressed="true">耗时</button><button data-metric="1" aria-pressed="false">估算费用</button><button data-metric="2" aria-pressed="false">总用量</button></div>
+</div>
+<div class="card compare">$tables</div>
+<p class="note muted">每组条形共用同一刻度。计时从发出请求前到本次请求结束。* 表示输出被截断，中位耗时仅统计完整回答。</p>
+</section>
+<section>
+<div class="heading"><h2>逐题核验</h2><label><input type="checkbox" id="show"> 同时展开两份回答</label></div>
+<div class="tabs" aria-label="选择题目">$buttons</div>
+$cases
+</section>
+<section class="card"><h3>如何解读本次结果</h3>
+$method
+<details><summary>查看每道题共用的系统指令</summary><pre>$system</pre></details>
+</section>
+<footer>费用根据 <a href="https://platform.qianwenai.com/docs/developer-guides/getting-started/pricing">千问官方计费说明</a> 与 <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 官方分时价格</a> 估算。最终扣费以实际账单为准。此离线报告不会向模型发送请求。</footer>
+</main>
+<script>
+function switchGroup(group,items){
+const buttons=Array.from(document.querySelectorAll(group+' button'));
+const panels=Array.from(document.querySelectorAll(items));
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+ buttons.forEach((v,j)=>{v.classList.toggle('active',i===j);v.setAttribute('aria-pressed',i===j?'true':'false')});
+ panels.forEach((p,j)=>p.hidden=(i!==j));
+}));
+}
+switchGroup('.toggle','.compare table');
+switchGroup('.tabs','.detail');
+document.querySelector('#show').addEventListener('change',e=>document.querySelectorAll('details.answer').forEach(d=>d.open=e.target.checked));
+</script>
+</body>
+</html>

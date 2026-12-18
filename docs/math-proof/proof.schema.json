@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "数学证明智能体 proof/1 设计消息",
+  "oneOf": [
+    {"$ref":"#/$defs/task"},
+    {"$ref":"#/$defs/request"},
+    {"$ref":"#/$defs/binding"},
+    {"$ref":"#/$defs/packet"},
+    {"$ref":"#/$defs/draft"},
+    {"$ref":"#/$defs/report"},
+    {"$ref":"#/$defs/receipt"},
+    {"$ref":"#/$defs/hint"},
+    {"$ref":"#/$defs/closed"}
+  ],
+  "$defs": {
+    "id": {"type":"string","pattern":"^[a-zA-Z0-9_-]{1,64}$"},
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","request_id"],
+      "properties": {"v":{"const":"proof/1"},"request_id":{"$ref":"#/$defs/id"}}
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id","receiver","task_type","input","context","route"],
+      "properties": {
+        "task_id": {"$ref":"#/$defs/id"},
+        "receiver": {"const":"Math_Proof_Agent"},
+        "task_type": {"enum":["debug","collaborate"]},
+        "input": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["topic","student_id"],
+          "properties": {"topic":{"type":"string","minLength":1,"maxLength":200,"pattern":"\\S"},"student_id":{"type":"null"}}
+        },
+        "route": {"type":"array","minItems":0,"maxItems":0,"items":{"$ref":"#/$defs/id"}}
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "request_id",
+        "task_id",
+        "matter_id",
+        "course",
+        "material",
+        "version",
+        "revision",
+        "topic",
+        "purpose",
+        "audience",
+        "stage",
+        "node",
+        "level",
+        "providers"
+      ],
+      "properties": {
+        "v": {"const":"proof/1"},
+        "kind": {"const":"binding"},
+        "request_id": {"$ref":"#/$defs/id"},
+        "task_id": {"$ref":"#/$defs/id"},
+        "matter_id": {"$ref":"#/$defs/id"},
+        "course": {"$ref":"#/$defs/id"},
+        "material": {"$ref":"#/$defs/id"},
+        "version": {"type":"integer","minimum":1},
+        "revision": {"type":"integer","minimum":1},
+        "topic": {"type":"string","minLength":1,"maxLength":200,"pattern":"\\S"},
+        "purpose": {"enum":["analyze","original","supplement","hint"]},
+        "audience": {"enum":["review","proof","guide"]},
+        "stage": {"enum":["review","prepare","guided"]},
+        "node": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "level": {"anyOf":[{"type":"integer","minimum":1},{"type":"null"}]},
+        "providers": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {"enum":["deepseek-official","qwen-official"]}
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "audience": {"const":"guide"},
+            "stage": {"const":"guided"},
+            "purpose": {"const":"hint"},
+            "node": {"$ref":"#/$defs/id"},
+            "level": {"type":"integer","minimum":1},
+            "providers": {"maxItems":0}
+          }
+        },
+        {
+          "properties": {
+            "audience": {"const":"proof"},
+            "stage": {"const":"prepare"},
+            "purpose": {"enum":["analyze","original"]},
+            "level": {"type":"null"}
+          }
+        },
+        {
+          "properties": {
+            "audience": {"const":"review"},
+            "stage": {"const":"review"},
+            "purpose": {"enum":["analyze","original","supplement"]},
+            "level": {"type":"null"}
+          }
+        }
+      ],
+      "allOf": [
+        {"if":{"properties":{"purpose":{"const":"original"}}},"then":{"properties":{"providers":{"maxItems":0}}}},
+        {
+          "if": {"properties":{"purpose":{"const":"supplement"}}},
+          "then": {"properties":{"providers":{"const":["qwen-official"]}}}
+        }
+      ]
+    },
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref","role","text"],
+      "properties": {
+        "ref": {"$ref":"#/$defs/id"},
+        "role": {"enum":["given","line","goal","reference"]},
+        "text": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"}
+      }
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["objective","focus","allowed_rules","facts"],
+      "properties": {
+        "objective": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "focus": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "allowed_rules": {
+          "type": "array",
+          "minItems": 0,
+          "uniqueItems": true,
+          "items": {"type":"string","minLength":1,"maxLength":240,"pattern":"\\S"}
+        },
+        "facts": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/fact"}}
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","kind","claim","why","deps","refs","origin","scope","closes"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "kind": {"enum":["given","assume","define","derive","split","case","join","discharge","conclude"]},
+        "claim": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "why": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "deps": {"type":"array","minItems":0,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+        "refs": {"type":"array","minItems":0,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+        "origin": {"enum":["教师原始内容","知识库检索内容","大模型补全内容","大模型自主生成内容"]},
+        "scope": {"type":"array","minItems":0,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+        "closes": {"type":"array","minItems":0,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"origin":{"enum":["教师原始内容","知识库检索内容"]}}},
+          "then": {"properties":{"refs":{"minItems":1,"maxItems":1}}}
+        }
+      ]
+    },
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","method","nodes","end"],
+      "properties": {
+        "id": {"$ref":"#/$defs/id"},
+        "method": {"type":"string","minLength":1,"maxLength":240,"pattern":"\\S"},
+        "nodes": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/node"}},
+        "end": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]}
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind","at","detail","affected","repair","example"],
+      "properties": {
+        "kind": {"enum":["omission","missing","invalid","false","ambiguous","conflict","unresolved"]},
+        "at": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "detail": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "affected": {"type":"array","minItems":0,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+        "repair": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "example": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["facts","refutes","limits"],
+              "properties": {
+                "facts": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+                "refutes": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+                "limits": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"}
+              }
+            },
+            {"type":"null"}
+          ]
+        }
+      }
+    },
+    "teaching": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["node","difficulty","check","back"],
+      "properties": {
+        "node": {"$ref":"#/$defs/id"},
+        "difficulty": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "check": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "back": {"type":"array","minItems":0,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}}
+      }
+    },
+    "draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case","paths","issues","teaching"],
+      "properties": {
+        "case": {"enum":["existing","gap","statement","error"]},
+        "paths": {"type":"array","minItems":0,"items":{"$ref":"#/$defs/path"}},
+        "issues": {"type":"array","minItems":0,"items":{"$ref":"#/$defs/issue"}},
+        "teaching": {"type":"array","minItems":0,"items":{"$ref":"#/$defs/teaching"}}
+      },
+      "anyOf": [{"properties":{"paths":{"minItems":1}}},{"properties":{"issues":{"minItems":1}}}],
+      "allOf": [{"if":{"properties":{"case":{"enum":["gap","error"]}}},"then":{"properties":{"issues":{"minItems":1}}}}]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref","role","text","material","revision","page","locator","via","origin"],
+      "properties": {
+        "ref": {"$ref":"#/$defs/id"},
+        "role": {"enum":["given","line","goal","reference"]},
+        "text": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"},
+        "material": {"$ref":"#/$defs/id"},
+        "revision": {"type":"integer","minimum":1},
+        "page": {"anyOf":[{"type":"integer","minimum":1},{"type":"null"}]},
+        "locator": {"type":"string","minLength":1,"maxLength":300,"pattern":"\\S"},
+        "via": {"enum":["教师原始内容","知识库检索内容"]},
+        "origin": {"enum":["教师原始内容","知识库检索内容","大模型补全内容","大模型自主生成内容"]}
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider","trigger","prompt","draft","checks"],
+      "properties": {
+        "provider": {"enum":["deepseek-official","qwen-official"]},
+        "trigger": {"enum":["primary","temporary_failure","teacher_request"]},
+        "prompt": {"enum":["proof-prompt/1","proof-prompt/2","proof-prompt/3","proof-prompt/4"]},
+        "draft": {"$ref":"#/$defs/draft"},
+        "checks": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["evidence","math","graph"],
+          "properties": {
+            "evidence": {"enum":["matched","review"]},
+            "math": {"enum":["review","counterexample","incomplete"]},
+            "graph": {"enum":["consistent","partial","none"]}
+          }
+        }
+      },
+      "oneOf": [
+        {"properties":{"provider":{"const":"deepseek-official"},"trigger":{"const":"primary"}}},
+        {
+          "properties": {"provider":{"const":"qwen-official"},"trigger":{"enum":["temporary_failure","teacher_request"]}}
+        }
+      ]
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","artifact_id","request_id","verification","evidence","analyses","notes","resume"],
+      "properties": {
+        "v": {"const":"proof/1"},
+        "kind": {"const":"report"},
+        "artifact_id": {"$ref":"#/$defs/id"},
+        "request_id": {"$ref":"#/$defs/id"},
+        "verification": {"const":"待核验"},
+        "evidence": {"type":"array","minItems":0,"items":{"$ref":"#/$defs/evidence"}},
+        "analyses": {"type":"array","minItems":0,"maxItems":2,"items":{"$ref":"#/$defs/analysis"}},
+        "notes": {"type":"array","minItems":0,"items":{"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"}},
+        "resume": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["step","at","reason"],
+              "properties": {
+                "step": {"enum":["T1","T2","T3","T4","T5","T6","T7","T8","T9"]},
+                "at": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+                "reason": {"type":"string","minLength":1,"maxLength":4000,"pattern":"\\S"}
+              }
+            },
+            {"type":"null"}
+          ]
+        }
+      },
+      "anyOf": [
+        {"properties":{"evidence":{"minItems":1}}},
+        {"properties":{"analyses":{"minItems":1}}},
+        {"properties":{"notes":{"minItems":1}}},
+        {"properties":{"resume":{"type":"object"}}}
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","request_id","outcome","artifact_id"],
+      "properties": {
+        "v": {"const":"proof/1"},
+        "kind": {"const":"receipt"},
+        "request_id": {"$ref":"#/$defs/id"},
+        "outcome": {"enum":["ready","review","partial","clarify","missing","closed"]},
+        "artifact_id": {"anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]}
+      },
+      "oneOf": [
+        {
+          "properties": {"outcome":{"enum":["ready","review","partial","clarify"]},"artifact_id":{"$ref":"#/$defs/id"}}
+        },
+        {"properties":{"outcome":{"enum":["closed","missing"]},"artifact_id":{"type":"null"}}}
+      ]
+    },
+    "hint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status","hint","source"],
+      "properties": {
+        "status": {"const":"hint"},
+        "hint": {"type":"string","minLength":1,"maxLength":500,"pattern":"\\S"},
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["revision","page"],
+          "properties": {"revision":{"type":"integer","minimum":1},"page":{"type":"integer","minimum":1}}
+        }
+      }
+    },
+    "closed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {"status":{"const":"closed"}}
+    }
+  }
+}

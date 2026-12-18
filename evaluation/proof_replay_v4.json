@@ -1,0 +1,18 @@
+[
+  {
+    "case": "W4",
+    "provider": "deepseek-official",
+    "outcome": "partial",
+    "accepted": false,
+    "resume": {
+      "step": "T6",
+      "at": "L4",
+      "reason": "无法逐项核对 q 的等式，请给出明确的整数值。"
+    },
+    "notes": [
+      "复算 2∤3，3 除以 2 的余数为 1。",
+      "L4 · 无法逐项核对 q 的等式，请给出明确的整数值。"
+    ],
+    "prompt_version": "proof-prompt/4"
+  }
+]

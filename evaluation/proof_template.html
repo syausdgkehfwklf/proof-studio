@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>数学证明智能体实测 · 知序</title>
+<style>
+*{box-sizing:border-box}body{--ink:#153c37;--soft:#59716e;--line:#dce5e0;--accent:#007861;--tint:#e5f6ef;margin:0;color:var(--ink);background:#f1f5f3;font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103c38;color:#fff;padding:30px 0 60px}main,.inner{width:min(1150px,92%);margin:auto}
+.line,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .line{color:#bfdbd0;font-size:13px}header .line strong{letter-spacing:.14em;color:#d7f6bf}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.5vw,42px);line-height:1.25;letter-spacing:.03em;margin:23px 0 12px}header p{color:#cbe1da}
+main{margin-top:-33px;padding-bottom:36px}.stats,.block,article,.question,nav{background:white;border:1px solid var(--line);border-radius:18px}
+.stats,.grid,.status{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,1fr);box-shadow:0 8px 28px #153c3709;padding:22px 28px}
+.stats div{color:var(--soft);font-size:14px}.stats div+div{padding-left:26px;border-left:1px solid var(--line)}
+.stats b{font:600 32px/1.3 system-ui;display:block;color:var(--ink);margin-top:3px}.stats em{font-weight:400;font-size:19px;color:#6b8880;font-style:normal}
+.block,.question,article{padding:24px 28px}h2{font-size:21px;line-height:1.45}h3{font-size:19px;margin:18px 0 8px}
+.block{margin:20px 0 32px}small,footer{color:var(--soft);font-size:13px}small{display:block;margin-top:4px}
+button,summary{font:inherit;cursor:pointer;color:var(--ink)}button{background:none;border:0}
+button:focus-visible,summary:focus-visible{outline:3px solid #c78410;outline-offset:2px}
+.purple{--accent:#675298;--tint:#f2eef9}
+table{width:100%;margin:16px 0;font-size:14px;text-align:left;border-spacing:0}
+th,td{padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f4f7f5;font-size:13px;font-weight:500;color:var(--soft)}.scroll{overflow:auto}
+td:nth-child(2),article .line strong{color:var(--accent);font-weight:bold}
+.track{display:inline-block;height:7px;background:#eaf0ed;width:94px;border-radius:10px;vertical-align:middle;margin-right:10px}
+.track i{display:block;height:100%;background:var(--accent);border-radius:10px}.goto{padding:0;font-weight:bold}.goto:hover{text-decoration:underline}
+.note{padding:14px 17px;color:#36574c;background:#f0f6ed;border-radius:10px;font-size:14px}
+nav{padding:6px;gap:4px;margin:14px 0}.tab{flex:1;padding:10px;border-radius:12px;font-weight:bold}.tab:hover{background:#f2f7f5}.tab[aria-pressed=true]{background:#13564b;color:white}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px;align-items:start}
+article{min-width:0}article .line{border-bottom:1px solid var(--line);padding-bottom:14px}article .line strong{font-size:18px}
+article span{background:var(--tint);color:var(--accent);border-radius:12px;padding:2px 10px;font-size:13px}
+p{color:#395950}.status{grid-template-columns:1fr 1fr;margin:16px 0 8px;gap:8px}.status div{background:#f4f7f6;padding:12px 14px;border-radius:10px;font-size:13px;color:var(--soft)}.status strong{display:block;color:var(--ink);font-size:15px}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}summary{font-weight:600}
+ol{list-style:none;padding:0}ol li{display:flex;gap:14px;align-items:baseline;padding:4px 0;overflow-wrap:anywhere}li b{font:600 13px/1.7 Consolas,monospace;color:var(--accent);background:var(--tint);padding:0 8px;border-radius:5px}
+ul{padding-left:20px}ul li{margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f5;font:13px/1.65 Consolas,"Microsoft YaHei",monospace;padding:12px;border-radius:10px}
+footer{margin:24px 0 6px}#review{scroll-margin-top:18px}
+@media(max-width:760px){header{padding:20px 0 48px}header .line{flex-wrap:wrap;gap:2px}header p{font-size:14px}.stats{grid-template-columns:1fr 1fr;gap:14px;padding:17px}.stats b{font-size:26px}.stats div+div{padding:0;border:0}.stats div{font-size:13px}
+.block,.question,article{padding:18px 15px}nav{display:grid;grid-template-columns:1fr 1fr}.tab{padding:9px 3px;font-size:14px}h2{font-size:19px}h3{font-size:17px}
+table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;border-top:1px solid var(--line);padding:11px 0}td{border:none;white-space:normal;padding:0;font-size:13px}td:nth-child(3):before{content:"用时 "}td:nth-child(4):after{content:" Token"}td:nth-child(5):before{content:"实测 · "}td:nth-child(6):before{content:"回放 · "}.track{display:none}.status div{padding:10px}.status strong{font-size:14px}.note{padding:12px}}
+@media print{.case[hidden]{display:block}nav{display:none}.case{break-before:page}header{background:white;color:var(--ink)}header p,header .line{color:var(--soft)}}
+</style>
+<header><div class="inner"><div class="line"><strong>知序　/　教学智能体</strong><span>评测记录　2.1.14　·　2026.12.17</span></div>
+<h1>数学证明智能体实测</h1><p>用四道自编题核对推理、出处和证明图。千问仅对缺步题独立补证，未接收 DeepSeek 的回答。</p></div></header>
+<main>
+<div class="stats"><div>真实请求<b>5 <em>次</em></b></div><div>返回完整答卷<b>4 <em>/ 5</em></b></div><div>首次通过结构检查<b>1 <em>/ 5</em></b></div><div>总用量 · Token<b>$total</b></div></div>
+<section class="block"><div class="line"><h2>五次请求的处理结果</h2><small>耗时以 90 秒为刻度</small></div>
+<div class="scroll"><table aria-label="模型实测和离线回放对照"><thead><tr><th>题目</th><th>提供方</th><th>调用耗时</th><th>Token</th><th>真实返回时</th><th>优化后离线回放</th></tr></thead><tbody>$table</tbody></table></div>
+<p class="note"><b>如何理解结果</b>　实测使用第一版提示词。回放沿用同一批答卷，只更新本地校验程序。结构通过后仍须复核数学内容。第二版提示词尚未实测。</p></section>
+<h2 id="review">逐题审阅</h2>
+<nav aria-label="选择自编题">$tabs</nav>
+$panels
+<footer>本页使用本机存档。共 6,955 个输入 Token、31,245 个输出 Token，输出中包含 23,373 个推理 Token。实际费用以平台账单为准。未发布任何课堂内容。</footer>
+</main>
+<script>
+function show(key){
+ document.querySelectorAll('.case').forEach(el=>el.hidden=el.id!==key)
+ document.querySelectorAll('.tab').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.open===key)))
+}
+document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
+ show(btn.dataset.open)
+ if(btn.classList.contains('goto'))document.getElementById('review').scrollIntoView()
+}))
+</script>
+</html>

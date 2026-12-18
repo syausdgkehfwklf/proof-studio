@@ -1,0 +1,19 @@
+[
+  {
+    "case": "W4",
+    "provider": "deepseek-official",
+    "outcome": "partial",
+    "accepted": false,
+    "resume": {
+      "step": "T6",
+      "at": "L4",
+      "reason": "局部反例须给出 N 唯一的具体正整数值，无法核对时请保留疑问。"
+    },
+    "notes": [
+      "复算 2∣6，6 除以 2 的余数为 0。",
+      "复算 2∤5，5 除以 2 的余数为 1。",
+      "L4 · 局部反例须给出 N 唯一的具体正整数值，无法核对时请保留疑问。"
+    ],
+    "prompt_version": "proof-prompt/3"
+  }
+]

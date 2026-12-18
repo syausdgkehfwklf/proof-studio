@@ -1,0 +1,25 @@
+{
+  "case": "05",
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "max_completion_tokens": 8192,
+    "temperature": 1.0,
+    "thinking_budget": 6144
+  },
+  "prompt_sha256": "c0a0b6237c684de60af0eacd0602f7ea5c9d10128294d485d1da6e3fea9d6d19",
+  "started": "2026-12-16T21:18:25.248+08:00",
+  "timeout_s": 90,
+  "metrics": {
+    "input": 206,
+    "cached": 0,
+    "output": 8192,
+    "reasoning": 6144,
+    "total": 8398,
+    "returned_model": "qwen4-max",
+    "finish": "length"
+  },
+  "status": "incomplete",
+  "ms": 76841
+}

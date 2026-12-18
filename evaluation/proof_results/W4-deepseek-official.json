@@ -1,0 +1,36 @@
+{
+  "case": "W4",
+  "provider": "deepseek-official",
+  "prompt_sha256": "fd054ffa32fefc5c20d0015fef8b5cdb7c1e915d2a8539cdec9850486ceb678a",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 8192
+  },
+  "started": "2026-12-17T11:06:02+08:00",
+  "metrics": {
+    "input": 1392,
+    "cached": 1152,
+    "output": 8192,
+    "reasoning": 6312,
+    "total": 9584,
+    "returned_model": "deepseek-flash",
+    "finish": "length"
+  },
+  "status": "truncated",
+  "trigger_name": "primary",
+  "duration_ms": 35301,
+  "tokens": 9584,
+  "outcome": "partial",
+  "resume": {
+    "step": "T4",
+    "at": null,
+    "reason": "输出达到上限，未使用截断内容。"
+  },
+  "notes": [
+    "输出达到上限，未使用截断内容。"
+  ],
+  "accepted": false
+}

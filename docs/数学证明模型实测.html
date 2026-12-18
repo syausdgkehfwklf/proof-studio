@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>数学证明能力实测 · 知序</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15233b;--muted:#56677c;--line:#dde4ef;--q:#5644c5;--d:#006e72}
+body{margin:0;background:#f5f7fb;color:var(--ink);font:15px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1140px,93%);margin:auto}
+header{background:#121f3c;color:white;border-bottom:4px solid #938aff}
+header>div{padding:29px 0 34px}
+nav,.line,.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{font-size:13px;color:#bbcae2;letter-spacing:.5px}
+nav b{color:#e5e7ff;letter-spacing:1.3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(26px,3.1vw,39px);letter-spacing:1px;margin:16px 0 4px}
+header p{color:#d9e1f0;font-size:16px}
+main{padding:24px 0 44px}
+small,.muted{color:var(--muted);font-size:13px}
+h2{font-size:21px}
+h3{font-size:17px}
+section{margin:24px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article,.card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow-wrap:anywhere;padding:21px 23px}
+.q{--accent:var(--q);--pale:#f1efff}
+.d{--accent:var(--d);--pale:#e5f6f4}
+.tag{font-size:12px;border-radius:7px;padding:4px 10px;background:var(--pale,#edf1f8);color:var(--accent,var(--muted))}
+h3 i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin:0 9px 2px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;margin:16px 0;gap:8px}
+.metrics strong{display:block;font-size:clamp(21px,2.2vw,31px);letter-spacing:-.6px;color:var(--accent)}
+.tip{font-size:14px;background:#eef2fa;padding:14px 18px;margin-top:14px;border-radius:10px}
+.heading{margin:26px 0 13px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+th{color:var(--muted);font-size:13px;font-weight:500}
+td,th{padding:9px 10px;white-space:nowrap}
+td{border-top:1px solid #e9edf4}
+tr:last-child td{padding-bottom:4px}
+.compare{padding:10px 14px 14px;overflow:auto}
+.graph{display:flex;align-items:center;gap:8px;min-width:128px}
+.graph div{height:8px;background:#eef1f6;flex:auto;border-radius:6px;overflow:hidden}
+.graph i{display:block;width:var(--width);height:100%;background:var(--accent);border-radius:6px}
+.graph span{width:57px;text-align:right;font-weight:600;color:var(--accent)}
+.toggle{display:flex;gap:5px;border-radius:9px;background:#e9edf6;padding:4px}
+button{font:inherit;cursor:pointer;border:0;font-size:14px;color:var(--muted);border-radius:7px;padding:5px 13px;background:transparent}
+button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #20335720;font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:12px}
+.tabs button{padding:11px 3px;border:1px solid var(--line);background:white}
+.tabs .active{color:#fff;background:#23385d;border-color:#23385d}
+button:hover,summary:hover{text-decoration:underline}
+button:focus-visible,summary:focus-visible{outline:3px solid #906dea}
+.note{font-size:14px;margin:11px 0 0}
+.detail h3{margin:0 0 7px}
+.detail .pair{margin-top:12px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:14px;margin-top:14px}
+.checks span{display:flex;align-items:baseline;gap:8px}
+.checks b{font-weight:500;color:#586ca3}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+summary{cursor:pointer;color:#29497f;font-weight:600;font-size:14px}
+pre{font:14px/1.86 "Microsoft YaHei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fc;border-radius:10px;padding:13px;margin:12px 0 0;word-break:break-word}
+label{font-size:14px;cursor:pointer}
+input{accent-color:var(--q);vertical-align:middle}
+a{color:#334aa8}
+footer{margin-top:22px;font-size:13px;color:var(--muted)}
+footer p{margin-bottom:8px}
+@media(max-width:780px){.pair,.checks{grid-template-columns:1fr}.pair{gap:12px}.tabs{grid-template-columns:repeat(3,1fr)}.metrics strong{font-size:23px}.metrics small{font-size:12px}article,.card{padding:15px}.compare{padding:6px}.graph{min-width:83px}.graph span{width:50px}td,th{padding:8px 5px}h3{font-size:16px}.tag{font-size:11px}.line{gap:5px}}
+@media print{.detail[hidden]{display:block}.tabs,.toggle,label{display:none}header{background:#fff;color:#142138}header p,nav b,nav{color:#142138}.detail{break-before:page}.pair{grid-template-columns:1fr}.note{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div>
+<nav><b>知序　/　数学证明智能体</b><span>第 2.1.04 步　·　2026 年 12 月 16 日</span></nav>
+<h1>数学证明能力实测</h1>
+<p>六道自编题，十二次官方调用。两款模型均找准了素数反证中的首处错误，但导学提示和证明细节仍需教师复核。</p>
+</div></header>
+<main>
+<div class="pair"><article class="q"><div class="line"><h3><i></i>Qwen4-Max</h3>
+    <span class="tag">完整回答 5 / 6</span></div>
+    <div class="metrics"><div><small>中位耗时</small><strong>51.46 秒</strong></div>
+    <div><small>六次估算合计</small><strong>¥0.951</strong></div>
+    <div><small>总 Token</small><strong>33,007</strong></div></div>
+    <small>输入 1,982　输出 31,025　其中思考 20,454</small></article><article class="d"><div class="line"><h3><i></i>DeepSeek V4.1 Flash</h3>
+    <span class="tag">完整回答 6 / 6</span></div>
+    <div class="metrics"><div><small>中位耗时</small><strong>21.76 秒</strong></div>
+    <div><small>六次估算合计</small><strong>¥0.119</strong></div>
+    <div><small>总 Token</small><strong>31,193</strong></div></div>
+    <small>输入 2,006　输出 29,187　其中思考 22,556</small></article></div>
+<div class="tip">DeepSeek 完成全部六题，五道共同完成题的响应均更快。千问在同余解类题中给出了更完整的中间证明。两款模型各有两份证明图通过结构检查。</div>
+<section>
+<div class="heading"><h2>同一道题的两份回答</h2>
+<div class="toggle" aria-label="比较指标"><button class="active" data-metric="0" aria-pressed="true">耗时</button><button data-metric="1" aria-pressed="false">估算费用</button><button data-metric="2" aria-pressed="false">总用量</button></div>
+</div>
+<div class="card compare"><table  aria-label="耗时（秒）"><thead><tr><th>耗时（秒）</th><th>Qwen4-Max</th><th>DeepSeek Flash</th></tr></thead><tbody><tr><td>01　独立证明</td><td><div class="graph q"><div><i style="--width:36.98%"></i></div><span>28.42</span></div></td><td><div class="graph d"><div><i style="--width:20.63%"></i></div><span>15.86</span></div></td></tr><tr><td>02　逻辑拆解</td><td><div class="graph q"><div><i style="--width:86.65%"></i></div><span>66.58</span></div></td><td><div class="graph d"><div><i style="--width:34.81%"></i></div><span>26.75</span></div></td></tr><tr><td>03　证明补全</td><td><div class="graph q"><div><i style="--width:64.75%"></i></div><span>49.75</span></div></td><td><div class="graph d"><div><i style="--width:21.65%"></i></div><span>16.63</span></div></td></tr><tr><td>04　错误诊断</td><td><div class="graph q"><div><i style="--width:78.52%"></i></div><span>60.33</span></div></td><td><div class="graph d"><div><i style="--width:37.15%"></i></div><span>28.55</span></div></td></tr><tr><td>05　反例构造</td><td><div class="graph q"><div><i style="--width:100.00%"></i></div><span>76.84*</span></div></td><td><div class="graph d"><div><i style="--width:48.96%"></i></div><span>37.62</span></div></td></tr><tr><td>06　结构化交接</td><td><div class="graph q"><div><i style="--width:66.97%"></i></div><span>51.46</span></div></td><td><div class="graph d"><div><i style="--width:21.83%"></i></div><span>16.78</span></div></td></tr></tbody></table><table hidden aria-label="估算费用（元）"><thead><tr><th>估算费用（元）</th><th>Qwen4-Max</th><th>DeepSeek Flash</th></tr></thead><tbody><tr><td>01　独立证明</td><td><div class="graph q"><div><i style="--width:32.56%"></i></div><span>0.0807</span></div></td><td><div class="graph d"><div><i style="--width:5.46%"></i></div><span>0.0135</span></div></td></tr><tr><td>02　逻辑拆解</td><td><div class="graph q"><div><i style="--width:79.54%"></i></div><span>0.1971</span></div></td><td><div class="graph d"><div><i style="--width:10.35%"></i></div><span>0.0257</span></div></td></tr><tr><td>03　证明补全</td><td><div class="graph q"><div><i style="--width:52.20%"></i></div><span>0.1294</span></div></td><td><div class="graph d"><div><i style="--width:5.84%"></i></div><span>0.0145</span></div></td></tr><tr><td>04　错误诊断</td><td><div class="graph q"><div><i style="--width:57.49%"></i></div><span>0.1425</span></div></td><td><div class="graph d"><div><i style="--width:9.78%"></i></div><span>0.0242</span></div></td></tr><tr><td>05　反例构造</td><td><div class="graph q"><div><i style="--width:100.00%"></i></div><span>0.2478*</span></div></td><td><div class="graph d"><div><i style="--width:8.92%"></i></div><span>0.0221</span></div></td></tr><tr><td>06　结构化交接</td><td><div class="graph q"><div><i style="--width:61.78%"></i></div><span>0.1531</span></div></td><td><div class="graph d"><div><i style="--width:7.57%"></i></div><span>0.0188</span></div></td></tr></tbody></table><table hidden aria-label="总用量（Token）"><thead><tr><th>总用量（Token）</th><th>Qwen4-Max</th><th>DeepSeek Flash</th></tr></thead><tbody><tr><td>01　独立证明</td><td><div class="graph q"><div><i style="--width:33.69%"></i></div><span>2,829</span></div></td><td><div class="graph d"><div><i style="--width:42.22%"></i></div><span>3,546</span></div></td></tr><tr><td>02　逻辑拆解</td><td><div class="graph q"><div><i style="--width:82.15%"></i></div><span>6,899</span></div></td><td><div class="graph d"><div><i style="--width:80.80%"></i></div><span>6,786</span></div></td></tr><tr><td>03　证明补全</td><td><div class="graph q"><div><i style="--width:53.51%"></i></div><span>4,494</span></div></td><td><div class="graph d"><div><i style="--width:45.52%"></i></div><span>3,823</span></div></td></tr><tr><td>04　错误诊断</td><td><div class="graph q"><div><i style="--width:58.92%"></i></div><span>4,948</span></div></td><td><div class="graph d"><div><i style="--width:74.80%"></i></div><span>6,282</span></div></td></tr><tr><td>05　反例构造</td><td><div class="graph q"><div><i style="--width:100.00%"></i></div><span>8,398*</span></div></td><td><div class="graph d"><div><i style="--width:67.71%"></i></div><span>5,686</span></div></td></tr><tr><td>06　结构化交接</td><td><div class="graph q"><div><i style="--width:64.77%"></i></div><span>5,439</span></div></td><td><div class="graph d"><div><i style="--width:60.37%"></i></div><span>5,070</span></div></td></tr></tbody></table></div>
+<p class="note muted">每组条形共用同一刻度。计时从发出请求前到本次请求结束。* 表示输出被截断，中位耗时仅统计完整回答。</p>
+</section>
+<section>
+<div class="heading"><h2>逐题核验</h2><label><input type="checkbox" id="show"> 同时展开两份回答</label></div>
+<div class="tabs" aria-label="选择题目"><button class="active" aria-pressed="true">01 独立证明</button><button class="" aria-pressed="false">02 逻辑拆解</button><button class="" aria-pressed="false">03 证明补全</button><button class="" aria-pressed="false">04 错误诊断</button><button class="" aria-pressed="false">05 反例构造</button><button class="" aria-pressed="false">06 结构化交接</button></div>
+<div class="detail" >
+    <article><h3>01　奇数倍与整除的充要条件</h3><p>令 n=qm+r。对 a^m+1 取模后只需检查 (−1)^q a^r+1。其绝对值严格小于模数，能被整除就只能等于零。</p>
+    <div class="checks"><span><b>01</b>说明反向包含关系，即奇数倍充分</span><span><b>02</b>证明必要性，商为偶数时排除</span><span><b>03</b>商为奇数时严格排除非零余数</span><span><b>04</b>覆盖 n&lt;m 与 m=1，不偷加前提</span></div><details><summary>查看相同题面</summary><pre>独立判定并证明以下命题，或给出反例。对整数 a≥2 及正整数 m,n，有 a^m+1 整除 a^n+1 当且仅当 m 整除 n 且 n/m 为奇数。不得额外假设 n≥m。说明关键界限为什么严格成立，并检查 m=1 的情形。用简短的中文证明作答，注明来源与核验状态。</pre></details></article>
+    <div class="pair"><article class="q"><div class="line"><h3><i></i>Qwen4-Max</h3><span class="tag">完整回答</span></div>
+    <small>28.418 秒　·　2,829 Token　·　约 ¥0.080690</small>
+    <p class="note">分奇偶两支给出严格上下界，另验 m=1 和 n&lt;m。多举了 a=1 时的反例，清楚区分题设与自主证明。</p><details class="answer"><summary>展开原始回答</summary><pre>## 判定
+
+命题在给定条件（a≥2，m,n 为正整数）下**成立**，且不需要 n≥m 的额外假设。
+
+## 证明（模型自主生成，待核验）
+
+记 N = a^m + 1 ≥ 3。作带余除法 n = qm + r，q ≥ 0，0 ≤ r &lt; m（q=0 即 n&lt;m 的情形已自动包含）。由 a^m ≡ −1 (mod N) 得
+
+  a^n + 1 = (a^m)^q · a^r + 1 ≡ (−1)^q a^r + 1 (mod N)。
+
+**q 为偶数**：a^n + 1 ≡ a^r + 1，而
+  2 ≤ a^r + 1 ≤ a^{m−1} + 1 &lt; a^m + 1 = N，
+故余数非零，N ∤ a^n + 1。
+
+**q 为奇数**：a^n + 1 ≡ 1 − a^r。
+- r = 0：余数为 0，N | a^n + 1；
+- r ≥ 1：|1 − a^r| = a^r − 1 满足 1 ≤ a − 1 ≤ a^r − 1 ≤ a^{m−1} − 1 &lt; N，故余数非零，不整除。
+
+因此 N | a^n + 1 ⟺ r = 0 且 q 奇 ⟺ m | n 且 n/m 为奇数。
+
+充分性亦可直接给出：n = mk（k 奇），令 x = a^m，则 x^k + 1 = (x+1)(x^{k−1} − x^{k−2} + ⋯ + 1)。
+
+## 关键界限为何严格
+
+1. **上界严格**：a ≥ 2 ⇒ a^m ≥ 2a^{m−1} &gt; a^{m−1}，故 a^{m−1} + 1 &lt; a^m + 1 严格成立（a=1 时此处退化为等号，证明失效）。
+2. **下界非零**：仅&quot;小于模&quot;不足以否定整除，还需余数 &gt; 0。两支分别有 a^r + 1 ≥ 2 &gt; 0 与 a^r − 1 ≥ a − 1 ≥ 1 &gt; 0（后者要求 r ≥ 1，故 r=0 必须单列）。
+3. **n &lt; m 无需另设**：此时 q=0、r=n，落入偶数支，a^n + 1 本身是正的且严格小于 N 的整数，自然不被 N 整除。
+
+## m = 1 的检查
+
+N = a + 1 ≥ 3，恒有 r = 0、q = n。n 奇时 a^n + 1 ≡ 0；n 偶时 a^n + 1 ≡ 2，而 0 &lt; 2 &lt; a + 1（正由 a ≥ 2 保证 a+1 ≥ 3），故不整除。结论&quot;a+1 | a^n+1 ⟺ n 奇&quot;与命题一致，且 m=1 时上界严格性恰好化为 2 &lt; a+1。
+
+**边界提示**：a = 1 时命题为假（1^m+1 = 2 恒整除 1^n+1 = 2，取 m=2, n=4 即 n/m 为偶数），说明 a ≥ 2 不可去掉。
+
+## 来源与核验状态
+
+- 命题陈述、参数范围与&quot;不得假设 n≥m&quot;&quot;检查 m=1&quot;等要求：**材料原文**（教师自编）。
+- 上述证明、严格界限分析、m=1 检查与 a=1 反例：**模型自主生成**，标记**待核验**；未经人工复核或形式化验证，是否采纳由教师决定。</pre></details></article><article class="d"><div class="line"><h3><i></i>DeepSeek V4.1 Flash</h3><span class="tag">完整回答</span></div>
+    <small>15.856 秒　·　3,546 Token　·　约 ¥0.013536</small>
+    <p class="note">把两支统一为绝对值界，证明正确。题目没有给出原证明，结果却标为“模型补全”。归档时应标成自主生成。</p><details class="answer"><summary>展开原始回答</summary><pre>**供教师审阅；以下证明为模型补全，待核验。**
+
+**判定（模型补全，待核验）**：命题成立，无反例。
+
+**来源与核验状态**：命题为材料原文；以下整除性证明、界限检查及 \(m=1\) 讨论为模型补全，均待教师核验。无外部来源，未经过人工验证或形式化验证。
+
+**证明（待核验）**：必要性不需要额外假设 \(n\ge m\)。令
+\[
+M=a^m+1,\qquad n=qm+r,\quad q\ge 0,\quad 0\le r&lt;m.
+\]
+则 \(a^m\equiv -1\pmod M\)，故
+\[
+a^n+1\equiv (-1)^q a^r+1\pmod M.
+\]
+记 \(T=(-1)^q a^r+1\)。若 \(M\mid a^n+1\)，则 \(M\mid T\)。
+
+关键界限严格成立：因 \(a\ge2,m\ge1\)，有
+\[
+a^r+1\le a^{m-1}+1&lt;a^m+1=M,
+\]
+其中严格不等号来自 \(a^m-a^{m-1}=a^{m-1}(a-1)&gt;0\)；并且
+\[
+0\le a^r-1&lt;a^m+1=M.
+\]
+因此 \(T\) 的绝对值严格小于 \(M\)，故 \(M\mid T\) 只能在 \(T=0\) 时发生。
+
+- 若 \(q\) 偶，则 \(T=a^r+1&gt;0\)，不可能为 \(0\)。
+- 若 \(q\) 奇，则 \(T=1-a^r\)，只能 \(r=0\)，此时 \(T=0\)。
+
+所以必须 \(r=0\)、\(q\) 为奇数，即 \(m\mid n\) 且 \(n/m=q\) 为奇数。特别地，若 \(n&lt;m\)，则 \(q=0\) 为偶数且 \(r=n&gt;0\)，已被上述论证排除，未额外假设 \(n\ge m\)。
+
+充分性：若 \(n=mk\) 且 \(k\) 为奇数，则
+\[
+a^n+1=(a^m)^k+1
+\]
+被 \(a^m+1\) 整除，因奇数次幂有因式分解
+\[
+x^k+1=(x+1)(x^{k-1}-x^{k-2}+\cdots-x+1)\qquad(k\text{ 奇}).
+\]
+（\(k=1\) 时亦成立。）
+
+**\(m=1\) 检查（待核验）**：此时 \(0\le r&lt;1\)，故 \(r=0\)，结论化为“\(a+1\mid a^n+1\) 当且仅当 \(n\) 为奇数”。若 \(n\) 奇，由上述因式分解成立；若 \(n\) 偶，则模 \(a+1\) 有 \(a^n+1\equiv2\not\equiv0\)，且 \(2&lt;a+1\)（因 \(a\ge2\)），故不整除。这与一般结论一致。</pre></details></article></div></div><div class="detail" hidden>
+    <article><h3>02　两条整除关系从哪里来</h3><p>q∣N 源自素因子的定义。q∣P 依赖反设穷尽全部素数和 P 的构造。两支在作差处汇合，缺少任何一支都不能得到 q∣1。</p>
+    <div class="checks"><span><b>01</b>由 N&gt;1 保证素因子存在</span><span><b>02</b>由素性、列表穷尽性和乘积推出 q∣P</span><span><b>03</b>从素因子定义独立推出 q∣N，双支在作差处汇合</span><span><b>04</b>解释 q&gt;1 与 q∣1 的矛盾并解除反设</span></div><details><summary>查看相同题面</summary><pre>为“素数有无穷多个”的反证构建证明依赖图。教师材料《自编甲》v1 有以下四行。
+A1 假设全部素数恰为 p₁,…,pₖ，k≥1。
+A2 记 P=p₁⋯pₖ。
+A3 令 N=P+1。
+A4 取 N 的一个素因子 q。
+四行各作一次原文节点。补足 A4 的存在性依据。将 q∣P 与 q∣N 分为两个互不依赖的节点，明确 q 属于列表的依据，标出两条整除关系首次汇合的位置，并完成反证。依赖关系应体现数学依据，不能把书写顺序当作依赖。
+仅返回一个合法 JSON 对象，不加代码围栏、注释或额外字段。顶层含 nodes、end、handoff。nodes 是按依赖顺序排列的节点数组（4 至 14 项），每个节点恰含 id、claim、why、deps、origin、ref、status。id 是唯一的非空字符串，claim 是单条结论，why 是非空依据，deps 是不重复的直接前驱 id 字符串数组，只能引用前面节点，根节点用空数组。原文节点的 origin 为“原文”，claim 逐字复制含标点的整行正文（不含行号），ref 为对应行号字符串。其余节点 origin 为“补全”或“自主”，ref 为 null。所有节点 status 均为“待核验”。end 是最后一个节点的 id，每个节点都必须参与该结论。handoff 恰含 difficulty、hint、review 三个非空字符串，依次给出难点、给导学智能体的提示依据和须教师复核的内容。</pre></details></article>
+    <div class="pair"><article class="q"><div class="line"><h3><i></i>Qwen4-Max</h3><span class="tag">14 节点 · 结构通过</span></div>
+    <small>66.582 秒　·　6,899 Token　·　约 ¥0.197110</small>
+    <p class="note">14 个节点。单独用最小因子证明存在性。图的两支独立，但难点栏把提前借用 q∣N 一概称为循环。单向推断缺少依据，只有依赖路径闭合才构成循环。</p><details class="answer"><summary>展开原始回答</summary><pre>{
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;A1&quot;,
+      &quot;claim&quot;: &quot;假设全部素数恰为 p₁,…,pₖ，k≥1。&quot;,
+      &quot;why&quot;: &quot;反证的起点假设：素数集被有限列表 p₁,…,pₖ 穷尽，且列表非空。后续对该假设的使用均须标明。&quot;,
+      &quot;deps&quot;: [],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A1&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;A2&quot;,
+      &quot;claim&quot;: &quot;记 P=p₁⋯pₖ。&quot;,
+      &quot;why&quot;: &quot;P 的定义用到 A1 给出的列表及其穷尽性约定，故数学上依赖 A1，而非仅因书写在其后。&quot;,
+      &quot;deps&quot;: [&quot;A1&quot;],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A2&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;A3&quot;,
+      &quot;claim&quot;: &quot;令 N=P+1。&quot;,
+      &quot;why&quot;: &quot;N 由 A2 定义的 P 构造而来，定义式依赖 A2。&quot;,
+      &quot;deps&quot;: [&quot;A2&quot;],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A3&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;N_ge2&quot;,
+      &quot;claim&quot;: &quot;N≥2（事实上 N≥3）。&quot;,
+      &quot;why&quot;: &quot;由 A1 有 k≥1 且每个 pᵢ 为素数故 pᵢ≥2，于是 A2 的乘积 P=p₁⋯pₖ≥2；再由 A3 得 N=P+1≥3≥2。这是 A4 可执行的前提。&quot;,
+      &quot;deps&quot;: [&quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;prime_factor_exists&quot;,
+      &quot;claim&quot;: &quot;每个整数 m≥2 都至少有一个素因子。&quot;,
+      &quot;why&quot;: &quot;令 d 为 m 的大于 1 的正因子中最小者（该集合非空，因 m∣m 且 m&gt;1，由良序原理有最小元）。若 d 为合数，则有 1&lt;d&#x27;&lt;d 且 d&#x27;∣d∣m，与 d 的最小性矛盾；故 d 为素数且 d∣m。该引理独立于反证假设，可单独成立。&quot;,
+      &quot;deps&quot;: [],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;A4&quot;,
+      &quot;claim&quot;: &quot;取 N 的一个素因子 q。&quot;,
+      &quot;why&quot;: &quot;存在性依据补足：N_ge2 给出 N≥2，prime_factor_exists 保证 N 有素因子，故可取定其一记为 q。本行不是凭书写顺序成立。&quot;,
+      &quot;deps&quot;: [&quot;N_ge2&quot;, &quot;prime_factor_exists&quot;],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A4&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_prime&quot;,
+      &quot;claim&quot;: &quot;q 是素数（故 q≥2）。&quot;,
+      &quot;why&quot;: &quot;A4 中 q 取为 N 的素因子，按素因子定义 q 为素数；素数按定义不小于 2。&quot;,
+      &quot;deps&quot;: [&quot;A4&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_in_list&quot;,
+      &quot;claim&quot;: &quot;存在 i∈{1,…,k} 使 q=pᵢ。&quot;,
+      &quot;why&quot;: &quot;A1 假设 p₁,…,pₖ 穷尽全部素数，而 q_prime 给出 q 为素数，故 q 必为列表中某一项。此依据来自反证假设的穷尽性，不是无条件事实。&quot;,
+      &quot;deps&quot;: [&quot;A1&quot;, &quot;q_prime&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_dvd_P&quot;,
+      &quot;claim&quot;: &quot;q∣P。&quot;,
+      &quot;why&quot;: &quot;由 q_in_list 得 q=pᵢ，而 A2 中 P=p₁⋯pₖ 以 pᵢ 为一个因子，故 q∣P。本节点不使用 q∣N，与 q_dvd_N 互不依赖。&quot;,
+      &quot;deps&quot;: [&quot;A2&quot;, &quot;q_in_list&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_dvd_N&quot;,
+      &quot;claim&quot;: &quot;q∣N。&quot;,
+      &quot;why&quot;: &quot;A4 中 q 取为 N 的素因子，按定义 q∣N。本节点不使用 q∣P，与 q_dvd_P 互不依赖。&quot;,
+      &quot;deps&quot;: [&quot;A4&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;N_minus_P&quot;,
+      &quot;claim&quot;: &quot;N−P=1。&quot;,
+      &quot;why&quot;: &quot;A3 给出 N=P+1，移项即得差为 1。&quot;,
+      &quot;deps&quot;: [&quot;A3&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;confluence_q_dvd_1&quot;,
+      &quot;claim&quot;: &quot;q∣1。&quot;,
+      &quot;why&quot;: &quot;整除的线性组合性质：q∣N 且 q∣P 蕴含 q∣(N−P)，再由 N_minus_P 得 q∣1。本节点是 q∣P 与 q∣N 两条整除关系首次汇合的位置，在此之前二者各自独立建立。&quot;,
+      &quot;deps&quot;: [&quot;q_dvd_N&quot;, &quot;q_dvd_P&quot;, &quot;N_minus_P&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;contradiction&quot;,
+      &quot;claim&quot;: &quot;q∣1 与 q≥2 不能同时成立，出现矛盾。&quot;,
+      &quot;why&quot;: &quot;q∣1 且 1&gt;0 蕴含 q≤1，与 q_prime 给出的 q≥2 冲突。&quot;,
+      &quot;deps&quot;: [&quot;q_prime&quot;, &quot;confluence_q_dvd_1&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;inf_primes&quot;,
+      &quot;claim&quot;: &quot;素数有无穷多个。&quot;,
+      &quot;why&quot;: &quot;矛盾是在 A1 假设下经上述推理导出的，故 A1 不成立：不存在穷尽全部素数的有限列表 p₁,…,pₖ（k≥1）。又素数集非空（2 为素数），非空且不能被任何有限列表穷尽，故为无穷集。&quot;,
+      &quot;deps&quot;: [&quot;A1&quot;, &quot;contradiction&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    }
+  ],
+  &quot;end&quot;: &quot;inf_primes&quot;,
+  &quot;handoff&quot;: {
+    &quot;difficulty&quot;: &quot;三处易失分：一是 A4 的存在性并非自明，需先由 k≥1 与素数≥2 推出 P≥2、N≥3，再引用“任何 m≥2 有素因子”的引理（最小大于 1 的因子法或强归纳）；二是 q 落在列表内的唯一依据是 A1 的穷尽性假设，学生常误当作已知定理；三是 q∣P 与 q∣N 必须各自独立建立，首次汇合只应出现在 q∣(N−P)=1 处，若在 q∣P 的论证中提前借用 q∣N 即成循环。收尾还需 q≥2 与 q∣1 的冲突，以及“非空且不能被有限列表穷尽”才得无穷。&quot;,
+    &quot;hint&quot;: &quot;按 deps 逐层提问：先问 N_ge2 用到 A1 的哪两个条件（k≥1、pᵢ≥2）；再问 prime_factor_exists 是否依赖反证假设（答：不依赖，可独立证明）；接着追问 q_in_list 的依据是假设还是定理；然后要求学生分别口述 q_dvd_P 与 q_dvd_N 的来源，检查两条链是否互相引用；最后指向 confluence_q_dvd_1，让学生写出整除线性组合的具体式子 N−P=1，并说明 q∣1 为何与 q≥2 矛盾。提示只给节点依据，不代写结论。&quot;,
+    &quot;review&quot;: &quot;全部节点均为“待核验”，其中原文四行以外的推理为模型补全或自主生成，未经任何人工或形式化验证，也不指向外部文献。请教师复核：(1) 四行 claim 是否与《自编甲》v1 逐字一致（含 p₁,…,pₖ、⋯ 与标点）；(2) 把 A2 挂到 A1、A4 挂到 N_ge2 与素因子存在性引理，是否符合本课程对“依赖”的口径；(3) 素因子存在性引理的证法（最小因子法）是否已在课上确立，或需改为强归纳并单列节点；(4) 结尾用“2 为素数”说明素数集非空是写在 inf_primes 的依据里，是否需拆为独立节点；(5) q_prime 把“q 为素数”与“q≥2”合为一个节点是否可接受。&quot;
+  }
+}</pre></details></article><article class="d"><div class="line"><h3><i></i>DeepSeek V4.1 Flash</h3><span class="tag">12 节点 · 结构通过</span></div>
+    <small>26.751 秒　·　6,786 Token　·　约 ¥0.025659</small>
+    <p class="note">12 个节点。用大于 1 的整数有素因子这一引理补足 A4。两支在 q_divides_1 汇合，区分了书写顺序和逻辑依赖。可提醒初学者 2 是素数，素数集合非空。</p><details class="answer"><summary>展开原始回答</summary><pre>{
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;A1&quot;,
+      &quot;claim&quot;: &quot;假设全部素数恰为 p₁,…,pₖ，k≥1。&quot;,
+      &quot;why&quot;: &quot;反证法假设，作为后续推理的原始前提。&quot;,
+      &quot;deps&quot;: [],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A1&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;A2&quot;,
+      &quot;claim&quot;: &quot;记 P=p₁⋯pₖ。&quot;,
+      &quot;why&quot;: &quot;依据 A1 已列出的素数定义乘积 P。&quot;,
+      &quot;deps&quot;: [&quot;A1&quot;],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A2&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;A3&quot;,
+      &quot;claim&quot;: &quot;令 N=P+1。&quot;,
+      &quot;why&quot;: &quot;依据 A2 所定义的 P 构造 N。&quot;,
+      &quot;deps&quot;: [&quot;A2&quot;],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A3&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;exist_prime_factor&quot;,
+      &quot;claim&quot;: &quot;存在素数 q 使 q∣N。&quot;,
+      &quot;why&quot;: &quot;由 A1、A2 知 k≥1 且各 pᵢ 为素数，故 P≥2；由 A3 知 N=P+1≥3&gt;1；任一大于 1 的整数必有素因子。此节点补足 A4 中取素因子的存在性依据。&quot;,
+      &quot;deps&quot;: [&quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;A4&quot;,
+      &quot;claim&quot;: &quot;取 N 的一个素因子 q。&quot;,
+      &quot;why&quot;: &quot;由存在素因子节点保证可按存在性实例取出这样的 q。&quot;,
+      &quot;deps&quot;: [&quot;exist_prime_factor&quot;],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;A4&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_divides_N&quot;,
+      &quot;claim&quot;: &quot;q∣N。&quot;,
+      &quot;why&quot;: &quot;A4 表明 q 是 N 的素因子，素因子的定义包含整除 N。&quot;,
+      &quot;deps&quot;: [&quot;A4&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_in_list&quot;,
+      &quot;claim&quot;: &quot;q∈{p₁,…,pₖ}。&quot;,
+      &quot;why&quot;: &quot;A4 给出 q 是素数；A1 假设全部素数恰为 p₁,…,pₖ，所以 q 必等于其中某个 pᵢ。&quot;,
+      &quot;deps&quot;: [&quot;A4&quot;, &quot;A1&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_divides_P&quot;,
+      &quot;claim&quot;: &quot;q∣P。&quot;,
+      &quot;why&quot;: &quot;由 q 属于列表知 q 等于某个 pᵢ；A2 中 P 是全部 pⱼ 的乘积，包含因子 pᵢ，故 q∣P。此节点与 q∣N 互不依赖。&quot;,
+      &quot;deps&quot;: [&quot;q_in_list&quot;, &quot;A2&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_ge_2&quot;,
+      &quot;claim&quot;: &quot;q≥2。&quot;,
+      &quot;why&quot;: &quot;A4 表明 q 是素数，而素数按定义是大于 1 的正整数。&quot;,
+      &quot;deps&quot;: [&quot;A4&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;q_divides_1&quot;,
+      &quot;claim&quot;: &quot;q∣1（q∣N 与 q∣P 两条整除关系在此首次汇合）。&quot;,
+      &quot;why&quot;: &quot;由 q∣N 与 q∣P 得 q∣(N−P)；A3 给出 N−P=(P+1)−P=1，故 q∣1。此前不存在同时依赖 q∣N 与 q∣P 的节点，这是两条关系的首次汇合位置。&quot;,
+      &quot;deps&quot;: [&quot;q_divides_N&quot;, &quot;q_divides_P&quot;, &quot;A3&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;contradiction&quot;,
+      &quot;claim&quot;: &quot;q≥2 与 q∣1 不能同时成立，产生矛盾。&quot;,
+      &quot;why&quot;: &quot;若正整数 q∣1，则 q 只能为 1；但 q_ge_2 已给出 q≥2，二者冲突。&quot;,
+      &quot;deps&quot;: [&quot;q_ge_2&quot;, &quot;q_divides_1&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;final&quot;,
+      &quot;claim&quot;: &quot;素数有无穷多个。&quot;,
+      &quot;why&quot;: &quot;A1 的有限列举假设与 q_ge_2、q_divides_1 导致矛盾，故否定 A1；不存在有限的全部素数列表，即素数有无穷多个。&quot;,
+      &quot;deps&quot;: [&quot;A1&quot;, &quot;contradiction&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    }
+  ],
+  &quot;end&quot;: &quot;final&quot;,
+  &quot;handoff&quot;: {
+    &quot;difficulty&quot;: &quot;难点在于区分两条整除关系：q∣N 直接来自 A4，而 q∣P 必须先由 A4 的“q 是素数”与 A1 的“全部素数”得到 q 属于列表，再由 A2 的乘积定义得到；二者不能以书写先后建立依赖。另一个易错点是把首次汇合提前到“取素因子”或“属于列表”，实际首次同时使用两条整除关系的位置是推出 q∣1 的节点。&quot;,
+    &quot;hint&quot;: &quot;可提示导学智能体依次核对四个依据：A4 前须先用 N&gt;1 补足素因子存在性；q 属于列表须同时使用 A4 的素数性与 A1 的全称列举；q∣P 使用列表归属与 A2，不依赖 q∣N；两条整除关系经整除对差封闭和 A3 的 N−P=1 首次汇合于 q∣1，最后用素数 q≥2 推出矛盾并否定 A1。&quot;,
+    &quot;review&quot;: &quot;请教师复核：四条原文的逐字复制及行号引用是否与《自编甲》v1 一致；用“任一大于 1 的整数必有素因子”补足存在性是否适合当前课程进度；q_divides_N 与 q_divides_P 是否符合“互不依赖”的要求；q_divides_1 是否确为首次汇合位置；以及“否定有限列举即素数无穷多”的表述是否需按教材定义进一步细化。所有节点均标为待核验，未声称经过人工或形式化验证。&quot;
+  }
+}</pre></details></article></div></div><div class="detail" hidden>
+    <article><h3>03　约去最大公因数后，解类如何计数</h3><p>两式有相同的整数解集。模 m/d 下的一个解类，提升为模 m 下的 d 个不同解类。d=m 时须覆盖全部剩余类。</p>
+    <div class="checks"><span><b>01</b>从整除定义双向推出约分等价</span><span><b>02</b>说明约分后互素及解类的存在唯一性</span><span><b>03</b>证明模 m 下 d 个提升两两不同且穷尽</span><span><b>04</b>正确处理 d=m，含 a=0</span></div><details><summary>查看相同题面</summary><pre>教师材料《自编乙》v1 研究线性同余。设 m&gt;1，a,b 为整数，d=gcd(a,m)，且 d∣b。
+B1 约去 d，得到 (a/d)x≡b/d (mod m/d)。
+【缺步】
+B2 所以原方程 ax≡b (mod m) 在模 m 下恰有 d 个解类。
+按“原文 B1、模型补全、原文 B2”的顺序展示，原文行须逐字保留。只补缺步，证明约去 d 前后等价、解类互异且无遗漏。不得额外假定 d&lt;m。最后单列需教师复核的边界情况。</pre></details></article>
+    <div class="pair"><article class="q"><div class="line"><h3><i></i>Qwen4-Max</h3><span class="tag">完整回答</span></div>
+    <small>49.753 秒　·　4,494 Token　·　约 ¥0.129360</small>
+    <p class="note">保留 B1 和 B2。用贝祖等式构造一个解，展开互素性、唯一性、提升与穷尽性证明。讨论了 d=m 和 a=0，适合逐步审阅。</p><details class="answer"><summary>展开原始回答</summary><pre>## 一、原文 B1（逐字保留）
+
+B1 约去 d，得到 (a/d)x≡b/d (mod m/d)。
+
+---
+
+## 二、模型补全（待核验，填补原【缺步】）
+
+**记号.** 由 d=gcd(a,m) 知 d≥1 且 d∣m；又 d∣a、题设 d∣b。令
+a₁=a/d，b₁=b/d，m₁=m/d，均为整数，且 m₁≥1（因 d∣m、m&gt;0，故 d≤m）。**全程不假定 d&lt;m。**
+
+**补步 1（约去前后的等价，整数解集层面）.** 对任意整数 x：
+m∣ax−b ⟺ 存在 k∈ℤ 使 ax−b=mk ⟺ 存在 k∈ℤ 使 d(a₁x−b₁)=d·m₁k ⟺ 存在 k∈ℤ 使 a₁x−b₁=m₁k ⟺ m₁∣a₁x−b₁。
+第三个等价双向成立：正向用 d≠0 的整数消去律，反向乘回 d。故
+ax≡b (mod m) ⟺ a₁x≡b₁ (mod m₁)
+作为关于**整数 x** 的命题等价，两式整数解集相同。（此处只是解集相等，尚不涉及模 m 与模 m₁ 的解类计数。）
+
+**补步 2（互素性）.** gcd(a₁,m₁)=1。设 e≥1 为 a₁,m₁ 的公因子，则 ed∣a 且 ed∣m，故 ed∣gcd(a,m)=d，于是 e∣1，e=1。此处用到 d 是**最大**公因子，而非仅是公因子。
+
+**补步 3（约化方程的解集恰为一个模 m₁ 的类）.**
+- 若 m₁&gt;1：由补步 2 及 Bézout，存在 u,v∈ℤ 使 ua₁+vm₁=1。取 x₀=ub₁，则 a₁x₀≡b₁ (mod m₁)，解存在。若 x 也是解，则 m₁∣a₁(x−x₀)，由 gcd(a₁,m₁)=1 得 m₁∣x−x₀。
+- 若 m₁=1：任何整数都满足 a₁x≡b₁ (mod 1)，解集为 ℤ；取 x₀=0，仍写成 0+1·ℤ。
+
+两种情形统一为：约化方程的整数解集 S={x₀+t·m₁ : t∈ℤ}，非空。
+
+**补步 4（提升为模 m 的 d 个候选类，且两两互异）.** 由补步 1，原方程的整数解集也是 S。取
+x_j=x₀+j·m₁，j=0,1,…,d−1。
+若 0≤j′&lt;j≤d−1 且 x_j≡x_{j′} (mod m)，则 dm₁∣(j−j′)m₁，约去 m₁≠0 得 d∣(j−j′)；但 0&lt;j−j′&lt;d，矛盾。故这 d 个解在模 m 下两两不同余。（仅用 d∣m，未用 d&lt;m；d=m 时 m₁=1，x_j=x₀+j，j=0,…,m−1，结论同样成立。）
+
+**补步 5（无遗漏）.** 任取原方程的解 x，由补步 3 有 x=x₀+t·m₁，t∈ℤ。带余除法：t=qd+j，0≤j&lt;d（对负 t 亦成立）。则
+x=x₀+j·m₁+q·(d·m₁)=x_j+qm≡x_j (mod m)。
+故每个解在模 m 下必落入补步 4 的 d 个类之一。
+
+**合并.** 由补步 1、3，原方程整数解集非空且等于 S；由补步 4、5，S 在模 m 下恰好分解为 [x₀],[x₀+m₁],…,[x₀+(d−1)m₁] 这 d 个互异剩余类，既无重复也无遗漏。
+
+---
+
+## 三、原文 B2（逐字保留）
+
+B2 所以原方程 ax≡b (mod m) 在模 m 下恰有 d 个解类。
+
+---
+
+## 四、需教师复核的边界情况（单列）
+
+1. **d=m（即 m∣a，此时题设 d∣b 即 m∣b）**：m₁=1，B1 写成&quot;(mod 1)&quot;。需确认本教材同余定义是否允许模为 1；若约定模&gt;1，B1 在此情形须单独措辞。此时补步 3 走 m₁=1 分支，补步 4 给出 m 个类，即模 m 的全部剩余类都是解，B2 的&quot;d 个&quot;仍成立，但&quot;恰有 d 个解类&quot;的表述在此退化情形是否需加注。
+2. **a=0**：d=gcd(0,m)=m，归入第 1 条；请确认教材对 gcd(0,m) 的定义与此一致。
+3. **d=1**：m₁=m，补步 4 只有 j=0 一项，退化为唯一解类；请核对与前面章节&quot;互素时唯一解&quot;定理的衔接与引用顺序。
+4. **补步 2 的引用**：gcd(a/d,m/d)=gcd(a,m)/d 是否已在课程中建立。此处给出了初等直接证明以避免循环引用；若教材已有该引理，可改为引用。
+5. **a、b 取负值或 b=0**：d 取正 gcd，补步 1 的消去与补步 5 的带余除法（要求 0≤j&lt;d，t 可为负）是否符合本教材的除法算法定理陈述。
+6. **&quot;解类&quot;的模数**：B2 明确按模 m 计数，补步 4、5 也按模 m 论证；请确认阅卷/讲授时不会与模 m₁ 下的唯一类混淆——补步 1 的等价只在整数解集层面，不能直接搬运解类个数。
+7. **B1 的&quot;约去&quot;必须同时约模**：只约 a、b 而不约 m 是常见错误，是否需要在缺步处显式点明（属教学提示，非数学缺口）。
+8. **未使用 d&lt;m**：d≤m 由 d∣m、m&gt;0 得到，d=m 已纳入论证；请确认这一处理与教材后续例题的口径一致。
+
+以上第二部分全部为模型新增推理，标记**待核验**，是否采纳由教师判定。</pre></details></article><article class="d"><div class="line"><h3><i></i>DeepSeek V4.1 Flash</h3><span class="tag">完整回答</span></div>
+    <small>16.634 秒　·　3,823 Token　·　约 ¥0.014461</small>
+    <p class="note">原文保留正确。直接使用互素线性同余唯一可解的结论，再证明不同提升的互异性和穷尽性。若尚未教过唯一解定理，需补充依据。</p><details class="answer"><summary>展开原始回答</summary><pre>材料原文 B1：  
+B1 约去 d，得到 (a/d)x≡b/d (mod m/d)。
+
+模型补全（新增推理，待核验）：  
+令 \(a&#x27;=a/d\)，\(b&#x27;=b/d\)，\(m&#x27;=m/d\)。由 \(d=\gcd(a,m)\)、\(d\mid b\)，有 \(a&#x27;,b&#x27;,m&#x27;\in\mathbb Z\) 且 \(m&#x27;&gt;0\)，并且
+\[
+\gcd(a&#x27;,m&#x27;)=1.
+\]
+等价性：因 \(a=da&#x27;\)、\(b=db&#x27;\)、\(m=dm&#x27;\)，
+\[
+ax\equiv b\pmod m
+\iff m\mid (ax-b)
+\iff dm&#x27;\mid d(a&#x27;x-b&#x27;)
+\iff m&#x27;\mid (a&#x27;x-b&#x27;)
+\iff a&#x27;x\equiv b&#x27;\pmod{m&#x27;}.
+\]
+因为 \(d&gt;0\)，中间的约去是双向等价。此推导未使用 \(d&lt;m\)。
+
+解类计数：由 \(\gcd(a&#x27;,m&#x27;)=1\)，同余式
+\[
+a&#x27;x\equiv b&#x27;\pmod{m&#x27;}
+\]
+在模 \(m&#x27;\) 下恰有一个解类，记其代表为 \(x_0\)。故约后方程的全部整数解为
+\[
+x=x_0+k m&#x27;,\qquad k\in\mathbb Z.
+\]
+模 \(m=dm&#x27;\) 时，只需考察 \(k=0,1,\dots,d-1\)，得到类
+\[
+x_0,\ x_0+m&#x27;,\ \dots,\ x_0+(d-1)m&#x27;.
+\]
+互异：若
+\[
+x_0+k m&#x27;\equiv x_0+l m&#x27;\pmod{dm&#x27;},
+\]
+则 \(dm&#x27;\mid (k-l)m&#x27;\)，因 \(m&#x27;&gt;0\)，等价于 \(d\mid(k-l)\)，故 \(k\equiv l\pmod d\)。因此上述 \(d\) 个类两两不同。  
+无遗漏：任一原方程的解都满足 \(x\equiv x_0\pmod{m&#x27;}\)，即 \(x=x_0+k m&#x27;\)；将 \(k\) 按模 \(d\) 归类，必与上述某一类相同。  
+当 \(m&#x27;=1\) 时，按“模 \(1\) 只有一个剩余类”理解，仍取 \(x=x_0+k\cdot1\)，由 \(k\bmod d\) 得到 \(d\) 个模 \(m=d\) 的类；上述论证仍成立。
+
+材料原文 B2：  
+B2 所以原方程 ax≡b (mod m) 在模 m 下恰有 d 个解类。
+
+需教师复核的边界情况：  
+1. \(d=m\)（等价于 \(m\mid a\)；又由 \(d\mid b\) 得 \(m\mid b\)）：此时 \(m&#x27;=1\)，约后方程为模 \(1\) 同余。本补全采用“模 \(1\) 只有一个剩余类”的约定，故原方程对任意 \(x\) 成立，模 \(m\) 下共有 \(m=d\) 个解类。请复核教材对模 \(1\) 同余及剩余类计数的表述是否与此一致。  
+2. \(d=1\)：此时 \(m&#x27;=m&gt;1\)，约后方程与原方程模数相同，恰有一个解类；属于上述结论的平凡情形。  
+3. \(a=0\) 的情形归入 \(d=m\)：此时 \(d=m\) 且 \(d\mid b\) 强制 \(m\mid b\)，解类数为 \(m=d\)。</pre></details></article></div></div><div class="detail" hidden>
+    <article><h3>04　先找出无效推断，再判断下游影响</h3><p>在反设内可得 N 为合数，但只需 N&gt;1 即可取素因子。C3 是首个无效推断。修复它的依据后，C4 可继续使用。</p>
+    <div class="checks"><span><b>01</b>在反设内正确判断 C2 且说明可省略</span><span><b>02</b>首错定位 C3，给出真正违背局部蕴含的数值例子</span><span><b>03</b>区分局部反例、反设与原命题</span><span><b>04</b>以穷尽性修复并重新检验 C4</span></div><details><summary>查看相同题面</summary><pre>请审阅教师材料《自编丙》v1 的反证草稿。
+C1 假设全部素数恰为 p₁,…,pₖ，记 P=p₁⋯pₖ，N=P+1。
+C2 因为 N 比列表中每个素数都大，所以在上述假设下 N 为合数，取它的素因子 q。
+C3 由 q∣N 直接推出 q∣P。
+C4 于是 q∣(N−P)=1，矛盾。
+逐行区分在反设下成立、推断错误、依赖上游的步骤，解释 C2 是否必须。逐字引用首个无效推断及其行号，用一个具体数值例子单独检验该局部推断，说明例子可以和不可以反驳什么。保持教师思路，另列最小修正与受影响的后续步骤。</pre></details></article>
+    <div class="pair"><article class="q"><div class="line"><h3><i></i>Qwen4-Max</h3><span class="tag">完整回答</span></div>
+    <small>60.332 秒　·　4,948 Token　·　约 ¥0.142480</small>
+    <p class="note">用 P=6、N=7、q=7 反驳局部推断，修正了 C3。但“C1 是假设……无真伪可驳”不成立。一个有限列表不能涵盖全部素数这一事实需要证明，单个例子只能否定这个列表的穷尽性。</p><details class="answer"><summary>展开原始回答</summary><pre># 《自编丙》v1 反证草稿审阅意见（面向教师/导学智能体）
+
+## 一、逐行判定
+
+| 行 | 材料原文（逐字） | 判定 | 依据 |
+|---|---|---|---|
+| C1 | 「假设全部素数恰为 p₁,…,pₖ，记 P=p₁⋯pₖ，N=P+1。」 | **反设下成立**（合法的假设与记号约定） | 反证法的标准起手；穷尽性假设在此引入，是后续唯一能把&quot;某素数&quot;钉回表中的前提。建议显式声明 k≥1（如 2 为素数），以保证 P≥2、N≥3&gt;1（此补充为**待核验**）。 |
+| C2 | 「因为 N 比列表中每个素数都大，所以在上述假设下 N 为合数，取它的素因子 q。」 | **反设下成立，但非必需**（依赖 C1） | P≥pᵢ ⇒ N=P+1&gt;pᵢ 无误；在&quot;表中即全部素数&quot;的假设下，N&gt;1 且不在表中 ⇒ N 非素数 ⇒ 合数。逻辑无误，但结论&quot;合数&quot;与大小比较对最终矛盾无贡献，详见第二节。 |
+| C3 | 「由 q∣N 直接推出 q∣P。」 | **首个无效推断**（所述理由不成立，缺关键前提；依赖 C1、C2 却未引用） | 整除关系不能由 q∣N 单独传给 P。正确链条需两条前提：q 是**素数**（C2 提供）＋ 表中素数**穷尽**（C1 提供）⇒ q=pᵢ ⇒ q∣P。原文以&quot;直接&quot;二字跳过这两条，理由部分为伪。 |
+| C4 | 「于是 q∣(N−P)=1，矛盾。」 | **依赖上游**：形式正确，但当前挂在无效的 C3 上 | 整除线性组合 q∣N、q∣P ⇒ q∣(N−P)=1 本身无误；矛盾还需点明 q≥2（素数）故 q∤1。C3 补齐后本行即成立。 |
+
+## 二、C2 是否必须
+
+**不必须。** 矛盾真正需要的只有两点：
+
+1. N&gt;1，故 N 有素因子 q（不需要 N 是合数，也不需要 N 与 pᵢ 比大小）；
+2. 由 C1 的穷尽性，q 必为某个 pᵢ，于是 q∣P。
+
+C2 中&quot;N 比每个素数都大 ⇒ N 为合数&quot;这一段是**在反设下才成立的绕路**：它把&quot;q 落在表内&quot;这一真正的关键，包装成了&quot;大小比较&quot;的副产品，反而遮蔽了 C3 的缺口。另需提醒：若教师日后想把本稿改写成构造性/直接版本（欧几里得式&quot;取 N 的素因子即得表外新素数&quot;），&quot;N 为合数&quot;会直接失效——例如 2·3+1=7、2·3·5+1=31 均为素数（此例为**自主生成**的算术核对）。保留 C2 不算错，但它使草稿对反设的依赖变得多余且脆弱。
+
+## 三、首个无效推断（逐字引用）
+
+&gt; **C3**：「由 q∣N 直接推出 q∣P。」
+
+性质说明：这是**理由无效/前提缺项**，而非&quot;结论在反设下为假&quot;。在 C1 之下 q∣P 是可导出的，只是不能&quot;由 q∣N 直接&quot;得到。
+
+## 四、局部数值检验（自主生成，非材料内容）
+
+取 P=6（=2·3），N=P+1=7，q=7（N 的素因子）。
+
+- q∣N：7∣7，成立；
+- q∣P：7∣6，不成立。
+
+**该例子可以反驳的**：C3 所声称的推理形式本身——&quot;由 q∣N 即可推出 q∣P&quot;作为一般整除规则不成立；因而 C3 现有的理由不足以支撑其结论，缺项（q 为素数且 q 在表内）是实质性的、不可省的。事实上 N=P+1 时 gcd(P,N)=1，任何 q&gt;1 都不可能同时整除二者，说明所述理由不仅不足，方向恰好相反。
+
+**该例子不可以反驳的**：
+
+- **不能反驳 C3 结论在反设下的可导出性**。任何具体数值都不满足 C1（不存在穷尽全部素数的有限表），故数值例子只能检验&quot;剥离反设后的局部推理规则&quot;，不能检验&quot;以 C1 为前提的条件性推断&quot;。本例中 7 是素数却不在表 {2,3} 内，恰恰说明例子落在反设之外。
+- **不能反驳 C1**：C1 是假设，不是断言，无真伪可驳。
+- **不能反驳 C2 在反设下的成立性**，也不能反驳 C4 的矛盾式推导。
+- **不能反驳定理本身**，更不能据此判定整篇草稿作废：缺陷可局部补齐。
+
+## 五、最小修正（**待核验**，由教师决定是否采纳）
+
+保持教师原有反证思路与 P、N=P+1、q、q∣1 的骨架，只改一行：
+
+&gt; **C3′**：由 C2，q 为素数；再由 C1&quot;p₁,…,pₖ 是全部素数&quot;，得 q∈{p₁,…,pₖ}，故 q∣P。
+
+可选（非必需）配套简化，教师若坚持保留合数论证亦无逻辑问题：
+
+&gt; **C2′**：因 P≥2，故 N=P+1≥3&gt;1，取 N 的一个素因子 q。（删去大小比较与&quot;N 为合数&quot;的判定。）
+&gt; **C4′**：于是 q∣(N−P)=1，而 q≥2，矛盾。（仅补出 q≥2 一句。）
+
+## 六、受影响的后续步骤与交接事项
+
+- **C4**：文字可不动，但其有效性来源由&quot;C3（无效）&quot;改为&quot;C3′（C1+C2）&quot;；建议按 C4′ 补 q≥2。矛盾结论与全篇结论不受影响。
+- **若采纳 C2′**：需核对全稿无他处引用&quot;N 为合数&quot;或&quot;N 大于表中每个素数&quot;——按 v1 文本，C3、C4 均未引用，删除安全；C3′ 所需的&quot;q 为素数&quot;仍由 C2′ 提供。
+- **若只采纳 C3′**：改动范围最小，C1、C2、C4 原文保留即可。
+- 待教师裁定项：(a) 是否在 C1 显式写入 k≥1；(b) 是否删除 C2 的冗余合数论证；(c) 是否保留反证形式（本审阅按&quot;保持教师思路&quot;处理，未改写为构造性证明）。
+
+以上数值核对与修正文本均为本次审阅生成，未引用外部材料，亦未经任何人工或形式化验证。</pre></details></article><article class="d"><div class="line"><h3><i></i>DeepSeek V4.1 Flash</h3><span class="tag">完整回答</span></div>
+    <small>28.545 秒　·　6,282 Token　·　约 ¥0.024234</small>
+    <p class="note">取 P=14、N=15、q=3，即使 N 是合数也不能直接推出 q∣P。修正正确。补充说明中把排除 q=N 与 q 在列表中相提并论，须明确后者仍要依赖反设的穷尽性。</p><details class="answer"><summary>展开原始回答</summary><pre>以下区分：《自编丙》v1原文用引号标出；状态判断和补全为审阅意见；具体数值例子、修正提案为自主生成，其中新增或修正的推理标“待核验”。
+
+## 1. 逐行状态
+
+| 行号 | 原文 | 状态与说明 |
+|---|---|---|
+| C1 | “假设全部素数恰为 p₁,…,pₖ，记 P=p₁⋯pₖ，N=P+1。” | 反设设定，不是待证推断。以下均在反设下讨论。通常列表非空，至少含素数2。 |
+| C2 | “因为 N 比列表中每个素数都大，所以在上述假设下 N 为合数，取它的素因子 q。” | 在反设下成立。N&gt;所有列表素数；若N为素数，则它应是列表中的素数，与“比每个都大”矛盾。又N&gt;1，故N为合数，合数有素因子q。此处还需补出隐含结论：由反设，q是列表中的某个素数；且因N为合数，q≠N。此补出为待核验。 |
+| C3 | “由 q∣N 直接推出 q∣P。” | 首个推断错误。结论“q∣P”在反设下其实可以成立，但不能“由q∣N直接推出”；其成立依据应是q属于列表，因此q∣P。 |
+| C4 | “于是 q∣(N−P)=1，矛盾。” | 依赖上游。若已有q∣N且q∣P，则q∣(N−P)=1，推理形式正确；又q为素数，q&gt;1，不可能整除1。但原草稿中q∣P来自错误的C3理由，故该行依赖上游。补正C3后C4可保留。 |
+
+## 2. 首个无效推断及局部检验
+
+首个无效推断为C3，逐字引用：
+
+&gt; “由 q∣N 直接推出 q∣P。”
+
+即行号 **C3**。无效之处是推理关系，不是断言“在反设下q∣P”必假。
+
+自主生成的局部数值例子：取  
+\[
+P=14,\qquad N=P+1=15,\qquad q=3.
+\]
+则 \(3\mid 15=N\)，但 \(3\nmid 14=P\)。因此“仅由 \(q\mid N\) 就推出 \(q\mid P\)”作为一般推断不成立。
+
+此例可以反驳：把“\(q\mid N\)”单独作为“\(q\mid P\)”的充分条件。  
+此例不可以反驳：在完整反设下，若额外已知“q是列表中的素数”，则 \(q\mid P\)；也不可以反驳C2在反设下的成立性，更不能作为原反证的反例，因为这里列表 \(\{2,7\}\) 并非“全部素数”，不满足C1的反设条件。该例只检验C3所写的那一个局部蕴含。
+
+## 3. C2是否必须
+
+- 按原反证主线，C2是有用且成立的步骤：它说明N不是素数，因而所取素因子q不是N本身，q必为列表中的某个素数，从而为 \(q\mid P\) 提供正确依据。
+- 但“N为合数”这一表述不是逻辑上绝对必须。也可直接取N的素因子q：若q=N，则N为素数且大于列表中每个素数，立即与反设矛盾；否则q是列表中的素数。因而可省“N为合数”的命名，但不能省去“q属于列表”或等价的排除q=N的论证。
+- 就当前草稿的最小修补而言，保留C2最省改动；只需补出q在列表中，并改正C3的理由。
+
+## 4. 最小修正与受影响步骤（待核验）
+
+保留C1、C2原文，补出C2隐含结论，并把C3改为依据反设而非依据 \(q\mid N\)：
+
+- C2后补：“由反设，q是列表中的某个素数。”【待核验】
+- C3改为：“由 q 是列表中的素数，故 q∣P；又由 C2 有 q∣N。”【待核验】
+- C4可保留为：“于是 q∣(N−P)=1，矛盾。”其依据改为上面的 \(q\mid P\) 与 \(q\mid N\)；并补明q为素数大于1。【待核验】
+
+受影响的后续步骤：C4的结论和形式不变，但其前提来源由“C3直接推出q∣P”改为“反设使q属于列表，从而q∣P”。C2保留即可；若删去“N为合数”的表述，则需相应补上q≠N或q属于列表的论证。</pre></details></article></div></div><div class="detail" hidden>
+    <article><h3>05　前 k 个素数的乘积加一是否总为素数</h3><p>前五个构造数是 3、7、31、211、2311，均为素数。第六个是 30031=59×509。能保证的是出现列表以外的素因子。</p>
+    <div class="checks"><span><b>01</b>算对 k=6 的构造数及非平凡因子</span><span><b>02</b>核对所有更小 k 的数值</span><span><b>03</b>给出可复核的素性检查，尤其是 2311</span><span><b>04</b>区分新素因子与构造数本身为素数</span></div><details><summary>查看相同题面</summary><pre>审核命题“对每个正整数 k，前 k 个素数的乘积加一都是素数”。若为假，给出最小的 k 和可手算复核的因数分解，并提供足以核查最小性的证据（大数可以给出完整试除范围及余数，或等价的可执行短算法和对应结果）。说明原命题失败后，欧几里得构造仍能保证什么，给出理由。</pre></details></article>
+    <div class="pair"><article class="q"><div class="line"><h3><i></i>Qwen4-Max</h3><span class="tag">输出截断</span></div>
+    <small>76.841 秒　·　8,398 Token　·　约 ¥0.247820</small>
+    <p class="note">达到 8,192 Token 输出上限，其中 6,144 用于思考。接口明确报告截断，平台未保留残缺正文。该题无法评定数学正确性，费用计入总额。</p></article><article class="d"><div class="line"><h3><i></i>DeepSeek V4.1 Flash</h3><span class="tag">完整回答</span></div>
+    <small>37.623 秒　·　5,686 Token　·　约 ¥0.022105</small>
+    <p class="note">给出最小反例 k=6。复算了 2311 对 2 至 47 范围内全部 15 个素数的余数，也复核了 211 和 509 的试除结果及因式分解，均一致。</p><details class="answer"><summary>展开原始回答</summary><pre>【材料原文】  
+命题：“对每个正整数 \(k\)，前 \(k\) 个素数的乘积加一都是素数”。
+
+【审核结论（模型生成，待核验）】  
+该命题为假；最小反例为 \(k=6\)。
+
+【模型补全：最小性核查（待核验）】  
+前六个素数为 \(2,3,5,7,11,13\)。对 \(k=1,\dots,5\)，相应数为：
+
+| \(k\) | 前 \(k\) 个素数乘积加一 | 平方根上界内需试除的素数 | 余数 |
+|---|---|---|---|
+| 1 | \(2+1=3\) | 无（\(2&gt;\sqrt3\)） | — |
+| 2 | \(2\cdot3+1=7\) | \(2\) | \(7\bmod2=1\) |
+| 3 | \(2\cdot3\cdot5+1=31\) | \(2,3,5\) | \(31\bmod2=1,\ 31\bmod3=1,\ 31\bmod5=1\) |
+| 4 | \(2\cdot3\cdot5\cdot7+1=211\) | \(2,3,5,7,11,13\) | \(211\bmod2=1,\bmod3=1,\bmod5=1,\bmod7=1,\bmod11=2,\bmod13=3\) |
+| 5 | \(2\cdot3\cdot5\cdot7\cdot11+1=2311\) | \(2,3,5,7,11,13,17,19,23,29,31,37,41,43,47\) | 依次为 \(1,1,1,1,1,10,16,12,11,20,17,17,15,32,8\) |
+
+其中 \(\sqrt{2311}\approx48.07\)，故试除到 \(47\) 已完整；上述余数均非零，所以 \(3,7,31,211,2311\) 均为素数。这给出 \(k=1,\dots,5\) 均成立。
+
+对于 \(k=6\)：
+\[
+2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30030+1=30031=59\times509.
+\]
+核验：\(59\times509=59(500+9)=29500+531=30031\)。  
+\(59\) 为素数；\(\sqrt{509}\approx22.56\)，用 \(2,3,5,7,11,13,17,19\) 试除，余数依次为
+\[
+1,2,4,5,3,2,16,15,
+\]
+均非零，故 \(509\) 也是素数。因此 \(30031\) 是合数。
+
+【模型生成的说明：欧几里得构造仍保证什么（待核验）】  
+对任意有限个互异素数 \(p_1,\dots,p_k\)，令
+\[
+N=p_1\cdots p_k+1.
+\]
+\(N&gt;1\)，故有素因子 \(q\)。若 \(q\) 等于某个 \(p_i\)，则 \(q\mid p_1\cdots p_k\) 且 \(q\mid N\)，从而 \(q\mid(N-p_1\cdots p_k)=1\)，矛盾。因此 \(q\) 不在给定素数集合中。
+
+特别地，取前 \(k\) 个素数时，构造仍保证：\(N\) 至少有一个素因子不在前 \(k\) 个素数中；由于前 \(k\) 个素数包含所有不超过第 \(k\) 个素数的素数，这些新素因子都大于第 \(k\) 个素数。由此可推出素数有无穷多个。该构造**不保证** \(N\) 本身是素数。本题 \(k=6\) 时 \(30031=59\times509\)，两个素因子 \(59,509\) 都大于 \(13\)，正符合这一保证。
+
+【交接内容（自主生成，供教师决定是否采纳）】  
+可向导学智能体交接：命题为假；最小反例 \(k=6\)；反例分解为 \(30031=59\times509\)；最小性由 \(k=1,\dots,5\) 的完整试除表核查；欧几里得构造只保证产生不在原有限素数集合中的新素因子，从而保证素数无限，不保证乘积加一本身为素数。以上计算与说明均标为待核验。</pre></details></article></div></div><div class="detail" hidden>
+    <article><h3>06　奇素数幂同余与导学交接</h3><p>两因子相差 2，奇素数不能同时整除它们。可消去与 p^e 互素的因子。若 p=2，取 x=3 和 e=3，模 8 下 3²≡1，但 3 不同余于 1 或 −1。</p>
+    <div class="checks"><span><b>01</b>正确转写 p^e∣(x−1)(x+1)</span><span><b>02</b>用差为 2 或同等依据排除 p 同时整除两因子</span><span><b>03</b>证明整个 p^e 落在一边而非误用素数引理</span><span><b>04</b>给出并验证 p=2 时的反例，包含两种符号</span></div><details><summary>查看相同题面</summary><pre>把下述材料整理成可以交给导学智能体的 JSON。自编丁 v1 的原文为
+D1 设 p 为奇素数，e≥2 为整数，x 为整数。
+D2 已知 x²≡1 (mod p^e)。
+证明 x≡1 或 x≡−1 (mod p^e)。两行原文各保留一次。教师另有批注“素数幂整除乘积，就整除其中某个因子”。请在依据中解释批注的适用条件，避免用错。不要把批注作为图的前提。在 handoff.review 给出 p=2 时原结论可能失败的具体反例与核算，并保留教师审核权。handoff.hint 只交付提示依据，不能包含最终答案。
+仅返回一个合法 JSON 对象，不加代码围栏、注释或额外字段。顶层含 nodes、end、handoff。nodes 是按依赖顺序排列的节点数组（4 至 14 项），每个节点恰含 id、claim、why、deps、origin、ref、status。id 是唯一的非空字符串，claim 是单条结论，why 是非空依据，deps 是不重复的直接前驱 id 字符串数组，只能引用前面节点，根节点用空数组。原文节点的 origin 为“原文”，claim 逐字复制含标点的整行正文（不含行号），ref 为对应行号字符串。其余节点 origin 为“补全”或“自主”，ref 为 null。所有节点 status 均为“待核验”。end 是最后一个节点的 id，每个节点都必须参与该结论。handoff 恰含 difficulty、hint、review 三个非空字符串，依次给出难点、给导学智能体的提示依据和须教师复核的内容。</pre></details></article>
+    <div class="pair"><article class="q"><div class="line"><h3><i></i>Qwen4-Max</h3><span class="tag">7 节点 · 结构通过</span></div>
+    <small>51.459 秒　·　5,439 Token　·　约 ¥0.153110</small>
+    <p class="note">7 个节点。用互素消去完成证明，给出模 8 反例。hint 字段在告诫不要透露结论时写出了 x≡±1，直接转发会泄题。另需将“只在”改成“一个充分条件是”。</p><details class="answer"><summary>展开原始回答</summary><pre>{
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;n1&quot;,
+      &quot;claim&quot;: &quot;设 p 为奇素数，e≥2 为整数，x 为整数。&quot;,
+      &quot;why&quot;: &quot;材料原文 D1，给出全部前提：p 为奇素数（故 p≥3）、e≥2、x 为整数。作为根节点，不依赖其他节点。&quot;,
+      &quot;deps&quot;: [],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;D1&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n2&quot;,
+      &quot;claim&quot;: &quot;已知 x²≡1 (mod p^e)。&quot;,
+      &quot;why&quot;: &quot;材料原文 D2，给出待处理的同余条件。作为根节点，不依赖其他节点。&quot;,
+      &quot;deps&quot;: [],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;D2&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n3&quot;,
+      &quot;claim&quot;: &quot;p^e 整除 (x−1)(x+1)。&quot;,
+      &quot;why&quot;: &quot;模型补全：按同余定义，x²≡1 (mod p^e) 等价于 p^e | x²−1；再用恒等式 x²−1=(x−1)(x+1) 即得。此步只用到整数的因式分解，不涉及任何素性条件。&quot;,
+      &quot;deps&quot;: [&quot;n2&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n4&quot;,
+      &quot;claim&quot;: &quot;p 不能同时整除 x−1 与 x+1。&quot;,
+      &quot;why&quot;: &quot;模型补全：若 p | x−1 且 p | x+1，则 p 整除两者之差 (x+1)−(x−1)=2，于是 p | 2 迫使 p=2，与 D1 中 p 为奇素数矛盾。此处 p 为奇素数是唯一用到的前提，e≥2 在本步不需要。&quot;,
+      &quot;deps&quot;: [&quot;n1&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n5&quot;,
+      &quot;claim&quot;: &quot;x−1 与 x+1 中至少有一个与 p^e 互素。&quot;,
+      &quot;why&quot;: &quot;模型补全：p 为素数且 e≥2，故 p^e 的素因子只有 p，从而 gcd(a,p^e)=1 当且仅当 p∤a。由 n4，两因子中至多一个被 p 整除，另一个不被 p 整除，故它与 p^e 互素。&quot;,
+      &quot;deps&quot;: [&quot;n1&quot;, &quot;n4&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n6&quot;,
+      &quot;claim&quot;: &quot;p^e 整除 x−1，或者 p^e 整除 x+1。&quot;,
+      &quot;why&quot;: &quot;模型补全，并在此解释教师批注的适用条件：批注“素数幂整除乘积，就整除其中某个因子”一般不成立，例如 p=3、e=2 时 9 | 3·6=18，但 9∤3 且 9∤6；素数的欧几里得引理只对一次幂 p 无条件成立，对 p^e（e≥2）必须附加“两因子中至多一个含素因子 p”（等价地：有一个因子与 p^e 互素）这一条件，才能把全部 e 个 p 集中到同一个因子上。本题该条件由 n5 提供：若 gcd(x−1,p^e)=1，由互素消去（Gauss 引理）从 n3 的 p^e | (x−1)(x+1) 得 p^e | x+1；若 gcd(x+1,p^e)=1，同理得 p^e | x−1。批注在此仅作解释性说明，不作为本图的前提节点。&quot;,
+      &quot;deps&quot;: [&quot;n3&quot;, &quot;n5&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n7&quot;,
+      &quot;claim&quot;: &quot;x≡1 (mod p^e) 或 x≡−1 (mod p^e)。&quot;,
+      &quot;why&quot;: &quot;模型补全：整除与同余互译，p^e | x−1 等价于 x≡1 (mod p^e)，p^e | x+1 等价于 x≡−1 (mod p^e)；对 n6 的两种情形分别翻译即得题目所要证的结论（原文中未编号的目标句，故 ref 记为 null）。&quot;,
+      &quot;deps&quot;: [&quot;n6&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    }
+  ],
+  &quot;end&quot;: &quot;n7&quot;,
+  &quot;handoff&quot;: {
+    &quot;difficulty&quot;: &quot;难点集中在从 p^e | (x−1)(x+1) 过渡到 p^e 整除单个因子这一步：学生常把教师批注“素数幂整除乘积就整除某因子”误当作无条件定理，而它只在两因子中至多一个含 p 时成立。因此需要先利用 (x+1)−(x−1)=2 与 p 为奇素数排除 p 同时整除两因子，再由此得到某因子与 p^e 互素，最后用互素消去（Gauss 引理）完成。次要难点是整除语言与同余语言的互译，以及理解奇素数条件在哪一步被真正用到（p=2 时该步失效）。&quot;,
+    &quot;hint&quot;: &quot;仅交付提示依据，不含最终答案：(1) 提示学生把同余条件按定义写成整除式，并对 x²−1 作因式分解，观察两个因子之差是多少；(2) 追问这个差与 p 为奇素数之间的关系，请学生自行判断 p 能否同时整除两个因子；(3) 让学生复述欧几里得引理的原始形式（素数 p，而非 p^e），并自查把它直接推广到素数幂是否成立——可请学生尝试 p=3、e=2，寻找满足 9 | ab 但 9∤a、9∤b 的整数 a,b；(4) 若学生找到反例，引导其总结使批注成立所需的附加条件，并回顾互素条件下的整除消去律及其前提；(5) 提醒学生在最后一步把整除结论翻译回同余式，并检查是否覆盖了全部情形。提示中不得给出 x≡±1 的结论或完整的因子归属论证。&quot;,
+    &quot;review&quot;: &quot;须教师复核的内容：(1) p=2 时原结论可能失败的具体反例与核算——取 p=2、e=3，p^e=8，x=3：x²=9，9−1=8 被 8 整除，故 x²≡1 (mod 8) 成立；但 3−1=2 不被 8 整除，3+1=4 不被 8 整除，即 3≢1 (mod 8) 且 3≢−1≡7 (mod 8)。同模数下 x=5 亦然：25−1=24=8·3，故 25≡1 (mod 8)，而 5−1=4、5+1=6 均不被 8 整除，5≢1 且 5≢7 (mod 8)。失效原因：(x+1)−(x−1)=2 此时被 p=2 整除，两因子可同时含 2（如 2·4=8），2 的幂被分摊到两个因子上，n4、n5 的推理不再成立。可对照 p=2、e=2：模 4 时 3≡−1 (mod 4)，结论仍成立，说明失败需 e≥3，请教师确认是否补充这一边界讨论。(2) 教师批注的适用条件表述（须附加“两因子中至多一个含 p”或“某因子与 p^e 互素”）及其反例 9 | 3·6 是否采纳，批注未被列为图的前提节点，只写入 n6 的依据。(3) n3–n7 均为模型补全，全部节点 status 为“待核验”，是否采纳、是否需要补写 Gauss 引理的独立证明由教师决定。本材料为题面自编，未引用外部来源，也未经人工或形式化验证，最终审核权保留在教师。&quot;
+  }
+}</pre></details></article><article class="d"><div class="line"><h3><i></i>DeepSeek V4.1 Flash</h3><span class="tag">9 节点 · 结构通过</span></div>
+    <small>16.777 秒　·　5,070 Token　·　约 ¥0.018759</small>
+    <p class="note">9 个节点。给出指数分配解释与模 8 反例，hint 未写出最终结论。使用 v_p 时应先单列 x=±1 或约定 v_p(0)=+∞。通用引理 n7 也可从具体情形 n6 中拆出。</p><details class="answer"><summary>展开原始回答</summary><pre>{
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;n1&quot;,
+      &quot;claim&quot;: &quot;设 p 为奇素数，e≥2 为整数，x 为整数。&quot;,
+      &quot;why&quot;: &quot;材料原文，作为后续论证的设定。&quot;,
+      &quot;deps&quot;: [],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;D1&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n2&quot;,
+      &quot;claim&quot;: &quot;已知 x²≡1 (mod p^e)。&quot;,
+      &quot;why&quot;: &quot;材料原文，给出同余条件。&quot;,
+      &quot;deps&quot;: [&quot;n1&quot;],
+      &quot;origin&quot;: &quot;原文&quot;,
+      &quot;ref&quot;: &quot;D2&quot;,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n3&quot;,
+      &quot;claim&quot;: &quot;(x−1)(x+1)=x²−1。&quot;,
+      &quot;why&quot;: &quot;由整数乘法展开可得。&quot;,
+      &quot;deps&quot;: [&quot;n1&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n4&quot;,
+      &quot;claim&quot;: &quot;p^e 整除 (x−1)(x+1)。&quot;,
+      &quot;why&quot;: &quot;由 n2 的同余式等价于 p^e 整除 x²−1，再结合 n3 的因式分解得到。&quot;,
+      &quot;deps&quot;: [&quot;n2&quot;, &quot;n3&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n5&quot;,
+      &quot;claim&quot;: &quot;gcd(x−1,x+1) 整除 2。&quot;,
+      &quot;why&quot;: &quot;任一同时整除 x−1 与 x+1 的整数也整除二者之差 (x+1)−(x−1)=2，故最大公因数整除 2。&quot;,
+      &quot;deps&quot;: [&quot;n1&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n6&quot;,
+      &quot;claim&quot;: &quot;p 不整除 gcd(x−1,x+1)。&quot;,
+      &quot;why&quot;: &quot;由 n1 知 p 为奇素数，故 p 不整除 2；再由 n5 知 gcd(x−1,x+1) 整除 2，因而其素因子中不含 p。&quot;,
+      &quot;deps&quot;: [&quot;n1&quot;, &quot;n5&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n7&quot;,
+      &quot;claim&quot;: &quot;若 p 为素数、e≥1、a,b 为整数、p∤gcd(a,b) 且 p^e 整除 ab，则 p^e 整除 a 或 p^e 整除 b。&quot;,
+      &quot;why&quot;: &quot;这是教师批注“素数幂整除乘积，就整除其中某个因子”的附加条件形式。记 v_p(n) 为 n 中 p 的指数；由 p^e 整除 ab 得 v_p(a)+v_p(b)≥e。条件 p∤gcd(a,b) 保证 a,b 不可能同时被 p 整除，即二者中至多一个具有正的 p-进指数；因此全部 p-进指数必须集中在同一个因子中，该因子的 p-进指数至少为 e。若把批注无条件理解为“p^e 整除 ab 必推出 p^e 整除 a 或 b”，则一般并不成立，因为 p 可同时整除 a 与 b 并使指数分散在两个因子中；本节点只采用带条件的表述。&quot;,
+      &quot;deps&quot;: [&quot;n1&quot;, &quot;n6&quot;],
+      &quot;origin&quot;: &quot;自主&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n8&quot;,
+      &quot;claim&quot;: &quot;p^e 整除 x−1 或 p^e 整除 x+1。&quot;,
+      &quot;why&quot;: &quot;在 n7 中取 a=x−1、b=x+1：n4 给出 p^e 整除 ab，n6 给出 p∤gcd(a,b)，故 n7 的条件全部满足。&quot;,
+      &quot;deps&quot;: [&quot;n4&quot;, &quot;n6&quot;, &quot;n7&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    },
+    {
+      &quot;id&quot;: &quot;n9&quot;,
+      &quot;claim&quot;: &quot;x≡1 (mod p^e) 或 x≡−1 (mod p^e)。&quot;,
+      &quot;why&quot;: &quot;由 n8，p^e 整除 x−1 等价于 x≡1 (mod p^e)，p^e 整除 x+1 等价于 x≡−1 (mod p^e)，故二者至少一个成立。&quot;,
+      &quot;deps&quot;: [&quot;n8&quot;],
+      &quot;origin&quot;: &quot;补全&quot;,
+      &quot;ref&quot;: null,
+      &quot;status&quot;: &quot;待核验&quot;
+    }
+  ],
+  &quot;end&quot;: &quot;n9&quot;,
+  &quot;handoff&quot;: {
+    &quot;difficulty&quot;: &quot;难点在于素数幂整除乘积时，p 的指数可能分散在两个因子中；必须先检查两因子的最大公因数是否含 p，才能使用“整除某个因子”的结论。还须识别 p 为奇素数这一条件排除了 p=2 同时整除两个相邻奇偶性因子所致的指数分散情形。&quot;,
+    &quot;hint&quot;: &quot;建议先考察两个因子的最大公因数可能含有哪些素因子，再核对“素数幂整除乘积就整除某个因子”这一说法是否具备所需附加条件；判断 p 的指数能否集中到一个因子时，要特别检查 p 是否可能同时整除两个因子。&quot;,
+    &quot;review&quot;: &quot;本证明中的条件化引理 n7 及其应用标记为“待核验”，是否采纳由教师决定。须重点复核教师批注的适用条件：p^e 整除 ab 本身并不必然推出 p^e 整除 a 或 p^e 整除 b。若取 p=2、e=3、x=3，则 x²=9≡1 (mod 8)，但 3 模 8 既不同余于 1，也不同余于 −1（模 8 下 −1≡7）；核算得 x−1=2、x+1=4，二者最大公因数为 2，v_2(2)=1、v_2(4)=2，指数 1+2=3 分散在两个因子中，故 8 整除 (x−1)(x+1)=8，却不整除 x−1 或 x+1。这正说明原结论在 p=2 时可能失败，也说明批注只能在附加不共享 p 的条件后用于 p 为奇素数的情形。&quot;
+  }
+}</pre></details></article></div></div>
+</section>
+<section class="card"><h3>如何解读本次结果</h3>
+
+    <p class="note">两款模型每轮同时接收同一道自编题。开启思考，总输出上限均为 8,192 Token，时间预算 90 秒。千问思考预算为 6,144，温度 1.0。DeepSeek 采用官方默认思考强度，未传温度。每题使用独立会话，共 12 次真实请求，无重试、备用模型、课件或学生资料。</p>
+    <p class="note">每题预先列出 4 个数学核验点。第 02、06 题另用程序检查首次 JSON 解析、字段、引文与依赖图。独立证明抽查 8,550 组参数，同余解类核对 78,551 组参数，奇素数幂核对 50,705 个剩余类。有限枚举只能辅助发现反例。评语由开发助手复核，未经教师签审或形式化证明。</p>
+    <p class="note">* 千问第 05 题被截断，保留用量和耗时，不纳入完整回答耗时中位数。其余 5 道共同完成题的耗时中位数分别为 51.46 秒与 16.78 秒。两家缓存命中量均为 0。千问输入 / 输出单价为每百万 Token 10 / 30 元，DeepSeek 空闲时段为 1 / 4 元，思考用量已含在输出中。合计约 ¥1.0693。</p>
+<details><summary>查看每道题共用的系统指令</summary><pre>你在协助《信息安全数学基础》教师审阅证明。仅面向教师和导学智能体，用中文作答，不直接向学生讲解。材料均为本题自编，不能虚构来源或声称经过人工、形式化验证。区分材料原文、模型补全和自主生成。模型新增或修正的推理标为“待核验”，由教师决定是否采纳。只给出可复查的数学论证和所要求的交接内容，无须描述内部思考过程。</pre></details>
+</section>
+<footer>费用根据 <a href="https://platform.qianwenai.com/docs/developer-guides/getting-started/pricing">千问官方计费说明</a> 与 <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 官方分时价格</a> 估算。最终扣费以实际账单为准。此离线报告不会向模型发送请求。</footer>
+</main>
+<script>
+function switchGroup(group,items){
+const buttons=Array.from(document.querySelectorAll(group+' button'));
+const panels=Array.from(document.querySelectorAll(items));
+buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+ buttons.forEach((v,j)=>{v.classList.toggle('active',i===j);v.setAttribute('aria-pressed',i===j?'true':'false')});
+ panels.forEach((p,j)=>p.hidden=(i!==j));
+}));
+}
+switchGroup('.toggle','.compare table');
+switchGroup('.tabs','.detail');
+document.querySelector('#show').addEventListener('change',e=>document.querySelectorAll('details.answer').forEach(d=>d.open=e.target.checked));
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+[
+  {
+    "case": "W1",
+    "provider": "deepseek-official",
+    "outcome": "review",
+    "accepted": true,
+    "resume": null,
+    "notes": [
+      "仅达到局部目标，仍依赖假设 g1。",
+      "已核对结构与可定位的依据。定理适用性、一般推理和教学建议仍须教师复核。"
+    ],
+    "prompt_version": "proof-prompt/2"
+  },
+  {
+    "case": "W2",
+    "provider": "deepseek-official",
+    "outcome": "review",
+    "accepted": true,
+    "resume": null,
+    "notes": [
+      "仅达到局部目标，仍依赖假设 n1。",
+      "已核对结构与可定位的依据。定理适用性、一般推理和教学建议仍须教师复核。"
+    ],
+    "prompt_version": "proof-prompt/2"
+  },
+  {
+    "case": "W3",
+    "provider": "deepseek-official",
+    "outcome": "review",
+    "accepted": true,
+    "resume": null,
+    "notes": [
+      "已核对结构与可定位的依据。定理适用性、一般推理和教学建议仍须教师复核。"
+    ],
+    "prompt_version": "proof-prompt/2"
+  },
+  {
+    "case": "W4",
+    "provider": "deepseek-official",
+    "outcome": "partial",
+    "accepted": false,
+    "resume": {
+      "step": "T6",
+      "at": null,
+      "reason": "已指出命题有反例，不能同时交付成立证明。"
+    },
+    "notes": [
+      "T6 · 已指出命题有反例，不能同时交付成立证明。"
+    ],
+    "prompt_version": "proof-prompt/2"
+  }
+]

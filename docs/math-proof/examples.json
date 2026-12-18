@@ -1,0 +1,531 @@
+{
+  "W1_packet": {
+    "objective": "在给定的反设下，核对 q∣P 的依据。",
+    "focus": "核对 L4 与 L5，L3 的存在性已给定。",
+    "allowed_rules": ["整除定义","素因子定义","整数乘法"],
+    "facts": [
+      {"ref":"L1","role":"given","text":"反设 p₁,…,pₖ 是全部素数，k≥1。"},
+      {"ref":"L2","role":"given","text":"记 P=p₁⋯pₖ，N=P+1。"},
+      {"ref":"L3","role":"given","text":"已取到 N 的一个素因子 q。"},
+      {"ref":"L4","role":"line","text":"q 是素数，故在列表中。"},
+      {"ref":"L5","role":"line","text":"q 是 P 的乘数，故 q∣P。"}
+    ]
+  },
+  "W1_draft": {
+    "case": "existing",
+    "paths": [
+      {
+        "id": "main",
+        "method": "反证中的局部推理",
+        "nodes": [
+          {
+            "id": "A",
+            "kind": "assume",
+            "claim": "反设 p₁,…,pₖ 是全部素数，k≥1。",
+            "why": "本题给出有限列表穷尽全部素数的反设。",
+            "deps": [],
+            "refs": ["L1"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "B",
+            "kind": "define",
+            "claim": "记 P=p₁⋯pₖ，N=P+1。",
+            "why": "在 A 的列表上定义乘积和构造数。",
+            "deps": ["A"],
+            "refs": ["L2"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "D",
+            "kind": "given",
+            "claim": "已取到 N 的一个素因子 q。",
+            "why": "题目给定取到该素因子，B 确定了 N。此处未证明存在性。",
+            "deps": ["B"],
+            "refs": ["L3"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "E",
+            "kind": "derive",
+            "claim": "q 是素数，故在列表中。",
+            "why": "D 给出 q 的素性，A 覆盖全部素数。",
+            "deps": ["A","D"],
+            "refs": ["L4"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "F",
+            "kind": "conclude",
+            "claim": "q 是 P 的乘数，故 q∣P。",
+            "why": "由 E 知 q 是 B 的乘积中的一项，剩余因子的积为整数。只有一项时取整数商 1。",
+            "deps": ["B","E"],
+            "refs": ["L5"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          }
+        ],
+        "end": "F"
+      }
+    ],
+    "issues": [],
+    "teaching": [{"node":"F","difficulty":"区分素因子身份与列表归属。","check":"能分别说明因子来自哪里，列举条件在哪里使用。","back":["E","B"]}]
+  },
+  "W2_task": {
+    "task_id": "demo-W2",
+    "receiver": "Math_Proof_Agent",
+    "task_type": "debug",
+    "input": "{\"v\":\"proof/1\",\"request_id\":\"req-W2\"}",
+    "context": {"topic":"素数有无穷多个","student_id":null},
+    "route": []
+  },
+  "W2_request": {"v":"proof/1","request_id":"req-W2"},
+  "W2_binding": {
+    "v": "proof/1",
+    "kind": "binding",
+    "request_id": "req-W2",
+    "task_id": "demo-W2",
+    "matter_id": "matter-W2",
+    "course": "math",
+    "material": "chapter-01",
+    "version": 1,
+    "revision": 1,
+    "topic": "素数有无穷多个",
+    "purpose": "analyze",
+    "audience": "review",
+    "stage": "review",
+    "node": null,
+    "level": null,
+    "providers": ["deepseek-official","qwen-official"]
+  },
+  "W2_packet": {
+    "objective": "在给定的反设下，核对 q∣P 的依据。",
+    "focus": "仅检查 L4 的理由。L3 的存在性已作为本题前提。",
+    "allowed_rules": ["整除定义","素因子定义","整数乘法"],
+    "facts": [
+      {"ref":"L1","role":"given","text":"反设 p₁,…,pₖ 是全部素数，k≥1。"},
+      {"ref":"L2","role":"given","text":"记 P=p₁⋯pₖ，N=P+1。"},
+      {"ref":"L3","role":"given","text":"已取到 N 的一个素因子 q。"},
+      {"ref":"L4","role":"line","text":"故 q∣P。"}
+    ]
+  },
+  "W2_draft": {
+    "case": "gap",
+    "paths": [
+      {
+        "id": "main",
+        "method": "反证中的局部推理",
+        "nodes": [
+          {
+            "id": "A",
+            "kind": "assume",
+            "claim": "反设 p₁,…,pₖ 是全部素数，k≥1。",
+            "why": "本题给出有限列表穷尽全部素数的反设。",
+            "deps": [],
+            "refs": ["L1"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "B",
+            "kind": "define",
+            "claim": "记 P=p₁⋯pₖ，N=P+1。",
+            "why": "在 A 的列表上定义乘积和构造数。",
+            "deps": ["A"],
+            "refs": ["L2"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "D",
+            "kind": "given",
+            "claim": "已取到 N 的一个素因子 q。",
+            "why": "题目给定取到该素因子，B 确定了 N。此处未证明存在性。",
+            "deps": ["B"],
+            "refs": ["L3"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "E",
+            "kind": "derive",
+            "claim": "q 是素数，故 q 在列表中。",
+            "why": "D 给出 q 的素性，A 覆盖全部素数。",
+            "deps": ["A","D"],
+            "refs": [],
+            "origin": "大模型补全内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "F",
+            "kind": "conclude",
+            "claim": "故 q∣P。",
+            "why": "由 E 知 q 是 B 的乘积中的一项，剩余因子的积为整数。只有一项时取整数商 1。",
+            "deps": ["B","E"],
+            "refs": ["L4"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          }
+        ],
+        "end": "F"
+      }
+    ],
+    "issues": [
+      {
+        "kind": "omission",
+        "at": "L4",
+        "detail": "L3 与 L4 之间没有说明 q 为什么是乘积中的一项。",
+        "affected": ["L4"],
+        "repair": "在 L4 前补入 E，再核对 F。",
+        "example": null
+      }
+    ],
+    "teaching": [{"node":"F","difficulty":"区分素因子身份与列表归属。","check":"能分别说明因子来自哪里，列举条件在哪里使用。","back":["E","B"]}]
+  },
+  "W2_report": {
+    "v": "proof/1",
+    "kind": "report",
+    "artifact_id": "doc-W2",
+    "request_id": "req-W2",
+    "verification": "待核验",
+    "evidence": [
+      {
+        "ref": "L1",
+        "role": "given",
+        "text": "反设 p₁,…,pₖ 是全部素数，k≥1。",
+        "material": "exercise-W2",
+        "revision": 1,
+        "page": null,
+        "locator": "L1",
+        "via": "教师原始内容",
+        "origin": "教师原始内容"
+      },
+      {
+        "ref": "L2",
+        "role": "given",
+        "text": "记 P=p₁⋯pₖ，N=P+1。",
+        "material": "exercise-W2",
+        "revision": 1,
+        "page": null,
+        "locator": "L2",
+        "via": "教师原始内容",
+        "origin": "教师原始内容"
+      },
+      {
+        "ref": "L3",
+        "role": "given",
+        "text": "已取到 N 的一个素因子 q。",
+        "material": "exercise-W2",
+        "revision": 1,
+        "page": null,
+        "locator": "L3",
+        "via": "教师原始内容",
+        "origin": "教师原始内容"
+      },
+      {
+        "ref": "L4",
+        "role": "line",
+        "text": "故 q∣P。",
+        "material": "exercise-W2",
+        "revision": 1,
+        "page": null,
+        "locator": "L4",
+        "via": "教师原始内容",
+        "origin": "教师原始内容"
+      }
+    ],
+    "analyses": [
+      {
+        "provider": "deepseek-official",
+        "trigger": "primary",
+        "prompt": "proof-prompt/1",
+        "draft": {
+          "case": "gap",
+          "paths": [
+            {
+              "id": "main",
+              "method": "反证中的局部推理",
+              "nodes": [
+                {
+                  "id": "A",
+                  "kind": "assume",
+                  "claim": "反设 p₁,…,pₖ 是全部素数，k≥1。",
+                  "why": "本题给出有限列表穷尽全部素数的反设。",
+                  "deps": [],
+                  "refs": ["L1"],
+                  "origin": "教师原始内容",
+                  "scope": ["A"],
+                  "closes": []
+                },
+                {
+                  "id": "B",
+                  "kind": "define",
+                  "claim": "记 P=p₁⋯pₖ，N=P+1。",
+                  "why": "在 A 的列表上定义乘积和构造数。",
+                  "deps": ["A"],
+                  "refs": ["L2"],
+                  "origin": "教师原始内容",
+                  "scope": ["A"],
+                  "closes": []
+                },
+                {
+                  "id": "D",
+                  "kind": "given",
+                  "claim": "已取到 N 的一个素因子 q。",
+                  "why": "题目给定取到该素因子，B 确定了 N。此处未证明存在性。",
+                  "deps": ["B"],
+                  "refs": ["L3"],
+                  "origin": "教师原始内容",
+                  "scope": ["A"],
+                  "closes": []
+                },
+                {
+                  "id": "E",
+                  "kind": "derive",
+                  "claim": "q 是素数，故 q 在列表中。",
+                  "why": "D 给出 q 的素性，A 覆盖全部素数。",
+                  "deps": ["A","D"],
+                  "refs": [],
+                  "origin": "大模型补全内容",
+                  "scope": ["A"],
+                  "closes": []
+                },
+                {
+                  "id": "F",
+                  "kind": "conclude",
+                  "claim": "故 q∣P。",
+                  "why": "由 E 知 q 是 B 的乘积中的一项，剩余因子的积为整数。只有一项时取整数商 1。",
+                  "deps": ["B","E"],
+                  "refs": ["L4"],
+                  "origin": "教师原始内容",
+                  "scope": ["A"],
+                  "closes": []
+                }
+              ],
+              "end": "F"
+            }
+          ],
+          "issues": [
+            {
+              "kind": "omission",
+              "at": "L4",
+              "detail": "L3 与 L4 之间没有说明 q 为什么是乘积中的一项。",
+              "affected": ["L4"],
+              "repair": "在 L4 前补入 E，再核对 F。",
+              "example": null
+            }
+          ],
+          "teaching": [{"node":"F","difficulty":"区分素因子身份与列表归属。","check":"能分别说明因子来自哪里，列举条件在哪里使用。","back":["E","B"]}]
+        },
+        "checks": {"evidence":"matched","math":"review","graph":"consistent"}
+      }
+    ],
+    "notes": ["纸面样例，原句来自本次自编材料。局部目标仍在反设下，补步待教师核验。"],
+    "resume": null
+  },
+  "W2_receipt": {"v":"proof/1","kind":"receipt","request_id":"req-W2","outcome":"review","artifact_id":"doc-W2"},
+  "W3_packet": {
+    "objective": "若 6∣n，证明 3∣n²。",
+    "focus": "仅使用整除定义与整数运算。",
+    "allowed_rules": ["整除定义","整数运算"],
+    "facts": [{"ref":"L1","role":"goal","text":"设 n 为整数，若 6∣n，证明 3∣n²。"}]
+  },
+  "W3_draft": {
+    "case": "statement",
+    "paths": [
+      {
+        "id": "main",
+        "method": "直接证明",
+        "nodes": [
+          {
+            "id": "U",
+            "kind": "given",
+            "claim": "n 是整数且 6∣n。",
+            "why": "仅取命题的已知条件。",
+            "deps": [],
+            "refs": [],
+            "origin": "大模型自主生成内容",
+            "scope": [],
+            "closes": []
+          },
+          {
+            "id": "V",
+            "kind": "derive",
+            "claim": "存在整数 t 使 n=6t。",
+            "why": "按整除定义展开 U。",
+            "deps": ["U"],
+            "refs": [],
+            "origin": "大模型自主生成内容",
+            "scope": [],
+            "closes": []
+          },
+          {
+            "id": "W",
+            "kind": "derive",
+            "claim": "n²=3(12t²)，且 12t² 为整数。",
+            "why": "两边平方，再提取因子 3。",
+            "deps": ["V"],
+            "refs": [],
+            "origin": "大模型自主生成内容",
+            "scope": [],
+            "closes": []
+          },
+          {
+            "id": "Y",
+            "kind": "conclude",
+            "claim": "3∣n²。",
+            "why": "在 W 中取整数商 12t²，除数 3 非零。",
+            "deps": ["W"],
+            "refs": [],
+            "origin": "大模型自主生成内容",
+            "scope": [],
+            "closes": []
+          }
+        ],
+        "end": "Y"
+      }
+    ],
+    "issues": [],
+    "teaching": [{"node":"Y","difficulty":"识别整除定义需要的整数商。","check":"能独立构造并说明商为整数。","back":["W","V"]}]
+  },
+  "W4_packet": {
+    "objective": "在给定的反设下，核对 q∣P 的依据。",
+    "focus": "仅检查 L4 的理由。L3 的存在性已作为本题前提。",
+    "allowed_rules": ["整除定义","素因子定义","整数乘法"],
+    "facts": [
+      {"ref":"L1","role":"given","text":"反设 p₁,…,pₖ 是全部素数，k≥1。"},
+      {"ref":"L2","role":"given","text":"记 P=p₁⋯pₖ，N=P+1。"},
+      {"ref":"L3","role":"given","text":"已取到 N 的一个素因子 q。"},
+      {"ref":"L4","role":"line","text":"由 q∣N 直接推出 q∣P。"}
+    ]
+  },
+  "W4_draft": {
+    "case": "error",
+    "paths": [
+      {
+        "id": "main",
+        "method": "反证中的局部推理",
+        "nodes": [
+          {
+            "id": "A",
+            "kind": "assume",
+            "claim": "反设 p₁,…,pₖ 是全部素数，k≥1。",
+            "why": "本题给出有限列表穷尽全部素数的反设。",
+            "deps": [],
+            "refs": ["L1"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "B",
+            "kind": "define",
+            "claim": "记 P=p₁⋯pₖ，N=P+1。",
+            "why": "在 A 的列表上定义乘积和构造数。",
+            "deps": ["A"],
+            "refs": ["L2"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "D",
+            "kind": "given",
+            "claim": "已取到 N 的一个素因子 q。",
+            "why": "题目给定取到该素因子，B 确定了 N。此处未证明存在性。",
+            "deps": ["B"],
+            "refs": ["L3"],
+            "origin": "教师原始内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "E",
+            "kind": "derive",
+            "claim": "q 是素数，故 q 在列表中。",
+            "why": "D 给出 q 的素性，A 覆盖全部素数。",
+            "deps": ["A","D"],
+            "refs": [],
+            "origin": "大模型补全内容",
+            "scope": ["A"],
+            "closes": []
+          },
+          {
+            "id": "F",
+            "kind": "conclude",
+            "claim": "q∣P。",
+            "why": "由 E 知 q 是 B 的乘积中的一项，剩余因子的积为整数。只有一项时取整数商 1。",
+            "deps": ["B","E"],
+            "refs": [],
+            "origin": "大模型补全内容",
+            "scope": ["A"],
+            "closes": []
+          }
+        ],
+        "end": "F"
+      }
+    ],
+    "issues": [
+      {
+        "kind": "invalid",
+        "at": "L4",
+        "detail": "先有 q∣N 无法单独推出 q∣P，首错在 L4 的理由。",
+        "affected": ["L4"],
+        "repair": "保留原句，另用 A 和 D 得 E，再由 B 和 E 得 F。",
+        "example": {
+          "facts": "表为 2、7，P=14，N=15，q=3。3∣15 且 3∤14。",
+          "refutes": "只凭 q 是 N 的素因子即可推出 q∣P。",
+          "limits": "该表并未包含全部素数，只检验局部推断。"
+        }
+      }
+    ],
+    "teaching": [{"node":"F","difficulty":"区分素因子身份与列表归属。","check":"能分别说明因子来自哪里，列举条件在哪里使用。","back":["E","B"]}]
+  },
+  "G_binding": {
+    "v": "proof/1",
+    "kind": "binding",
+    "request_id": "req-G",
+    "task_id": "demo-G",
+    "matter_id": "matter-G",
+    "course": "math",
+    "material": "chapter-01",
+    "version": 1,
+    "revision": 1,
+    "topic": "素数有无穷多个",
+    "purpose": "hint",
+    "audience": "guide",
+    "stage": "guided",
+    "node": "F",
+    "level": 1,
+    "providers": []
+  },
+  "G_allowed": {"status":"hint","hint":"反设列出了哪些素数？","source":{"revision":1,"page":15}},
+  "G_denied": {"status":"closed"},
+  "O_missing": {"v":"proof/1","kind":"receipt","request_id":"req-O","outcome":"missing","artifact_id":null},
+  "T_partial": {
+    "v": "proof/1",
+    "kind": "report",
+    "artifact_id": "doc-T",
+    "request_id": "req-T",
+    "verification": "待核验",
+    "evidence": [],
+    "analyses": [],
+    "notes": ["模拟服务超时，未取得可用正文。"],
+    "resume": {"step":"T4","at":null,"reason":"接收和计费情况不明，停止自动调用。"}
+  },
+  "T_receipt": {"v":"proof/1","kind":"receipt","request_id":"req-T","outcome":"partial","artifact_id":"doc-T"}
+}

@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四版 W4 单题复测 · 数学证明智能体</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#1a3144;font:16px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif}main{max-width:1040px;margin:auto;padding:34px 24px 48px}header{background:#102e40;color:white;border-radius:20px;padding:30px 36px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3.7vw,36px);line-height:1.42;margin:17px 0 8px}header p{color:#d3e5ec}header small{color:#8ddcd1;font-weight:700;letter-spacing:.8px}header b{color:#ffe1aa}h2{font-size:20px;margin-bottom:12px}h3{font-size:17px;margin:14px 0 4px}section,details{background:#fff;border:1px solid #dbe4e9;border-radius:16px;padding:23px 28px;margin-top:16px}section p,details p{color:#436072}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.steps div{padding:15px 17px;background:#e8f6f2;border-radius:10px}.steps b,li b{color:#09685d;font-size:14px}.steps strong{display:block;font-size:19px;margin-top:6px}.steps p,li p{font-size:14px;margin-top:4px}aside{margin-top:14px;background:#fff4df;padding:14px 17px;color:#804917;border-left:4px solid #d78d27}small,footer{font-size:14px;color:#526a7d}ul{margin:12px 0 0;padding:0;list-style:none}li{padding:10px 0;display:flex;gap:14px;align-items:baseline}li+li{border-top:1px solid #e6edf0}li b{flex:none}li small{display:block;margin-bottom:4px;font-size:13px}summary{cursor:pointer;font-weight:700}summary:focus-visible{outline:2px solid teal}details[open] summary{margin-bottom:12px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid #e1e9ee;padding:11px;text-align:left}th,td:nth-child(2),td:nth-child(3){white-space:nowrap}td{font-variant-numeric:tabular-nums}thead th{background:#f0f5f8;color:#526a7d;font-size:13px}tbody tr:last-child{background:#eff8f6}section small{display:block;margin-top:14px}pre{font:14px/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#29485a;background:#f2f6f8;padding:12px}footer{margin:18px 0 0;text-align:center}
+@media(max-width:670px){main{padding:12px}header,section,details{padding:17px}body{font-size:15px}.steps{grid-template-columns:1fr;gap:8px}.steps div{padding:12px}th,td{padding:9px 5px;font-size:12px}thead th{font-size:12px}.top small{font-size:12px}li{gap:8px}li div{min-width:0;overflow-wrap:anywhere}}
+@media print{main{padding:0}section,header{break-inside:avoid}details:not([open]){display:none}}
+.steps b{font-variant-numeric:tabular-nums} .steps strong{font-family:"Cambria Math","Microsoft YaHei",sans-serif} .mark{padding:0 4px;background:#fef0d4;color:#904608}.good{color:#006c5a}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.pair div{border:1px solid #dce4ed;border-radius:10px;padding:14px 18px}.pair small{margin:0 0 6px}.pair p{color:#213d4f;font-size:15px}.pair div:last-child{background:#f2f9f8}.pair div:last-child small{color:#136953} .detail{padding-top:5px}@media(max-width:670px){.pair{grid-template-columns:1fr}.pair div{padding:12px}.steps strong{font-size:18px}}</style></head><body><main>
+<header><div class="top"><small>数学证明智能体　/　2.1.14　/　第四版 W4</small><small>2026 年 12 月 17 日</small></div>
+<h1>反设与依赖关系正确，自动校验仍中断</h1>
+<p>模型找到了 L4 的首处推理错误，也补出了 q∣P 的依据。<b>原答卷尚未通过交付检查。</b></p>
+<p>DeepSeek Flash　·　1 次请求　·　21.114 秒　·　7,370 Token</p></header>
+<section><h2>七个节点如何支持同一结论</h2>
+<p>题目要求检查“由 q∣N 直接推出 q∣P”。模型正确指出，只凭整除 N 推不出整除 P。它改用素因子定义和列表的穷尽性来证明 q∣P。</p>
+<div class="steps">
+<div><b>n1 → n2 → n3 → n4</b><strong>q 是素数</strong><p>先引入反设，再定义 P 和 N，取 N 的素因子 q。</p></div>
+<div><b>n1 和 n4 → n5</b><strong>q = pᵢ</strong><p>反设列表包含全部素数，所以 q 必在列表中。</p></div>
+<div><b>n2 和 n5 → n6 → n7</b><strong>P = qM，故 q∣P</strong><p>M 为其余因子的积。列表只有一项时取 M=1。</p></div></div>
+<p><b class="good">复核结果</b>　模型把 n1 标为反设，并在七个节点中保持其作用范围。所有前提均能沿依赖关系回查，终点覆盖全部节点。修正路径没有引用错误行 L4。</p>
+<h3>模型给出的局部反例成立</h3><p>取列表 [3]，则 P=3、N=4，取 q=2。有 2∣4 且 2∤3。该列表漏掉了素数 2，不满足 L1。这个例子只能反驳直接推断。</p></section>
+<section><h2>三处表述影响了自动校验</h2>
+<aside><b>真实运行和原样回放均在 T6 · L4 中断</b><br>无法逐项核对 q 的等式，请给出明确的整数值。</aside>
+<p class="detail">下面依次比较原句和内存副本。只有第一处是实际运行的中断原因，另外两处来自逐项排查。</p>
+<h3>01　反例里的赋值与解释写在了一起</h3>
+<div class="pair"><div><small>原句片段</small><p>此时 <span class="mark">q=2 是素数且 q∣4</span>，但 2∤3。</p></div><div><small>对照写法</small><p>此时 q=2 是素数，且 2∣4，但 2∤3。</p></div></div>
+<p>程序接受了第一次赋值，随后把重复出现的 q=2 和后面的说明一起当成了等式。拆开后，反例数值与适用范围均能通过核对。</p>
+<h3>02　n4 同时给出素性和整除关系</h3>
+<div class="pair"><div><small>原始 n4</small><p>q 是素数<span class="mark">且 q∣N</span>。</p></div><div><small>对照写法</small><p>q 是素数。</p></div></div>
+<p>两项事实均正确。程序只识别独立的素性陈述，因而漏掉了 n4 对 n5 的支持。对照副本保留了原理由中的整除说明。</p>
+<h3>03　n7 在目标后又提到了被否定的理由</h3>
+<div class="pair"><div><small>原始 n7</small><p>在反设 L1 与前提 L3 下，q∣P 的依据是 q 的素性、L1 的穷尽性及 L2 的乘积定义，<span class="mark">而不是仅由 q∣N 直接推出</span>。</p></div><div><small>对照写法</small><p>q∣P。</p></div></div>
+<p>终点附加了第四版要求放在理由里的解释，程序又将最后出现的 q∣N 误作目标。只保留目标断言后，副本可交教师审阅。</p>
+<small>对照副本保留了全部依赖边、节点类型、反设范围和引用。原始答卷、实测状态和校验程序均未改动。</small>
+</section>
+<section><h2>四轮 W4 实测记录</h2><table><thead><tr><th>提示词</th><th>耗时</th><th>Token</th><th>结果</th></tr></thead><tbody><tr><th>1 版</th><td>35.301 秒</td><td>9,584</td><td>输出达到上限，缺少完整答卷。</td></tr><tr><th>2 版</th><td>43.535 秒</td><td>7,644</td><td>找到了 L4，漏用 L1，误判结论为假。</td></tr><tr><th>3 版</th><td>20.582 秒</td><td>7,383</td><td>数学修正成立，反设和前驱记录不完整。</td></tr><tr><th>4 版</th><td>21.114 秒</td><td>7,370</td><td>反设与依赖正确。反例中的复合句触发拦截。</td></tr></tbody></table>
+<small>四轮均用同一模型做同一道自编题，每版仅一次。第四版输入 2,253 Token，输出 5,117 Token，输出上限 8,192 Token。未重试或切换模型。费用以平台账单为准。</small></section>
+<details><summary>查看自编题与原文编号</summary><p>在给定的反设下，核对 q∣P 的依据。</p><ul><li><b>L1</b> 反设 p₁,…,pₖ 是全部素数，k≥1。</li><li><b>L2</b> 记 P=p₁⋯pₖ，N=P+1。</li><li><b>L3</b> 已取到 N 的一个素因子 q。</li><li><b>L4</b> 由 q∣N 直接推出 q∣P。</li></ul></details>
+<details><summary>查看模型原始证明图的 7 个节点</summary><p>编号和顺序均按模型输出保留。七个节点的 scope 都含 n1，closes 均为空。当前只核对反设下的局部推理。</p><ul><li><b>n1</b><div><small>assume　直接前提　无　引用　L1</small>反设 p₁,…,pₖ 是全部素数，k≥1。<p>将 L1 记为反证中的临时假设，后续步骤均在该假设下进行。</p></div></li><li><b>n2</b><div><small>define　直接前提　n1　引用　L2</small>记 P=p₁⋯pₖ，N=P+1。<p>在已列出的 p₁,…,pₖ 基础上定义 P 与 N。</p></div></li><li><b>n3</b><div><small>given　直接前提　n2　引用　L3</small>已取到 N 的一个素因子 q。<p>将 L3 所述 q 作为局部推理的已知对象引入。</p></div></li><li><b>n4</b><div><small>derive　直接前提　n3　引用　L3</small>q 是素数且 q∣N。<p>由素因子定义，N 的素因子 q 是素数并且整除 N。</p></div></li><li><b>n5</b><div><small>derive　直接前提　n1、n4　引用　L1</small>存在 i∈{1,…,k}，使得 q=p_i。<p>n4 给出 q 是素数；L1 声称 p₁,…,pₖ 是全部素数，故素数 q 必在该有限列表中。</p></div></li><li><b>n6</b><div><small>derive　直接前提　n2、n5　引用　L2</small>q∣P。<p>取 n5 所得 i，有 q=p_i。由 n2，P=p₁⋯pₖ=p_i·∏_{j≠i}p_j。其余因子之积是整数（k=1 时为空积 1），故由整除定义得 q∣P。</p></div></li><li><b>n7</b><div><small>conclude　直接前提　n6　引用　L1、L2、L3</small>在反设 L1 与前提 L3 下，q∣P 的依据是 q 的素性、L1 的穷尽性及 L2 的乘积定义，而不是仅由 q∣N 直接推出。<p>n4 至 n6 给出了 q∣P 的完整局部推导；推导中没有把 q∣N 当作 q∣P 的充分条件。</p></div></li></ul></details>
+<details><summary>展开完整原始答卷 · JSON</summary><pre>{
+  &quot;case&quot;: &quot;error&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;p-fix&quot;,
+      &quot;method&quot;: &quot;保留错误原句 L4 的结论 q∣P，但改用反设 L1 的穷尽性、L3 的素因子定义以及 L2 的乘积定义重新推出。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;n1&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;反设 p₁,…,pₖ 是全部素数，k≥1。&quot;,
+          &quot;why&quot;: &quot;将 L1 记为反证中的临时假设，后续步骤均在该假设下进行。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n2&quot;,
+          &quot;kind&quot;: &quot;define&quot;,
+          &quot;claim&quot;: &quot;记 P=p₁⋯pₖ，N=P+1。&quot;,
+          &quot;why&quot;: &quot;在已列出的 p₁,…,pₖ 基础上定义 P 与 N。&quot;,
+          &quot;deps&quot;: [&quot;n1&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n3&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;已取到 N 的一个素因子 q。&quot;,
+          &quot;why&quot;: &quot;将 L3 所述 q 作为局部推理的已知对象引入。&quot;,
+          &quot;deps&quot;: [&quot;n2&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q 是素数且 q∣N。&quot;,
+          &quot;why&quot;: &quot;由素因子定义，N 的素因子 q 是素数并且整除 N。&quot;,
+          &quot;deps&quot;: [&quot;n3&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n5&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在 i∈{1,…,k}，使得 q=p_i。&quot;,
+          &quot;why&quot;: &quot;n4 给出 q 是素数；L1 声称 p₁,…,pₖ 是全部素数，故素数 q 必在该有限列表中。&quot;,
+          &quot;deps&quot;: [&quot;n1&quot;, &quot;n4&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n6&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q∣P。&quot;,
+          &quot;why&quot;: &quot;取 n5 所得 i，有 q=p_i。由 n2，P=p₁⋯pₖ=p_i·∏_{j≠i}p_j。其余因子之积是整数（k=1 时为空积 1），故由整除定义得 q∣P。&quot;,
+          &quot;deps&quot;: [&quot;n2&quot;, &quot;n5&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n7&quot;,
+          &quot;kind&quot;: &quot;conclude&quot;,
+          &quot;claim&quot;: &quot;在反设 L1 与前提 L3 下，q∣P 的依据是 q 的素性、L1 的穷尽性及 L2 的乘积定义，而不是仅由 q∣N 直接推出。&quot;,
+          &quot;why&quot;: &quot;n4 至 n6 给出了 q∣P 的完整局部推导；推导中没有把 q∣N 当作 q∣P 的充分条件。&quot;,
+          &quot;deps&quot;: [&quot;n6&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;, &quot;L2&quot;, &quot;L3&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;n7&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;kind&quot;: &quot;invalid&quot;,
+      &quot;at&quot;: &quot;L4&quot;,
+      &quot;detail&quot;: &quot;L4 声称“由 q∣N 直接推出 q∣P”。单独使用 q∣N（即使同时有 N=P+1 且 q 为素数）不能推出 q∣P。正确依据必须另外使用 L1 的素数穷尽性，先由 q 为素数得到某个 i 使 q=p_i，再由 P 的乘积定义得到 q∣P；q∣N 在这一推出中并未提供该归属。&quot;,
+      &quot;affected&quot;: [&quot;L4&quot;],
+      &quot;repair&quot;: &quot;将 L4 改为两步或补足中间依据：①由 L3 及素因子定义得 q 是素数且 q∣N；②由 q 是素数及 L1 的穷尽性得存在 i 使 q=p_i；③由 L2 的乘积定义得 q∣P。不要把 q∣P 说成由 q∣N 直接推出。&quot;,
+      &quot;example&quot;: {
+        &quot;facts&quot;: &quot;取 k=1，p₁=3，则 P=3，N=P+1=4；取 q=2。此时 q=2 是素数且 q∣4，但 2∤3。&quot;,
+        &quot;refutes&quot;: &quot;“仅由 q 是 N 的素因子（从而 q∣N）就可直接推出 q∣P”这一局部推断。&quot;,
+        &quot;limits&quot;: &quot;该例不满足 L1 中“p₁,…,pₖ 是全部素数”的穷尽性条件，因而不能用来否定在完整 L1 与 L3 前提下由正确依据得到的 q∣P；它只否定 L4 所声称的直接推断依据。&quot;
+      }
+    }
+  ],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;n5&quot;,
+      &quot;difficulty&quot;: &quot;区分 L3 提供的“q 是 N 的素因子”与 L1 提供的“全部素数列表的穷尽性”；后者才是把 q 归入 p₁,…,pₖ 的关键。&quot;,
+      &quot;check&quot;: &quot;能否明确写出先由素因子定义得到 q 是素数，再与全部素数列表对应；是否没有把 q∣N 当作归属依据。&quot;,
+      &quot;back&quot;: [&quot;n1&quot;, &quot;n4&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;n6&quot;,
+      &quot;difficulty&quot;: &quot;从 q=p_i 过渡到 q∣P 时需要识别有限乘积中含该因子，并处理 k=1 时其余因子为空积 1 的边界。&quot;,
+      &quot;check&quot;: &quot;是否写出 P=q·m 且 m 为整数，并在 k=1 时仍使 m=1 成立。&quot;,
+      &quot;back&quot;: [&quot;n2&quot;, &quot;n5&quot;]
+    }
+  ]
+}</pre></details>
+<footer>第 2.1.14 步　·　第四版单题复测　·　仅供项目验收</footer></main></body></html>

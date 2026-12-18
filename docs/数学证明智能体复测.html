@@ -1,0 +1,952 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <title>数学证明智能体 · 两轮对照</title><style>
+*{box-sizing:border-box}body{--ink:#153c37;--soft:#59716e;--line:#dce5e0;--accent:#007861;--tint:#e5f6ef;margin:0;color:var(--ink);background:#f1f5f3;font:15px/1.7 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103c38;color:#fff;padding:30px 0 60px}main,.inner{width:min(1150px,92%);margin:auto}
+.line,nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header .line{color:#bfdbd0;font-size:13px}header .line strong{letter-spacing:.14em;color:#d7f6bf}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.5vw,42px);line-height:1.25;letter-spacing:.03em;margin:23px 0 12px}header p{color:#cbe1da}
+main{margin-top:-33px;padding-bottom:36px}.stats,.block,article,.question,nav{background:white;border:1px solid var(--line);border-radius:18px}
+.stats,.grid,.status{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,1fr);box-shadow:0 8px 28px #153c3709;padding:22px 28px}
+.stats div{color:var(--soft);font-size:14px}.stats div+div{padding-left:26px;border-left:1px solid var(--line)}
+.stats b{font:600 32px/1.3 system-ui;display:block;color:var(--ink);margin-top:3px}.stats em{font-weight:400;font-size:19px;color:#6b8880;font-style:normal}
+.block,.question,article{padding:24px 28px}h2{font-size:21px;line-height:1.45}h3{font-size:19px;margin:18px 0 8px}
+.block{margin:20px 0 32px}small,footer{color:var(--soft);font-size:13px}small{display:block;margin-top:4px}
+button,summary{font:inherit;cursor:pointer;color:var(--ink)}button{background:none;border:0}
+button:focus-visible,summary:focus-visible{outline:3px solid #c78410;outline-offset:2px}
+.purple{--accent:#675298;--tint:#f2eef9}
+table{width:100%;margin:16px 0;font-size:14px;text-align:left;border-spacing:0}
+th,td{padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f4f7f5;font-size:13px;font-weight:500;color:var(--soft)}.scroll{overflow:auto}
+td:nth-child(2),article .line strong{color:var(--accent);font-weight:bold}
+.track{display:inline-block;height:7px;background:#eaf0ed;width:94px;border-radius:10px;vertical-align:middle;margin-right:10px}
+.track i{display:block;height:100%;background:var(--accent);border-radius:10px}.goto{padding:0;font-weight:bold}.goto:hover{text-decoration:underline}
+.note{padding:14px 17px;color:#36574c;background:#f0f6ed;border-radius:10px;font-size:14px}
+nav{padding:6px;gap:4px;margin:14px 0}.tab{flex:1;padding:10px;border-radius:12px;font-weight:bold}.tab:hover{background:#f2f7f5}.tab[aria-pressed=true]{background:#13564b;color:white}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px;align-items:start}
+article{min-width:0}article .line{border-bottom:1px solid var(--line);padding-bottom:14px}article .line strong{font-size:18px}
+article span{background:var(--tint);color:var(--accent);border-radius:12px;padding:2px 10px;font-size:13px}
+p{color:#395950}.status{grid-template-columns:1fr 1fr;margin:16px 0 8px;gap:8px}.status div{background:#f4f7f6;padding:12px 14px;border-radius:10px;font-size:13px;color:var(--soft)}.status strong{display:block;color:var(--ink);font-size:15px}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}summary{font-weight:600}
+ol{list-style:none;padding:0}ol li{display:flex;gap:14px;align-items:baseline;padding:4px 0;overflow-wrap:anywhere}li b{font:600 13px/1.7 Consolas,monospace;color:var(--accent);background:var(--tint);padding:0 8px;border-radius:5px}
+ul{padding-left:20px}ul li{margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6f5;font:13px/1.65 Consolas,"Microsoft YaHei",monospace;padding:12px;border-radius:10px}
+footer{margin:24px 0 6px}#review{scroll-margin-top:18px}
+@media(max-width:760px){header{padding:20px 0 48px}header .line{flex-wrap:wrap;gap:2px}header p{font-size:14px}.stats{grid-template-columns:1fr 1fr;gap:14px;padding:17px}.stats b{font-size:26px}.stats div+div{padding:0;border:0}.stats div{font-size:13px}
+.block,.question,article{padding:18px 15px}nav{display:grid;grid-template-columns:1fr 1fr}.tab{padding:9px 3px;font-size:14px}h2{font-size:19px}h3{font-size:17px}
+table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;border-top:1px solid var(--line);padding:11px 0}td{border:none;white-space:normal;padding:0;font-size:13px}td:nth-child(3):before{content:"用时 "}td:nth-child(4):after{content:" Token"}td:nth-child(5):before{content:"实测 · "}td:nth-child(6):before{content:"回放 · "}.track{display:none}.status div{padding:10px}.status strong{font-size:14px}.note{padding:12px}}
+@media print{.case[hidden]{display:block}nav{display:none}.case{break-before:page}header{background:white;color:var(--ink)}header p,header .line{color:var(--soft)}}
+
+    .v1{--accent:#51657d;--tint:#edf1f6}.pass{color:#006952;font-weight:bold}.bad{color:#a24922;font-weight:bold}
+    .verdict{padding:12px 14px;background:var(--tint);border-radius:10px;margin-top:14px}
+    .twoway{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+    .twoway div{background:#eff5f9;border-radius:12px;padding:16px}
+    .twoway div+div{background:#fcf3e8}.twoway strong{font:italic 24px Georgia;display:block;margin-top:8px}
+    article p{overflow-wrap:anywhere}.explain p{margin-top:6px}tr td:nth-child(2){color:#5c6b72;font-weight:normal}
+    @media(max-width:760px){.twoway{grid-template-columns:1fr}tr{grid-template-columns:1fr}
+      td:nth-child(2):before{content:"第一版　"}td:nth-child(3):before{content:"第二版　"}
+      td:nth-child(4):before{content:"耗时（秒）　"}td:nth-child(4):after{content:""}
+      td:nth-child(5):before{content:"Token　"}}
+    </style>
+    <header><div class="inner"><div class="line"><strong>知序　/　教学智能体</strong><span>2.1.14　·　2026.12.17</span></div>
+    <h1>数学证明智能体复测</h1><p>DeepSeek Flash · 两版提示词分别回答同样的四道自编题。千问的独立补证不计入对照。</p></div></header>
+    <main><div class="stats"><div>完整回答<b>3 → 4 <em>/ 4</em></b></div>
+    <div>原始格式通过<b>0 → 4 <em>/ 4</em></b></div>
+    <div>可交教师审阅<b>0 → 3 <em>/ 4</em></b></div>
+    <div>本轮 Token<b>30,459</b></div></div>
+    <section class="block"><h2>三题可审阅，错误诊断仍需修正</h2>
+    <small>箭头左侧为第一版，右侧为第二版。按真实提交时的状态统计，未用后续回放替换首次结果。</small>
+    <div class="scroll"><table aria-label="逐题对照"><thead><tr><th>题目</th><th>第一版</th><th>第二版</th>
+    <th>耗时（秒）</th><th>Token</th></tr></thead><tbody><tr><td><button class="goto" data-open="W1">W1 · 已有证明</button></td>
+        <td>原始格式未通过</td><td class="pass">可交教师审阅</td>
+        <td>30.427 → 59.993</td>
+        <td>7,736 → 8,683</td></tr><tr><td><button class="goto" data-open="W2">W2 · 证明缺步</button></td>
+        <td>原始格式未通过</td><td class="pass">可交教师审阅</td>
+        <td>48.554 → 32.735</td>
+        <td>7,217 → 8,404</td></tr><tr><td><button class="goto" data-open="W3">W3 · 自主证明</button></td>
+        <td>原始格式未通过</td><td class="pass">可交教师审阅</td>
+        <td>24.664 → 18.348</td>
+        <td>6,508 → 5,728</td></tr><tr><td><button class="goto" data-open="W4">W4 · 错误诊断</button></td>
+        <td>长度截断</td><td class="bad">数学检查拦截</td>
+        <td>35.301 → 43.535</td>
+        <td>9,584 → 7,644</td></tr></tbody></table></div>
+    <p class="note">两轮调用总耗时从 138.946 秒增至 154.611 秒。
+    总用量从 31,045 降至 30,459 Token。每题每轮只测一次，结果只描述这组样本。</p></section>
+    <h2 id="review">逐题审阅</h2><nav aria-label="选择题目"><button class="tab" data-open="W1" aria-pressed="false">W1　已有证明</button><button class="tab" data-open="W2" aria-pressed="false">W2　证明缺步</button><button class="tab" data-open="W3" aria-pressed="false">W3　自主证明</button><button class="tab" data-open="W4" aria-pressed="true">W4　错误诊断</button></nav><section id="W1" class="case" hidden>
+        <div class="question"><h2>已给出的理由被正确保留</h2><small>在给定的反设下，核对 q∣P 的依据。　核对 L4 与 L5，L3 的存在性已给定。</small>
+        <ol><li><b>L1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。</div></li><li><b>L2</b><div>记 P=p₁⋯pₖ，N=P+1。</div></li><li><b>L3</b><div>已取到 N 的一个素因子 q。</div></li><li><b>L4</b><div>q 是素数，故在列表中。</div></li><li><b>L5</b><div>q 是 P 的乘数，故 q∣P。</div></li></ol><p class="note"><b>复核意见</b>　原文已经说明 q 属于穷尽列表，也是 P 的因子。第一版把展开整数商误判为必要缺步。第二版保留了五行教师原文，按已有证明处理。d1 和 d2 说明如何取整数商 M，并在 k=1 时取 M=1。</p></div>
+        <div class="grid"><article class="v1"><div class="line"><strong>第一版</strong>
+        <span>原始格式未通过</span></div><h3>30.427 秒　·　7,736 Token</h3>
+        <small>输入 1,415　输出 6,321　其中推理 5,119</small>
+        <p class="verdict">当前程序回放　依赖图结构一致</p><details><summary>缺步　·　6 个节点</summary>
+        <small>本地已核对来源标签。原始文字见答卷。</small><ol><li><b>A1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。<small>直接前驱　无　·　教师原始内容</small></div></li><li><b>D2</b><div>记 P=p₁⋯pₖ，N=P+1。<small>直接前驱　A1　·　教师原始内容</small></div></li><li><b>G3</b><div>已取到 N 的一个素因子 q。<small>直接前驱　D2　·　教师原始内容</small></div></li><li><b>N4</b><div>q 是素数，故在列表中。<small>直接前驱　A1、G3　·　教师原始内容</small></div></li><li><b>M1</b><div>存在 i∈{1,…,k}，使 q=p_i。<small>直接前驱　N4　·　大模型补全内容</small></div></li><li><b>M2</b><div>q∣P。<small>直接前驱　D2、M1　·　大模型补全内容</small></div></li></ol><p><b>L5</b>　L4 只得到 q 位于素数列表；L5 却直接断言“q 是 P 的乘数”。从“q 在列表中”到“q 是 P 的整数乘积因子”缺少展开步骤，即缺少 q=p_i 以及 P=q·c（c 为整数）的依据。结论 q∣P 本身与现有前提并不矛盾。</p></details><details><summary>查看原始答卷</summary><pre>{
+  &quot;case&quot;: &quot;gap&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;path_q_divides_P&quot;,
+      &quot;method&quot;: &quot;在反设下，由 q 为素数及素数列表穷尽性得到 q 在列表中，再展开为 q 等于某个 p_i，利用 P 的整数乘积定义补出 q∣P 的直接依据。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;A1&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;反设 p₁,…,pₖ 是全部素数，k≥1。&quot;,
+          &quot;why&quot;: &quot;本次核对所依据的反设。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;原文 L1&quot;,
+          &quot;scope&quot;: [&quot;A1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;D2&quot;,
+          &quot;kind&quot;: &quot;define&quot;,
+          &quot;claim&quot;: &quot;记 P=p₁⋯pₖ，N=P+1。&quot;,
+          &quot;why&quot;: &quot;题设定义记号。&quot;,
+          &quot;deps&quot;: [&quot;A1&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;原文 L2&quot;,
+          &quot;scope&quot;: [&quot;A1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;G3&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;已取到 N 的一个素因子 q。&quot;,
+          &quot;why&quot;: &quot;题目给定，故本步直接采用其存在性及 q 为素数。&quot;,
+          &quot;deps&quot;: [&quot;D2&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;原文 L3&quot;,
+          &quot;scope&quot;: [&quot;A1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;N4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q 是素数，故在列表中。&quot;,
+          &quot;why&quot;: &quot;G3 给出 q 是素数；A1 给出 p₁,…,pₖ 是全部素数，因此素整数 q 必等于某个 p_i。&quot;,
+          &quot;deps&quot;: [&quot;A1&quot;, &quot;G3&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;, &quot;L3&quot;, &quot;L4&quot;],
+          &quot;origin&quot;: &quot;原文 L4&quot;,
+          &quot;scope&quot;: [&quot;A1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;M1&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在 i∈{1,…,k}，使 q=p_i。&quot;,
+          &quot;why&quot;: &quot;将 N4 的“在列表中”按有限列表成员关系展开。&quot;,
+          &quot;deps&quot;: [&quot;N4&quot;],
+          &quot;refs&quot;: [&quot;L4&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;A1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;M2&quot;,
+          &quot;kind&quot;: &quot;conclude&quot;,
+          &quot;claim&quot;: &quot;q∣P。&quot;,
+          &quot;why&quot;: &quot;取 M1 中的 i；由 D2 的 P=p₁⋯pₖ 及整数乘法，令 c=∏_{j≠i}p_j（空乘积取 1），则 c∈Z 且 P=q·c；按整除定义得 q∣P。&quot;,
+          &quot;deps&quot;: [&quot;D2&quot;, &quot;M1&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;A1&quot;],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;M2&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;kind&quot;: &quot;omission&quot;,
+      &quot;at&quot;: &quot;L5&quot;,
+      &quot;detail&quot;: &quot;L4 只得到 q 位于素数列表；L5 却直接断言“q 是 P 的乘数”。从“q 在列表中”到“q 是 P 的整数乘积因子”缺少展开步骤，即缺少 q=p_i 以及 P=q·c（c 为整数）的依据。结论 q∣P 本身与现有前提并不矛盾。&quot;,
+      &quot;affected&quot;: [&quot;L5&quot;],
+      &quot;repair&quot;: &quot;在 L4 与 L5 之间补入：存在 i∈{1,…,k} 使 q=p_i；由 P=p₁⋯pₖ 得 P=q·∏_{j≠i}p_j，其中右侧除 q 外其余因子之积为整数（j 集合为空时取 1），故按整除定义 q∣P。同时宜将“乘数”明确表述为“因子”或“约数”。&quot;,
+      &quot;example&quot;: null
+    }
+  ],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;N4&quot;,
+      &quot;difficulty&quot;: &quot;区分“q 是 N 的素因子”与“q 属于全部素数列表”，并检查是否确实使用了反设中的穷尽性。&quot;,
+      &quot;check&quot;: &quot;能否分别指出 q 为素数来自 G3，而 q 在列表中来自 A1 给出的全部素数列表。&quot;,
+      &quot;back&quot;: [&quot;A1&quot;, &quot;G3&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;M2&quot;,
+      &quot;difficulty&quot;: &quot;不能把“在素数列表中”直接等同于“整除 P”而跳过 P 的乘积结构；需把列表成员写成 q=p_i，并构造整数余因子。&quot;,
+      &quot;check&quot;: &quot;能否给出 q=p_i，并把 P 重写为 q 乘以其余整数因子；是否注意到其余因子集合为空时乘积取 1。&quot;,
+      &quot;back&quot;: [&quot;D2&quot;, &quot;N4&quot;, &quot;M1&quot;]
+    }
+  ]
+}</pre></details></article><article class="v2"><div class="line"><strong>第二版</strong>
+        <span>可交教师审阅</span></div><h3>59.993 秒　·　8,683 Token</h3>
+        <small>输入 1,792　输出 6,891　其中推理 5,717</small>
+        <p class="verdict">当前程序回放　依赖图结构一致</p><details><summary>已有证明　·　7 个节点</summary>
+        <ol><li><b>g1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。<small>直接前驱　无　·　教师原始内容</small></div></li><li><b>g2</b><div>记 P=p₁⋯pₖ，N=P+1。<small>直接前驱　g1　·　教师原始内容</small></div></li><li><b>g3</b><div>已取到 N 的一个素因子 q。<small>直接前驱　g2　·　教师原始内容</small></div></li><li><b>g4</b><div>q 是素数，故在列表中。<small>直接前驱　g1、g3　·　教师原始内容</small></div></li><li><b>d1</b><div>存在 i∈{1,…,k} 使 q=pᵢ；令 M=∏_{j≠i}pⱼ，则 M 为整数，且 k=1 时约定 M=1。<small>直接前驱　g1、g2、g4　·　大模型补全内容</small></div></li><li><b>d2</b><div>P=qM，其中 M 是整数。<small>直接前驱　g2、d1　·　大模型补全内容</small></div></li><li><b>c1</b><div>q 是 P 的乘数，故 q∣P。<small>直接前驱　d2　·　教师原始内容</small></div></li></ol></details><details><summary>查看原始答卷</summary><pre>{
+  &quot;case&quot;: &quot;existing&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;path-q-divides-P&quot;,
+      &quot;method&quot;: &quot;在反设下由 q 属于有限素数列表选取其对应位置，将其余素数之积记为整数 M，得到 P=qM，再按整除定义推出 q∣P。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;g1&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;反设 p₁,…,pₖ 是全部素数，k≥1。&quot;,
+          &quot;why&quot;: &quot;这是本次局部核对有效范围内的反设。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;g1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;g2&quot;,
+          &quot;kind&quot;: &quot;define&quot;,
+          &quot;claim&quot;: &quot;记 P=p₁⋯pₖ，N=P+1。&quot;,
+          &quot;why&quot;: &quot;沿用 g1 的列表定义 P 和 N。&quot;,
+          &quot;deps&quot;: [&quot;g1&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;g1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;g3&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;已取到 N 的一个素因子 q。&quot;,
+          &quot;why&quot;: &quot;材料已给定 q 是 N 的一个素因子，本次不再证明其存在性。&quot;,
+          &quot;deps&quot;: [&quot;g2&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;g1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;g4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q 是素数，故在列表中。&quot;,
+          &quot;why&quot;: &quot;L3 表明 q 是素因子，故 q 为素数；结合 g1 中“全部素数”的列表，q 必在 p₁,…,pₖ 中。&quot;,
+          &quot;deps&quot;: [&quot;g1&quot;, &quot;g3&quot;],
+          &quot;refs&quot;: [&quot;L4&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;g1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;d1&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在 i∈{1,…,k} 使 q=pᵢ；令 M=∏_{j≠i}pⱼ，则 M 为整数，且 k=1 时约定 M=1。&quot;,
+          &quot;why&quot;: &quot;由 g4 的列表归属可选出一个下标；有限个整数之积仍为整数，k≥1 保证下标存在，空积按 1 计。&quot;,
+          &quot;deps&quot;: [&quot;g1&quot;, &quot;g2&quot;, &quot;g4&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;, &quot;L2&quot;, &quot;L4&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;g1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;d2&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;P=qM，其中 M 是整数。&quot;,
+          &quot;why&quot;: &quot;由 g2 的 P=p₁⋯pₖ、d1 的 q=pᵢ 以及整数乘法的交换、结合，抽出第 i 项即得 P=q∏_{j≠i}pⱼ=qM。&quot;,
+          &quot;deps&quot;: [&quot;g2&quot;, &quot;d1&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;g1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;c1&quot;,
+          &quot;kind&quot;: &quot;conclude&quot;,
+          &quot;claim&quot;: &quot;q 是 P 的乘数，故 q∣P。&quot;,
+          &quot;why&quot;: &quot;d2 已给出 P=qM 且 M 为整数；按整除定义，存在整数 M 使 P=qM，故 q∣P。&quot;,
+          &quot;deps&quot;: [&quot;d2&quot;],
+          &quot;refs&quot;: [&quot;L5&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;g1&quot;],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;c1&quot;
+    }
+  ],
+  &quot;issues&quot;: [],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;d1&quot;,
+      &quot;difficulty&quot;: &quot;需把“q 在素数列表中”落实为某个具体位置 q=pᵢ，并把其余项的乘积识别为整数；还要覆盖 k=1 的空积情形。&quot;,
+      &quot;check&quot;: &quot;能否明确写出下标 i 与乘数 M，并说明 k=1 时 M=1，而不是直接把 q 是 N 的素因子当作 q 是 P 的因子。&quot;,
+      &quot;back&quot;: [&quot;g1&quot;, &quot;g2&quot;, &quot;g4&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;c1&quot;,
+      &quot;difficulty&quot;: &quot;“P 的乘数”应落实为乘积表达式 P=qM 中的因子，才能直接套用整除定义。&quot;,
+      &quot;check&quot;: &quot;是否先得到 P=qM 且 M∈ℤ，再据此推出 q∣P，而没有仅凭“q 是素数”直接跳到 q∣P。&quot;,
+      &quot;back&quot;: [&quot;d2&quot;]
+    }
+  ]
+}</pre></details></article></div></section><section id="W2" class="case" hidden>
+        <div class="question"><h2>关键前提已连回反设</h2><small>在给定的反设下，核对 q∣P 的依据。　仅检查 L4 的理由。L3 的存在性已作为本题前提。</small>
+        <ol><li><b>L1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。</div></li><li><b>L2</b><div>记 P=p₁⋯pₖ，N=P+1。</div></li><li><b>L3</b><div>已取到 N 的一个素因子 q。</div></li><li><b>L4</b><div>故 q∣P。</div></li></ol><p class="note"><b>复核意见</b>　第一版的 n2、n3 保留假设却没有直接前驱。第二版将定义与前提依次连接，n5 用 n1 的穷尽性和 n4 的素性得到 q=pᵢ。n6 再用乘积定义推出 q∣P，保留了原结论 L4。</p></div>
+        <div class="grid"><article class="v1"><div class="line"><strong>第一版</strong>
+        <span>原始格式未通过</span></div><h3>48.554 秒　·　7,217 Token</h3>
+        <small>输入 1,386　输出 5,831　其中推理 4,428</small>
+        <p class="verdict">当前程序回放　T7 · n2　本步保留了局部假设，缺少能承接该假设的直接前驱。</p><details><summary>缺步　·　7 个节点</summary>
+        <small>本地已核对来源标签。原始文字见答卷。</small><ol><li><b>n1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。<small>直接前驱　无　·　教师原始内容</small></div></li><li><b>n2</b><div>记 P=p₁⋯pₖ，N=P+1。<small>直接前驱　无　·　教师原始内容</small></div></li><li><b>n3</b><div>已取到 N 的一个素因子 q。<small>直接前驱　无　·　教师原始内容</small></div></li><li><b>n4</b><div>q 是素数。<small>直接前驱　n3　·　大模型补全内容</small></div></li><li><b>n5</b><div>存在 i∈{1,…,k} 使 q=pᵢ。<small>直接前驱　n1、n4　·　大模型补全内容</small></div></li><li><b>n6</b><div>对满足 q=pᵢ 的 i，有 pᵢ∣P。<small>直接前驱　n2、n5　·　大模型补全内容</small></div></li><li><b>n7</b><div>故 q∣P。<small>直接前驱　n5、n6　·　教师原始内容</small></div></li></ol><p><b>L4</b>　L4 前省略了关键中间依据。仅由 L3 中 q 为 N 的素因子，或仅由 q∣N 与 N=P+1，不能推出 q∣P。完整论证必须补用 L1：先由素因子定义得 q 是素数，再由“p₁,…,pₖ 是全部素数”得某个 i 使 q=pᵢ，最后利用 P=p₁⋯pₖ 得 pᵢ∣P。在 L1、L2、L3 全部有效时，L4 的结论成立。</p></details><details><summary>查看原始答卷</summary><pre>{
+  &quot;case&quot;: &quot;gap&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;path_L4&quot;,
+      &quot;method&quot;: &quot;在反设下，先由素因子定义确定 q 是素数，再利用反设中素数列表的穷尽性得到 q 与某个 pᵢ 相等，最后由 P 的乘积结构及整除定义推出 q∣P。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;n1&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;反设 p₁,…,pₖ 是全部素数，k≥1。&quot;,
+          &quot;why&quot;: &quot;将材料 L1 作为当前局部反设保留。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;教师原始内容，逐字对应 L1。&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n2&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;记 P=p₁⋯pₖ，N=P+1。&quot;,
+          &quot;why&quot;: &quot;直接采用材料 L2 的记号定义。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;教师原始内容，逐字对应 L2。&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n3&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;已取到 N 的一个素因子 q。&quot;,
+          &quot;why&quot;: &quot;直接采用材料 L3；按本次范围，其存在性不再展开。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;教师原始内容，逐字对应 L3。&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q 是素数。&quot;,
+          &quot;why&quot;: &quot;由 n3 及素因子定义：N 的素因子 q 本身是素数。&quot;,
+          &quot;deps&quot;: [&quot;n3&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容（待核验）。&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n5&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在 i∈{1,…,k} 使 q=pᵢ。&quot;,
+          &quot;why&quot;: &quot;n4 已证 q 是素数，而 n1 断言 p₁,…,pₖ 是全部素数，故 q 必等于列表中的某一项。&quot;,
+          &quot;deps&quot;: [&quot;n1&quot;, &quot;n4&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容（待核验）。&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n6&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;对满足 q=pᵢ 的 i，有 pᵢ∣P。&quot;,
+          &quot;why&quot;: &quot;由 n5 得 i∈{1,…,k}，由 n2 得 P=p₁⋯pₖ，故乘积 P 含因子 pᵢ；按整数乘法与整除定义可得 pᵢ∣P。&quot;,
+          &quot;deps&quot;: [&quot;n2&quot;, &quot;n5&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容（待核验）。&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n7&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;故 q∣P。&quot;,
+          &quot;why&quot;: &quot;由 n5 的 q=pᵢ 与 n6 的 pᵢ∣P，作相等替换即得 q∣P。&quot;,
+          &quot;deps&quot;: [&quot;n5&quot;, &quot;n6&quot;],
+          &quot;refs&quot;: [&quot;L4&quot;],
+          &quot;origin&quot;: &quot;教师原始结论，逐字对应 L4；由前述补全推理得到（待核验）。&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;n7&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;kind&quot;: &quot;omission&quot;,
+      &quot;at&quot;: &quot;L4&quot;,
+      &quot;detail&quot;: &quot;L4 前省略了关键中间依据。仅由 L3 中 q 为 N 的素因子，或仅由 q∣N 与 N=P+1，不能推出 q∣P。完整论证必须补用 L1：先由素因子定义得 q 是素数，再由“p₁,…,pₖ 是全部素数”得某个 i 使 q=pᵢ，最后利用 P=p₁⋯pₖ 得 pᵢ∣P。在 L1、L2、L3 全部有效时，L4 的结论成立。&quot;,
+      &quot;affected&quot;: [&quot;L4&quot;],
+      &quot;repair&quot;: &quot;在 L3 与 L4 之间补入：q 是素数；存在 i∈{1,…,k} 使 q=pᵢ；由 P=p₁⋯pₖ 及整除定义得 pᵢ∣P；由 q=pᵢ 得 q∣P。不能只引用 q∣N 或 N=P+1。&quot;,
+      &quot;example&quot;: null
+    }
+  ],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;n5&quot;,
+      &quot;difficulty&quot;: &quot;准确使用“全部素数”的穷尽性：必须先确认 q 是素数，才能把它放入反设的素数列表。&quot;,
+      &quot;check&quot;: &quot;观察是否先由素因子定义得到 q 为素数，再写出 q=pᵢ，并明确 i 属于 {1,…,k}。&quot;,
+      &quot;back&quot;: [&quot;n1&quot;, &quot;n3&quot;, &quot;n4&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;n6&quot;,
+      &quot;difficulty&quot;: &quot;从有限乘积说明整除时，需要保留所选因子在乘积中的位置与索引范围。&quot;,
+      &quot;check&quot;: &quot;观察是否依据 i∈{1,…,k} 和 P=p₁⋯pₖ 明确指出 pᵢ 是 P 的因子，并引用整除定义得到 pᵢ∣P。&quot;,
+      &quot;back&quot;: [&quot;n1&quot;, &quot;n2&quot;, &quot;n5&quot;]
+    }
+  ]
+}</pre></details></article><article class="v2"><div class="line"><strong>第二版</strong>
+        <span>可交教师审阅</span></div><h3>32.735 秒　·　8,404 Token</h3>
+        <small>输入 1,763　输出 6,641　其中推理 5,415</small>
+        <p class="verdict">当前程序回放　依赖图结构一致</p><details><summary>缺步　·　6 个节点</summary>
+        <ol><li><b>n1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。<small>直接前驱　无　·　教师原始内容</small></div></li><li><b>n2</b><div>记 P=p₁⋯pₖ，N=P+1。<small>直接前驱　n1　·　教师原始内容</small></div></li><li><b>n3</b><div>已取到 N 的一个素因子 q。<small>直接前驱　n2　·　教师原始内容</small></div></li><li><b>n4</b><div>q 是素数。<small>直接前驱　n3　·　大模型补全内容</small></div></li><li><b>n5</b><div>存在 i∈{1,…,k}，使 q=p_i。<small>直接前驱　n1、n4　·　大模型补全内容</small></div></li><li><b>n6</b><div>故 q∣P。<small>直接前驱　n2、n5　·　教师原始内容</small></div></li></ol><p><b>L4</b>　L4 仅写“故 q∣P”。由 L3 直接可得的是 q 为素数且 q∣N，不能仅由 q 是 N 的素因子推出 q∣P；L4 之前省略了关键中间步：先用素因子定义得 q 是素数，再由 L1 的穷尽性得 q=p_i，最后由 L2 的乘积定义得 q∣P。所需条件均已具备，不属于 missing。</p></details><details><summary>查看原始答卷</summary><pre>{
+  &quot;case&quot;: &quot;gap&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;check-L4&quot;,
+      &quot;method&quot;: &quot;沿原证法补齐 L4 省略的中间推理，并在反设有效范围内核对 q∣P。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;n1&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;反设 p₁,…,pₖ 是全部素数，k≥1。&quot;,
+          &quot;why&quot;: &quot;材料 L1 明确给出的反设，作为本次局部核对的反设假设。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n2&quot;,
+          &quot;kind&quot;: &quot;define&quot;,
+          &quot;claim&quot;: &quot;记 P=p₁⋯pₖ，N=P+1。&quot;,
+          &quot;why&quot;: &quot;按材料 L2 定义 P 和 N，其中乘积使用 n1 中的 p₁,…,pₖ。&quot;,
+          &quot;deps&quot;: [&quot;n1&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n3&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;已取到 N 的一个素因子 q。&quot;,
+          &quot;why&quot;: &quot;材料 L3 已将该存在性作为本题前提，且 q 是 n2 所定义的 N 的素因子。&quot;,
+          &quot;deps&quot;: [&quot;n2&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q 是素数。&quot;,
+          &quot;why&quot;: &quot;由素因子定义，N 的素因子 q 必为素数。&quot;,
+          &quot;deps&quot;: [&quot;n3&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n5&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在 i∈{1,…,k}，使 q=p_i。&quot;,
+          &quot;why&quot;: &quot;n1 声明 p₁,…,pₖ 是全部素数，而 n4 已得 q 是素数，故 q 必属于该穷尽列表。&quot;,
+          &quot;deps&quot;: [&quot;n1&quot;, &quot;n4&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;大模型补全内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n6&quot;,
+          &quot;kind&quot;: &quot;conclude&quot;,
+          &quot;claim&quot;: &quot;故 q∣P。&quot;,
+          &quot;why&quot;: &quot;取 n5 中的 i，则 q=p_i；由 n2 的乘积定义，P=p_i 与其余因子乘积之积，即 P=q·(其余因子乘积)，其中其余因子乘积为整数（k=1 时取 1）。按整除定义得 q∣P。这补足了 L4 的‘故’所省略的依据。&quot;,
+          &quot;deps&quot;: [&quot;n2&quot;, &quot;n5&quot;],
+          &quot;refs&quot;: [&quot;L4&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [&quot;n1&quot;],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;n6&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;kind&quot;: &quot;omission&quot;,
+      &quot;at&quot;: &quot;L4&quot;,
+      &quot;detail&quot;: &quot;L4 仅写“故 q∣P”。由 L3 直接可得的是 q 为素数且 q∣N，不能仅由 q 是 N 的素因子推出 q∣P；L4 之前省略了关键中间步：先用素因子定义得 q 是素数，再由 L1 的穷尽性得 q=p_i，最后由 L2 的乘积定义得 q∣P。所需条件均已具备，不属于 missing。&quot;,
+      &quot;affected&quot;: [&quot;L4&quot;],
+      &quot;repair&quot;: &quot;在 L3 与 L4 之间补入：q 是素数；因 p₁,…,pₖ 是全部素数，存在 i 使 q=p_i；于是 P=q 与其余整数因子之积，故 q∣P。&quot;,
+      &quot;example&quot;: null
+    }
+  ],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;n5&quot;,
+      &quot;difficulty&quot;: &quot;区分“q 是 N 的素因子”与“q 出现在全部素数的穷尽列表中”；前者不能直接给出 q∣P，必须先由素因子定义确认 q 是素数，再使用 L1 的穷尽性。&quot;,
+      &quot;check&quot;: &quot;观察是否明确援引 q 为素数及 p₁,…,pₖ 为全部素数，从而得到 q=p_i；若直接从 q∣N 推 q∣P，则理由不成立。&quot;,
+      &quot;back&quot;: [&quot;n1&quot;, &quot;n4&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;n6&quot;,
+      &quot;difficulty&quot;: &quot;从 q 是乘积中的某一因子到 q 整除整个乘积，需写出整除定义；并注意 k=1 时其余因子乘积应取 1。&quot;,
+      &quot;check&quot;: &quot;观察是否写出 P=q·(其余整数因子乘积)，且覆盖 k=1 的边界情形，而不是把 q∣N 当作依据。&quot;,
+      &quot;back&quot;: [&quot;n2&quot;, &quot;n5&quot;]
+    }
+  ]
+}</pre></details></article></div></section><section id="W3" class="case" hidden>
+        <div class="question"><h2>已知、假设和结论分开记录</h2><small>若 6∣n，证明 3∣n²。　仅使用整除定义与整数运算。</small>
+        <ol><li><b>L1</b><div>设 n 为整数，若 6∣n，证明 3∣n²。</div></li></ol><p class="note"><b>复核意见</b>　第一版把整道待证命题当作引用依据。第二版单列整数条件和 6∣n 的临时假设，推出 n=6k 及 n²=3(12k²)，另证 12k² 为整数。dis1 解除假设，最终结论未引用目标行。</p></div>
+        <div class="grid"><article class="v1"><div class="line"><strong>第一版</strong>
+        <span>原始格式未通过</span></div><h3>24.664 秒　·　6,508 Token</h3>
+        <small>输入 1,310　输出 5,198　其中推理 3,967</small>
+        <p class="verdict">当前程序回放　T5 · a1　不能把待证目标 L1 列为依据。请单列题设条件并核对本步推理。</p><details><summary>仅有命题　·　7 个节点</summary>
+        <small>本地已核对来源标签。原始文字见答卷。</small><ol><li><b>a1</b><div>n 为整数。<small>直接前驱　无　·　大模型自主生成内容</small></div></li><li><b>a2</b><div>6∣n。<small>直接前驱　a1　·　大模型自主生成内容</small></div></li><li><b>a3</b><div>存在 k 为整数，使得 n=6k。<small>直接前驱　a1、a2　·　大模型自主生成内容</small></div></li><li><b>a4</b><div>n²=(6k)²=36k²。<small>直接前驱　a3　·　大模型自主生成内容</small></div></li><li><b>a5</b><div>12k² 是整数。<small>直接前驱　a3　·　大模型自主生成内容</small></div></li><li><b>a6</b><div>n²=3(12k²)。<small>直接前驱　a4　·　大模型自主生成内容</small></div></li><li><b>a7</b><div>3∣n²。<small>直接前驱　a5、a6　·　大模型自主生成内容</small></div></li></ol></details><details><summary>查看原始答卷</summary><pre>{
+  &quot;case&quot;: &quot;statement&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;P1&quot;,
+      &quot;method&quot;: &quot;直接证明：在 n 为整数且 6∣n 的题设范围内，将整除定义展开为存在整数 k，再对 n² 作整数运算并构造整数见证。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;a1&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;n 为整数。&quot;,
+          &quot;why&quot;: &quot;按题设讨论对象引入 n 的定义域。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容（从 L1 提取题设条件，非逐字原文），待核验。&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;a2&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;6∣n。&quot;,
+          &quot;why&quot;: &quot;为证明所要求的蕴含关系，在 n 为整数的范围内引入前件。&quot;,
+          &quot;deps&quot;: [&quot;a1&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容（从 L1 提取蕴含前件，非逐字原文），待核验。&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;, &quot;a2&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;a3&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在 k 为整数，使得 n=6k。&quot;,
+          &quot;why&quot;: &quot;由 6∣n 及整除定义：对整数 a,b，a∣b 当且仅当存在整数 c 使 b=ac；此处代入 a=6、b=n。&quot;,
+          &quot;deps&quot;: [&quot;a1&quot;, &quot;a2&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容，待核验。&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;, &quot;a2&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;a4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;n²=(6k)²=36k²。&quot;,
+          &quot;why&quot;: &quot;在 n=6k 的两边平方，并使用整数运算。&quot;,
+          &quot;deps&quot;: [&quot;a3&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容，待核验。&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;, &quot;a2&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;a5&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;12k² 是整数。&quot;,
+          &quot;why&quot;: &quot;由 a3 中 k 为整数，依据整数对乘法与加法的封闭性，12k² 为整数；该论证对 k 为 0、正数或负数均适用。&quot;,
+          &quot;deps&quot;: [&quot;a3&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容，待核验。&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;, &quot;a2&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;a6&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;n²=3(12k²)。&quot;,
+          &quot;why&quot;: &quot;由 a4 中 n²=36k² 及整数等式 36=3×12，使用整数运算得到。&quot;,
+          &quot;deps&quot;: [&quot;a4&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容，待核验。&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;, &quot;a2&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;a7&quot;,
+          &quot;kind&quot;: &quot;conclude&quot;,
+          &quot;claim&quot;: &quot;3∣n²。&quot;,
+          &quot;why&quot;: &quot;a5 给出整数 m=12k²，a6 给出 n²=3m；按整除定义，存在整数 m 使 n²=3m，故 3∣n²。&quot;,
+          &quot;deps&quot;: [&quot;a5&quot;, &quot;a6&quot;],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容，待核验。&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;, &quot;a2&quot;],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;a7&quot;
+    }
+  ],
+  &quot;issues&quot;: [],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;a3&quot;,
+      &quot;difficulty&quot;: &quot;把整除关系转成带量词的整数见证，需要同时保留存在性与见证的整数性。&quot;,
+      &quot;check&quot;: &quot;观察是否明确写出整数 k 及 n=6k，而不是只写出 6 与 3 的倍数关系。&quot;,
+      &quot;back&quot;: [&quot;a1&quot;, &quot;a2&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;a5&quot;,
+      &quot;difficulty&quot;: &quot;应用整除定义前容易漏掉对见证 12k² 为整数的核查，也容易忽略 k 为 0 或负数的情况。&quot;,
+      &quot;check&quot;: &quot;观察是否显式指出 k∈Z 蕴含 12k²∈Z，并说明该步对全部整数 k 适用。&quot;,
+      &quot;back&quot;: [&quot;a3&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;a7&quot;,
+      &quot;difficulty&quot;: &quot;最后一步需按定义核验“3 乘某个整数等于 n²”，不能把中间等式与整除结论混同。&quot;,
+      &quot;check&quot;: &quot;观察是否把 12k² 作为整数见证，并由 n²=3(12k²) 明确推出 3∣n²。&quot;,
+      &quot;back&quot;: [&quot;a5&quot;, &quot;a6&quot;]
+    }
+  ]
+}</pre></details></article><article class="v2"><div class="line"><strong>第二版</strong>
+        <span>可交教师审阅</span></div><h3>18.348 秒　·　5,728 Token</h3>
+        <small>输入 1,687　输出 4,041　其中推理 2,803</small>
+        <p class="verdict">当前程序回放　依赖图结构一致</p><details><summary>仅有命题　·　9 个节点</summary>
+        <ol><li><b>g1</b><div>n 是整数。<small>直接前驱　无　·　大模型自主生成内容</small></div></li><li><b>a1</b><div>6∣n。<small>直接前驱　g1　·　大模型自主生成内容</small></div></li><li><b>d1</b><div>存在整数 k，使得 n=6k。<small>直接前驱　a1　·　大模型自主生成内容</small></div></li><li><b>d2</b><div>取整数 k，使 n=6k。<small>直接前驱　d1　·　大模型自主生成内容</small></div></li><li><b>d3</b><div>n²=(6k)²=36k²=3(12k²)。<small>直接前驱　d2　·　大模型自主生成内容</small></div></li><li><b>d4</b><div>12k² 是整数。<small>直接前驱　d2　·　大模型自主生成内容</small></div></li><li><b>c1</b><div>3∣n²。<small>直接前驱　d3、d4　·　大模型自主生成内容</small></div></li><li><b>dis1</b><div>若 6∣n，则 3∣n²。<small>直接前驱　a1、c1　·　大模型自主生成内容</small></div></li><li><b>fin1</b><div>对任意整数 n，若 6∣n，则 3∣n²。<small>直接前驱　g1、dis1　·　大模型自主生成内容</small></div></li></ol></details><details><summary>查看原始答卷</summary><pre>{
+  &quot;case&quot;: &quot;statement&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;p1&quot;,
+      &quot;method&quot;: &quot;按整除定义引入整数因子，展开 n² 并验证其因子为整数，随后解除条件假设。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;g1&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;n 是整数。&quot;,
+          &quot;why&quot;: &quot;从目标命题的定义域条件中提取固定参数 n，不把待证结论当作前提。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;a1&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;6∣n。&quot;,
+          &quot;why&quot;: &quot;为推出蕴含命题，临时假设其前件成立。&quot;,
+          &quot;deps&quot;: [&quot;g1&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;d1&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在整数 k，使得 n=6k。&quot;,
+          &quot;why&quot;: &quot;由假设 6∣n 按整除定义直接得到整数因子 k。&quot;,
+          &quot;deps&quot;: [&quot;a1&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;d2&quot;,
+          &quot;kind&quot;: &quot;define&quot;,
+          &quot;claim&quot;: &quot;取整数 k，使 n=6k。&quot;,
+          &quot;why&quot;: &quot;对 d1 的存在量词引入整数见证 k，供后续代入使用。&quot;,
+          &quot;deps&quot;: [&quot;d1&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;d3&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;n²=(6k)²=36k²=3(12k²)。&quot;,
+          &quot;why&quot;: &quot;将 n=6k 代入 n²，并仅用整数乘法运算得到所写等号链。&quot;,
+          &quot;deps&quot;: [&quot;d2&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;d4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;12k² 是整数。&quot;,
+          &quot;why&quot;: &quot;k 是整数，故 k² 是整数，再乘整数 12 仍为整数。&quot;,
+          &quot;deps&quot;: [&quot;d2&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;c1&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;3∣n²。&quot;,
+          &quot;why&quot;: &quot;d3 给出 n²=3(12k²)，d4 验证 12k² 为整数，按整除定义得 3∣n²。&quot;,
+          &quot;deps&quot;: [&quot;d3&quot;, &quot;d4&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;a1&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;dis1&quot;,
+          &quot;kind&quot;: &quot;discharge&quot;,
+          &quot;claim&quot;: &quot;若 6∣n，则 3∣n²。&quot;,
+          &quot;why&quot;: &quot;在 a1 下已推出 3∣n²，故解除该假设得到蕴含；k 为 0 或负整数时整数运算同样成立。&quot;,
+          &quot;deps&quot;: [&quot;a1&quot;, &quot;c1&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: [&quot;a1&quot;]
+        },
+        {
+          &quot;id&quot;: &quot;fin1&quot;,
+          &quot;kind&quot;: &quot;conclude&quot;,
+          &quot;claim&quot;: &quot;对任意整数 n，若 6∣n，则 3∣n²。&quot;,
+          &quot;why&quot;: &quot;g1 中的 n 为任意整数，dis1 已在该定义域内得到蕴含；n=0 的情形由 k=0 覆盖，负整数情形由负的整数 k 覆盖，边界情形均已包含。&quot;,
+          &quot;deps&quot;: [&quot;g1&quot;, &quot;dis1&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;fin1&quot;
+    }
+  ],
+  &quot;issues&quot;: [],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;d2&quot;,
+      &quot;difficulty&quot;: &quot;由整除关系中的存在量词取出整数见证，并保持其整数属性。&quot;,
+      &quot;check&quot;: &quot;能否说明 k 的来源是 6∣n 的整除定义，而不是任意指定；是否依赖当前的 6∣n 临时假设。&quot;,
+      &quot;back&quot;: [&quot;a1&quot;, &quot;d1&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;dis1&quot;,
+      &quot;difficulty&quot;: &quot;整除结论需要同时验证等式和因子的整数性，并在蕴含证明末尾解除假设。&quot;,
+      &quot;check&quot;: &quot;能否同时指出 n²=3(12k²) 与 12k²∈Z，并确认最终的 3∣n² 不再依赖临时的 6∣n 假设。&quot;,
+      &quot;back&quot;: [&quot;a1&quot;, &quot;c1&quot;, &quot;d3&quot;, &quot;d4&quot;]
+    }
+  ]
+}</pre></details></article></div></section><section id="W4" class="case" >
+        <div class="question"><h2>定位到 L4，修正仍缺少反设</h2><small>在给定的反设下，核对 q∣P 的依据。　仅检查 L4 的理由。L3 的存在性已作为本题前提。</small>
+        <ol><li><b>L1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。</div></li><li><b>L2</b><div>记 P=p₁⋯pₖ，N=P+1。</div></li><li><b>L3</b><div>已取到 N 的一个素因子 q。</div></li><li><b>L4</b><div>由 q∣N 直接推出 q∣P。</div></li></ol><p class="note"><b>复核意见</b>　第二版识别了“由 q∣N 直接推出 q∣P”这一无效推断。它从 L2、L3 推出 q∤P 在该范围内成立，却说材料中没有 q∣P 的独立依据。遗漏的正是 L1 的穷尽性。系统因“命题为假”的标记与证明路径并存而拦截，具体数学原因由逐题复核发现。</p><div class="explain"><h3>评测方复核　·　两条推理为何能同时出现</h3>
+<div class="twoway"><div><b>用反设 L1 补正 L4</b><p>q 是素数。若列表穷尽所有素数，则 q 是列表中的某一项，乘积 P 中含有因子 q。</p><strong>q ∣ P</strong></div>
+<div><b>单看构造 L2 和素因子 L3</b><p>q ∣ N，N=P+1。若 q 也整除 P，就会整除 1，与素数 q 大于 1 矛盾。</p><strong>q ∤ P</strong></div></div>
+<p>两条推理合在一起揭示了穷尽假设的矛盾。局部反例可取 P=14、N=15、q=3。3 整除 15，却不整除 14。列表 2、7 没有穷尽素数，这个例子只检验 L4 的直接推断。</p></div></div>
+        <div class="grid"><article class="v1"><div class="line"><strong>第一版</strong>
+        <span>长度截断</span></div><h3>35.301 秒　·　9,584 Token</h3>
+        <small>输入 1,392　输出 8,192　其中推理 6,312</small>
+        <p class="verdict">当前程序回放　无完整答卷</p></article><article class="v2"><div class="line"><strong>第二版</strong>
+        <span>数学检查拦截</span></div><h3>43.535 秒　·　7,644 Token</h3>
+        <small>输入 1,769　输出 5,875　其中推理 3,953</small>
+        <p class="verdict">当前程序回放　T6　已指出命题有反例，不能同时交付成立证明。</p><details><summary>错误推断　·　12 个节点</summary>
+        <ol><li><b>n1</b><div>反设 p₁,…,pₖ 是全部素数，k≥1。<small>直接前驱　无　·　教师原始内容</small></div></li><li><b>n2</b><div>记 P=p₁⋯pₖ，N=P+1。<small>直接前驱　n1　·　教师原始内容</small></div></li><li><b>n3</b><div>已取到 N 的一个素因子 q。<small>直接前驱　n2　·　教师原始内容</small></div></li><li><b>n4</b><div>q 是素数，因而 q&gt;1。<small>直接前驱　n3　·　大模型自主生成内容</small></div></li><li><b>n5</b><div>q∣N，故存在整数 m 使 N=qm。<small>直接前驱　n3　·　大模型自主生成内容</small></div></li><li><b>n6</b><div>假设 q∣P。<small>直接前驱　无　·　大模型自主生成内容</small></div></li><li><b>n7</b><div>存在整数 n 使 P=qn。<small>直接前驱　n6　·　大模型自主生成内容</small></div></li><li><b>n8</b><div>由 N=P+1、N=qm、P=qn 得 qm=qn+1，即 q(m−n)=1。<small>直接前驱　n2、n5、n7　·　大模型自主生成内容</small></div></li><li><b>n9</b><div>q∣1。<small>直接前驱　n8　·　大模型自主生成内容</small></div></li><li><b>n10</b><div>矛盾：q∣1 与 q&gt;1 不相容。<small>直接前驱　n4、n9　·　大模型自主生成内容</small></div></li><li><b>n11</b><div>q∤P。<small>直接前驱　n6、n10　·　大模型自主生成内容</small></div></li><li><b>n12</b><div>在 L2、L3 下可由 q∣N 与 N=P+1 推出 q∤P，而不能推出 q∣P；因此 L4 的推断不成立且其结论与已有前提相反。<small>直接前驱　n11、n2、n3　·　大模型自主生成内容</small></div></li></ol><p><b>L4</b>　L4 写“由 q∣N 直接推出 q∣P”。在 N=P+1 且 q 是 N 的素因子的前提下，该推断缺失任何有效中间依据；实际上反设 q∣P 会与 q∣N 一起使 q∣1，进而与素数 q&gt;1 矛盾，故结论 q∣P 为假。</p></details><details><summary>查看原始答卷</summary><pre>{
+  &quot;case&quot;: &quot;error&quot;,
+  &quot;paths&quot;: [
+    {
+      &quot;id&quot;: &quot;path-L4-refute&quot;,
+      &quot;method&quot;: &quot;在 L1–L3 下反设 q∣P，利用整除定义与 N=P+1 推出 q∣1，再与 q 为素数因而 q&gt;1 矛盾。&quot;,
+      &quot;nodes&quot;: [
+        {
+          &quot;id&quot;: &quot;n1&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;反设 p₁,…,pₖ 是全部素数，k≥1。&quot;,
+          &quot;why&quot;: &quot;材料 L1 的原始前提。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [&quot;L1&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n2&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;记 P=p₁⋯pₖ，N=P+1。&quot;,
+          &quot;why&quot;: &quot;材料 L2 的原始记号与等式。&quot;,
+          &quot;deps&quot;: [&quot;n1&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n3&quot;,
+          &quot;kind&quot;: &quot;given&quot;,
+          &quot;claim&quot;: &quot;已取到 N 的一个素因子 q。&quot;,
+          &quot;why&quot;: &quot;材料 L3 已作为本题前提给出。&quot;,
+          &quot;deps&quot;: [&quot;n2&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;教师原始内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n4&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q 是素数，因而 q&gt;1。&quot;,
+          &quot;why&quot;: &quot;由 L3“N 的素因子 q”按素因子定义得出。&quot;,
+          &quot;deps&quot;: [&quot;n3&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n5&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q∣N，故存在整数 m 使 N=qm。&quot;,
+          &quot;why&quot;: &quot;由 L3 中 q 为 N 的素因子及整除定义得出。&quot;,
+          &quot;deps&quot;: [&quot;n3&quot;],
+          &quot;refs&quot;: [&quot;L3&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n6&quot;,
+          &quot;kind&quot;: &quot;assume&quot;,
+          &quot;claim&quot;: &quot;假设 q∣P。&quot;,
+          &quot;why&quot;: &quot;为核验 L4 的结论而引入反证假设。&quot;,
+          &quot;deps&quot;: [],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;n6&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n7&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;存在整数 n 使 P=qn。&quot;,
+          &quot;why&quot;: &quot;由 n6 的 q∣P 及整除定义得出。&quot;,
+          &quot;deps&quot;: [&quot;n6&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;n6&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n8&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;由 N=P+1、N=qm、P=qn 得 qm=qn+1，即 q(m−n)=1。&quot;,
+          &quot;why&quot;: &quot;代入 n2 的等式并使用整数乘法与移项；m−n 是整数。&quot;,
+          &quot;deps&quot;: [&quot;n2&quot;, &quot;n5&quot;, &quot;n7&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;n6&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n9&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;q∣1。&quot;,
+          &quot;why&quot;: &quot;n8 给出 1=q(m−n) 且 m−n 为整数，按整除定义得 q∣1。&quot;,
+          &quot;deps&quot;: [&quot;n8&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;n6&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n10&quot;,
+          &quot;kind&quot;: &quot;derive&quot;,
+          &quot;claim&quot;: &quot;矛盾：q∣1 与 q&gt;1 不相容。&quot;,
+          &quot;why&quot;: &quot;按整除定义，1 的正整数因子只能是 1，而 n4 给出 q 是素数、q&gt;1。&quot;,
+          &quot;deps&quot;: [&quot;n4&quot;, &quot;n9&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [&quot;n6&quot;],
+          &quot;closes&quot;: []
+        },
+        {
+          &quot;id&quot;: &quot;n11&quot;,
+          &quot;kind&quot;: &quot;discharge&quot;,
+          &quot;claim&quot;: &quot;q∤P。&quot;,
+          &quot;why&quot;: &quot;反设 n6 的 q∣P 导致 n10 的矛盾，故解除该反设。&quot;,
+          &quot;deps&quot;: [&quot;n6&quot;, &quot;n10&quot;],
+          &quot;refs&quot;: [],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: [&quot;n6&quot;]
+        },
+        {
+          &quot;id&quot;: &quot;n12&quot;,
+          &quot;kind&quot;: &quot;conclude&quot;,
+          &quot;claim&quot;: &quot;在 L2、L3 下可由 q∣N 与 N=P+1 推出 q∤P，而不能推出 q∣P；因此 L4 的推断不成立且其结论与已有前提相反。&quot;,
+          &quot;why&quot;: &quot;n11 已解除反设得到 q∤P，结合 n2、n3 即得对 L4 的核验结论。&quot;,
+          &quot;deps&quot;: [&quot;n11&quot;, &quot;n2&quot;, &quot;n3&quot;],
+          &quot;refs&quot;: [&quot;L2&quot;, &quot;L3&quot;, &quot;L4&quot;],
+          &quot;origin&quot;: &quot;大模型自主生成内容&quot;,
+          &quot;scope&quot;: [],
+          &quot;closes&quot;: []
+        }
+      ],
+      &quot;end&quot;: &quot;n12&quot;
+    }
+  ],
+  &quot;issues&quot;: [
+    {
+      &quot;kind&quot;: &quot;false&quot;,
+      &quot;at&quot;: &quot;L4&quot;,
+      &quot;detail&quot;: &quot;L4 写“由 q∣N 直接推出 q∣P”。在 N=P+1 且 q 是 N 的素因子的前提下，该推断缺失任何有效中间依据；实际上反设 q∣P 会与 q∣N 一起使 q∣1，进而与素数 q&gt;1 矛盾，故结论 q∣P 为假。&quot;,
+      &quot;affected&quot;: [&quot;L4&quot;],
+      &quot;repair&quot;: &quot;删除“由 q∣N 直接推出 q∣P”；在 L2、L3 下应改为 q∤P。若后续论证确需 q∣P，则必须另有与现有前提相容的独立依据；现有材料中没有这样的依据。&quot;,
+      &quot;example&quot;: {
+        &quot;facts&quot;: &quot;L2 给出 N=P+1；L3 给出 q 是 N 的素因子，故 q 为素数、q&gt;1 且 q∣N。&quot;,
+        &quot;refutes&quot;: &quot;推翻 L4 的结论 q∣P 及“直接推出”的推断。若 q∣P，按整除定义取整数 m,n 使 N=qm、P=qn，则 q(m−n)=1，故 q∣1，与 q&gt;1 矛盾。&quot;,
+        &quot;limits&quot;: &quot;该核对只针对 L2、L3 下 L4 的推断和结论，不质疑 L3 中素因子 q 的存在性，也不涉及材料未给出的后续论证。&quot;
+      }
+    }
+  ],
+  &quot;teaching&quot;: [
+    {
+      &quot;node&quot;: &quot;n8&quot;,
+      &quot;difficulty&quot;: &quot;把“q 整除 N=P+1”误读成“q 整除 P”，忽略两者相差 1；需要把两个整除条件转成整数等式后再比较。&quot;,
+      &quot;check&quot;: &quot;能否明确写出 N=qm 与 P=qn 并得到 q(m−n)=1，而不是从 N=P+1 直接跳过等式推导。&quot;,
+      &quot;back&quot;: [&quot;n2&quot;, &quot;n5&quot;, &quot;n7&quot;]
+    },
+    {
+      &quot;node&quot;: &quot;n10&quot;,
+      &quot;difficulty&quot;: &quot;需要用“q 为素数故 q&gt;1”排除 q 整除 1，区分整除定义与素因子定义各自提供的条件。&quot;,
+      &quot;check&quot;: &quot;能否指出 q∣1 并不与整除定义本身矛盾，矛盾来自 q&gt;1，并据此解除反设。&quot;,
+      &quot;back&quot;: [&quot;n4&quot;, &quot;n9&quot;]
+    }
+  ]
+}</pre></details></article></div></section>
+    <footer>每次输出上限 8,192 Token。未自动重试或切换模型。原始答卷与回放检查分开展示。可审阅的证明仍待教师核验，未发布到课堂。</footer>
+    </main><script>
+function show(key){
+ document.querySelectorAll('.case').forEach(el=>el.hidden=el.id!==key)
+ document.querySelectorAll('.tab').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.open===key)))
+}
+document.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
+ show(btn.dataset.open)
+ if(btn.classList.contains('goto'))document.getElementById('review').scrollIntoView()
+}))
+</script></html>
