@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 10,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "2e901868c2b0d15bae45f2aeb0a6fd7c427f2f2ea21e64383e7bf77d2eae4969",
+  "started": "2026-12-19T17:45:02.265+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1甲｜错误｜冲突｜独立｜第一种成立｜7∣−42因−42=7×(−6)，反向不成立\n建议｜1甲｜用学生已写出的乘法等式核对整除方向，再检验另一方向有无整数商｜你写的 −42 = 7 × (−6) 这个等式，对应的是哪一种整除写法？",
+  "metrics": {
+    "input": 790,
+    "cached": 512,
+    "output": 85,
+    "total": 875,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 3547,
+  "end": "2026-12-19T17:45:05.816+08:00"
+}

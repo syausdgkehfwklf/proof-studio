@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 12,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "823b2ba9429be3a2704abebd2992bbcdc021423aa7a5ea86c260dbb17076634c",
+  "started": "2026-12-19T11:28:15.285+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜｜未作答，无法判断其想法\n建议｜4｜学生缺答，先引导把条件中的“6的倍数”用字母表示｜“6的倍数”可以怎样用字母表示？",
+  "metrics": {
+    "input": 304,
+    "cached": 128,
+    "output": 325,
+    "reasoning": 271,
+    "total": 629,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2464,
+  "end": "2026-12-19T11:28:19.744+08:00"
+}

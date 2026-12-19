@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 6,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "da642f88c4302b35e51d80b86aa8ed792439df02601400384bab52e8d3cbb80d",
+  "started": "2026-12-19T17:36:59.749+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1甲｜错误｜冲突｜独立｜第二个对｜8=(−40)×0不成立，整除方向反了\n建议｜1甲｜用乘法等式核对整除方向：学生写出的等式实际支持第一种写法，需辨析a∣b对应b=a×整数｜你写的 −40 = 8 × (−5) 这个等式里，谁是谁的整数倍？",
+  "metrics": {
+    "input": 794,
+    "cached": 768,
+    "output": 91,
+    "total": 885,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4801,
+  "end": "2026-12-19T17:37:04.554+08:00"
+}

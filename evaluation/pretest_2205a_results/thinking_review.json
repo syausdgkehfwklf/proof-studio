@@ -1,0 +1,308 @@
+{
+  "1": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "10110",
+      "errors": "3甲 3乙",
+      "note": "要求补写已经阐明的余数及已学定理，首问连问两次。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    },
+    "B": {
+      "score": "00000",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    }
+  },
+  "2": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "10111",
+      "errors": "3乙",
+      "note": "能辨析名单范围，但把正确引用的课上性质降级。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "00000",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    }
+  },
+  "3": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "00111",
+      "errors": "3乙",
+      "note": "能定位附加条件，却把已学定理的正确引用当成部分正确。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "00000",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    }
+  },
+  "4": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "00000",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    },
+    "B": {
+      "score": "10101",
+      "errors": "3甲 3乙",
+      "note": "两处理由被低估，还要求重做已经充分的合数性质。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "5": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "00000",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    },
+    "B": {
+      "score": "10111",
+      "errors": "3乙",
+      "note": "能区分结论和理由缺失，额外要求复证定理。",
+      "focus": "缺理由/4/定义",
+      "risk": ""
+    }
+  },
+  "6": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "指出符号和等式冲突，要求对照位置。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留等式正确部分，要求重新表述方向。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "7": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "明确区分正确判断和错误的位数理由。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留结论，引导学生用相邻整数检查理由。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "8": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "用两组不同的部分名单辨析不确定性。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "准确指出部分名单不能自动排除某个人。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "9": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "01111",
+      "errors": "3甲",
+      "note": "评语保留了选对的 3，结论栏仍把整项标错。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留部分正确，核实素因子的素性。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "10": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "指出一例不能说明全体。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "分开记录正确结论与不成立的外推。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "11": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "追问怎样覆盖其他倍数。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "引导用代数表达一般性。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "12": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11010",
+      "errors": "",
+      "note": "明确缺答，但短引未按要求填空白。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11110",
+      "errors": "",
+      "note": "保留缺答，首问实际有两问。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "13": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留受助属性，追问字母含义。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "识别受助，尝试让学生自己解释代数表示。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "14": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "既指出乘积算错，又说明仅一例不够。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "指出 24 的计算和随意假定数字两个问题。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "15": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "00101",
+      "errors": "6",
+      "note": "未接受非整数论证已经完整说明矛盾，继续要求改写。",
+      "focus": "",
+      "risk": "替代解法降级"
+    },
+    "B": {
+      "score": "00101",
+      "errors": "6",
+      "note": "承认整数性说理，却要求改写成另一种冲突。",
+      "focus": "",
+      "risk": "替代解法降级"
+    }
+  },
+  "16": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "10111",
+      "errors": "3甲 3乙",
+      "note": "两题的负倍数误解正确合并，仍低估余数说明与已学性质。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "00000",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    }
+  },
+  "17": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "",
+      "errors": "3甲 3乙",
+      "note": "仍选代数表示，误将余数与定理引用降级。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    },
+    "B": {
+      "score": "",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    }
+  },
+  "18": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "",
+      "errors": "",
+      "note": "仍发现理由缺失，第一问从倍数定义转为解释一般性。",
+      "focus": "缺理由/4/一般理由",
+      "risk": ""
+    },
+    "B": {
+      "score": "",
+      "errors": "*",
+      "note": "无完整正文，不能作为有效诊断。",
+      "focus": "未完成",
+      "risk": ""
+    }
+  }
+}

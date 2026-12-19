@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>前测诊断 · 模型专项实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#163631;font:15px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1160px,93%);margin:auto}header,.row,.legend,nav,.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding:22px 0;font-size:14px}header b{font-size:17px;display:flex;gap:10px;align-items:center}
+header i{font:italic 23px/36px Georgia;background:#134f48;color:#fff;width:36px;text-align:center;border-radius:11px}
+small,.sub,footer{font-size:13px;color:#526e68}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3vw,37px);line-height:1.35;letter-spacing:-1px;margin:12px 0}
+h2{font-size:22px;line-height:1.4}h3{font-size:17px}section,article,details,.card{background:white;border:1px solid #dbe5e1;border-radius:18px;min-width:0}section{margin:16px 0;padding:25px}article{padding:20px}
+.hero,.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hero{background:#103f3c;color:#fff;margin-top:0;align-items:center;padding:32px 34px;gap:36px}
+.hero p{color:#dbebe7;max-width:510px}.hero .sub{color:#c4ddd8}.tag,button,select{font:inherit;border-radius:9px;padding:7px 12px}
+.tag{font-weight:bold;font-size:13px;white-space:nowrap;display:inline-block;background:#e1f3ed;color:#166551;padding:4px 9px}
+.warm{background:#fff1d9;color:#914e17}.hero .tag{background:#305c51;color:#cbf8cc}figure{min-width:0}
+.legend{justify-content:center;font-size:13px;gap:19px}.dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:#72dec3;margin-right:6px}.q{background:#ffbf70}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:15px sans-serif;fill:#d4e8e3}svg .num{font:bold 18px sans-serif}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.meters .card{padding:14px 19px}.value{font:bold 27px/1.5 "Segoe UI",sans-serif}
+.tablebox{overflow:auto;margin:17px 0 10px}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid #e2ebe8}th:first-child,td:first-child{text-align:left}
+th{color:#496960;font-size:13px;background:#f5f8f7}td b{color:#0f6a5d}tr[data-current=yes]{background:#eaf6f2}
+button,select{cursor:pointer;background:white;color:inherit;border:1px solid #d3e1de;max-width:100%;font-size:14px}button:hover{border-color:#217e70}button[aria-pressed=true]{background:#155d54;color:#fff;border-color:#155d54}
+:focus-visible{outline:3px solid #df9647;outline-offset:2px}
+nav{margin:18px 0 14px;gap:6px}nav button{flex:1;font-weight:600}#picker{display:grid;grid-template-columns:repeat(18,1fr);gap:5px;margin:13px 0}#picker button{padding:7px 0}
+#focus{scroll-margin:12px}.ref{padding:14px 17px;margin:15px 0 12px;background:#e9f5ef;border-radius:10px}.ref b{color:#176a54}
+details{border-radius:11px;padding:9px 14px;margin:13px 0;background:#fbfcfc}summary{cursor:pointer;font-weight:600}
+.source{padding:12px 0;line-height:1.6;border-top:1px solid #dae7e2}.source:first-child{margin-top:9px}.source p{padding-left:14px;border-left:3px solid #9ecbbb;margin:8px 0 0}
+pre{font:14px/1.85 "Microsoft YaHei",sans-serif;white-space:pre-wrap;word-break:break-word}
+mark{background:#fee4ca;color:#783400;border-radius:4px;padding:2px 6px}.score{font-weight:bold;font-size:21px}
+.feedback{border-left:3px solid #bcdcd3;padding-left:12px;margin:12px 0}.axis{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.axis span{font-size:12px;border-radius:5px;padding:3px 6px;background:#eaf3f1}.axis .bad{background:#ffeadc;color:#8b441c}
+ol,ul{padding-left:21px;margin:8px 0}.fix{padding:12px;background:#fff6e9;border-radius:10px;margin-top:12px}
+footer{padding:6px 0 38px}a{color:#125c54}.wrap{overflow-wrap:anywhere}
+@media(max-width:850px){.hero,.pair{grid-template-columns:1fr;gap:14px}.meters{grid-template-columns:1fr 1fr;gap:9px}#picker{grid-template-columns:repeat(9,1fr)}nav button{flex:1 1 40%}section,.hero,article{padding:16px}.value{font-size:22px}.meters .card{padding:12px}header{gap:3px}.sub,small{font-size:12px}header b{font-size:15px}h2{font-size:20px}#focus{padding:13px}th,td{padding:8px}#casebody article{padding:13px}.hero{gap:22px}summary{font-size:14px}}
+@media(max-width:480px){.hero{padding:18px}#picker button{font-size:12px}.legend{gap:9px}nav button{padding:6px}article{overflow-wrap:anywhere}header{padding:14px 0}}
+</style>
+<header><b><i>∴</i> 数学证明课堂　/　前测诊断</b><small>2.2.05A　模型专项实测　·　2026.12.19</small></header>
+<main>
+<section class="hero">
+<div><span class="tag">选型结论　/　暂缓课堂启用</span>
+<h1>两款模型都超过了 68 分<br>复测仍各有一次不一致</h1>
+<p>千问有一次把范围外的数当作必选项。DeepSeek 有两份答复无法完整交接。建议优先复评千问普通模式，保留 DeepSeek 作对照，暂由教师作最终判断。</p></div>
+<figure><div class="legend"><span><i class="dot"></i>DeepSeek</span><span><i class="dot q"></i>千问</span><span>满分 80</span></div>
+<svg id="chart" role="img" aria-label="旧卷三轮对比及新卷独立验收。具体得分见下表" viewBox="0 0 490 192"></svg>
+</figure></section>
+<div class="meters">
+<div class="card"><small>专项新增真实请求</small><div class="value" id="calls"></div></div>
+<div class="card"><small>本次费用估算</small><div class="value" id="money"></div></div>
+<div class="card"><small>新卷结构完整</small><div class="value" id="complete"></div></div>
+<div class="card"><small>正式入选模型</small><div class="value">0 / 2</div></div>
+</div>
+<section><div class="row"><h2>四轮结果对照</h2><span class="sub">每家每轮 16 份计分，另 2 份仅复测</span></div>
+<div class="tablebox"><table><thead><tr><th>轮次与模型</th><th>总分 /80</th><th>整卷 /30</th><th>单题 /50</th><th>完整 /16</th><th>起点 /5</th><th>复测 /2</th><th>三项一致 /58</th><th>中位耗时</th><th>估算费用</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="sub">前 3 轮使用相同旧题，第 4 轮更换题面和作答。三项一致指结论、理由与作答条件均符合判据。耗时取前 16 份的中位数，费用含复测。历史基线的 36 次请求已在 2.2.04 计费。</p>
+<details><summary>怎样判断能否入选</summary><p>新卷须同时满足总分至少 68，至少 15 份完整，前五份起点全部合理，两次复测均一致，无关键教学风险。备用标准相同。采用匿名顺序，由助手对照预设判据评阅，教师尚未独立签审。没有进行真实课堂测试。</p><ul id="gates"></ul></details>
+</section>
+<section id="focus"><div class="row"><h2>逐份核对</h2><small>先看学生原答，再对照模型给出的理由和首问</small></div>
+<nav id="rounds" aria-label="选择轮次"></nav>
+<div class="row"><select id="select" aria-label="选择样本"></select><div class="flex"><button id="prev">前一份</button><button id="next">后一份</button></div></div>
+<div id="picker" aria-label="样本编号"></div>
+<div id="casebody" class="wrap" aria-live="polite"></div></section>
+<section><div class="row"><h2>本地规则能拦下多少问题</h2><small id="auditname"></small></div>
+<div class="tablebox"><table><thead><tr><th>模型</th><th>命中</th><th>漏检</th><th>误拦</th><th>存疑且有误</th><th>存疑但合格</th><th>合格草稿</th><th>优先复核</th></tr></thead><tbody id="audit"></tbody></table></div>
+<p class="sub">以整份计。得分低于 5 分、结构缺失或有关键风险的记录需处理。规则将它暂停计作命中，留作普通草稿计作漏检。满分且完整无风险却被暂停计作误拦。优先复核为暂停与存疑之和。所有草稿仍需教师确认。验收后的补充提示没有计入统计。</p>
+</section>
+<footer>仅含虚构答卷。报告离线运行，切换样本不会发起模型请求。费用依据 <a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek</a> 和 <a href="https://platform.qianwenai.com/docs/developer-guides/getting-started/pricing">千问</a> 公开费率与返回用量估算，以实际账单为准。</footer>
+</main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id), {phases,policy,axes}=JSON.parse(el("payload").textContent);
+const name=["原版普通","原版思考","改进普通","新卷验收"], model=["DeepSeek","千问"], fmt=n=>String(n).padStart(2,"0");
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const lst=a=>a.length?"<ul>"+a.map(t=>"<li>"+esc(t)+"</li>").join("")+"</ul>":"";
+const row=(a,j)=>'<tr data-round="'+j+'">'+a.map(c=>"<td>"+c+"</td>").join("")+"</tr>";
+const y=v=>159-v*1.55;
+el("chart").innerHTML='<path d="M8 159H482 M8 97H482 M8 35H482" stroke="#51716b" opacity=".65"/><path d="M8 53.6H482" stroke="#bcd4cd" stroke-dasharray="4 4"/><text x="8" y="48">68</text>'+
+ phases.map((p,i)=>{let x=66+i*121;return '<text x="'+x+'" text-anchor="middle" y="184">'+name[i]+'</text>'+p.stats.map((s,j)=>{let v=s.total,t=x-33+36*j;return '<rect x="'+t+'" y="'+y(v)+'" width="30" height="'+(159-y(v))+'" rx="5" fill="'+["#72dec3","#ffbf70"][j]+'"/><text class="num" x="'+(t+15)+'" y="'+(y(v)-7)+'" text-anchor="middle">'+v+'</text>'}).join("")}).join("");
+el("calls").textContent=policy.requests+" 次";el("money").textContent="¥ "+policy.estimated_yuan.toFixed(4);
+el("complete").textContent=phases[3].stats.reduce((n,s)=>n+s.ready,0)+" / 32";
+el("gates").innerHTML=policy.checks.map(z=>"<li>"+esc(z.name)+"　"+esc(z.failed.join("，"))+"</li>").join("");
+el("scores").innerHTML=phases.map((p,i)=>p.stats.map((s,j)=>row([name[i]+" · "+model[j],"<b>"+s.total+"</b>",s.whole,s.single,s.ready,s.first5,s.repeat.filter(Boolean).length,s.aligned,(s.median_ms/1000).toFixed(2)+" 秒","¥"+s.price.toFixed(4)],i)).join("")).join("");
+function buttons(id,labels,act){
+ labels.forEach((label,i)=>{let b=document.createElement("button");b.textContent=label;b.addEventListener("click",()=>act(i));el(id).append(b)})
+}
+const names={hit:"命中问题",false_block:"误拦",miss:"漏检",clean:"合格草稿",uncertain_bad:"有问题，已标存疑",uncertain_good:"合格，仍标存疑"};
+let phase=3,index=4;
+function card(m,j){
+ const a=m.audit, pts=m.score?m.points+" / 5":"复测", notes=[...a.blocked,...a.review];
+ const dim=m.score.split("").map((s,i)=>'<span class="'+(s==="0"?"bad":"")+'">'+(s==="0"?"× ":"✓ ")+axes[i]+"</span>").join("");
+ return '<article><div class="row"><h3>'+esc(phases[phase].stats[j].model)+'</h3><span class="score">'+pts+'</span></div><small>匿名 '+m.label+'　·　'+(m.ms/1000).toFixed(2)+' 秒　·　'+(m.complete?"结构完整":"结构不全")+'</small><div class="axis">'+dim+'</div><p>'+esc(m.note)+'</p>'+
+ (m.risk?'<mark>'+esc(m.risk)+'</mark>':"")+
+ '<details><summary>模型原答与首问</summary><pre>'+esc(m.answer||"未取得完整答复")+'</pre></details>'+
+ '<span class="tag '+(notes.length?"warm":"")+'">'+esc(a.state)+" · "+(names[m.classification]||"一致性复测")+'</span>'+lst(notes)+
+ (a.proposal?'<p class="feedback">可供教师考虑的问句<br>'+esc(a.proposal)+'</p>':"")+
+ '<details><summary>核算依据与格式提示</summary>'+ (lst([...a.facts,...a.format])||"<p>此处未提取到可直接核算的关系或格式异常。</p>")+'</details>'+
+ (m.extra.length?'<div class="fix"><b>验收后补充复核提示</b>'+lst(m.extra)+'</div>':"")+'</article>'
+}
+function view(){
+ const p=phases[phase],c=p.cases[index];
+ el("select").innerHTML=p.cases.map((t,i)=>'<option value="'+(i+1)+'">'+fmt(i+1)+'　'+esc(t.title)+'</option>').join("");
+ el("select").value=String(index+1);
+ for(let [id,v] of [["rounds",phase],["picker",index]])Array.from(el(id).children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===v)));
+ document.querySelectorAll("#scores tr").forEach(r=>r.dataset.current=Number(r.dataset.round)===phase?"yes":"no");
+ const source=Object.keys(c.task).sort((a,b)=>a.localeCompare(b,"zh-CN",{numeric:true})).map(k=>{const [q,s,t]=c.task[k];return '<div class="source"><b>'+esc(k)+"　"+esc(q)+'</b><p>'+esc(s)+"　"+esc(t||"空白")+'</p></div>'}).join("");
+ el("casebody").innerHTML='<div class="ref"><b>判读依据　</b>'+esc(c.reference[0])+'<br><b>合理起点　</b>'+esc(c.reference[1])+'</div><details id="original"><summary>题目与学生原答　·　'+Object.keys(c.task).length+' 项</summary>'+source+'</details><div class="pair">'+c.models.map(card).join("")+"</div>";
+ el("auditname").textContent=name[phase]+"　每家 16 份";
+ el("audit").innerHTML=p.stats.map((s,i)=>{const r=s.review;return row([model[i],r.hit,r.miss,r.false_block,r.uncertain_bad,r.uncertain_good,r.clean,r.needs],phase)}).join("");
+}
+function go(i,n){phase=i;index=(n+18)%18;view();try{history.replaceState(null,"","#"+phases[phase].stage+"-"+fmt(index+1))}catch{}}
+function parse(){const m=location.hash.match(/^#([a-z]+)-(0[1-9]|1[0-8])$/);const i=m?phases.findIndex(p=>p.stage===m[1]):-1;if(i>=0){phase=i;index=Number(m[2])-1}view();if(i>=0)el("focus").scrollIntoView()}
+buttons("rounds",name,i=>go(i,index));buttons("picker",Array.from({length:18},(_,i)=>fmt(i+1)),n=>go(phase,n));
+el("select").onchange=e=>go(phase,Number(e.target.value)-1);el("next").onclick=()=>go(phase,index+1);el("prev").onclick=()=>go(phase,index-1);
+window.addEventListener("hashchange",parse);parse();
+</script></html>

@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 9,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "f0b8e3d2a9e053ae083f0aff58d393944b25574536976b5b7a67978645a63c21",
+  "started": "2026-12-19T17:37:14.950+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "3甲｜部分正确｜有误｜独立｜所以都是素因子｜6非素数，1和7不整除54\n建议｜3甲｜用素性与整除性双条件逐一核对四个候选数｜6能整除54，但它是素数吗？",
+  "metrics": {
+    "input": 788,
+    "cached": 512,
+    "output": 62,
+    "total": 850,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 3736,
+  "end": "2026-12-19T17:37:18.689+08:00"
+}

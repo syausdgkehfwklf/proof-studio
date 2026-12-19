@@ -1,0 +1,28 @@
+{
+  "case": 14,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "a4ec14e50f7acf27ac64d10a888a7517d76693adf5c0d42043a2c0ae2a67d6d0",
+  "started": "2026-12-19T10:59:44.925+08:00",
+  "timeout": 45,
+  "order": 28,
+  "status": "done",
+  "answer": "5｜部分正确｜部分成立｜独立｜11 × 2 × 3 × 4 = 11 × 25，所以能整除。｜结论正确，但算式有误且未说明任意正整数情形\n建议｜5｜引导学生区分举例与一般说明，依据是原答仅用一组数且算式不成立｜如果另外三张卡片换成别的正整数，你还能说明积一定能被11整除吗？",
+  "metrics": {
+    "input": 291,
+    "cached": 0,
+    "output": 89,
+    "total": 380,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 1069,
+  "end": "2026-12-19T10:59:45.996+08:00"
+}

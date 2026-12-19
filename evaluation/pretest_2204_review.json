@@ -1,0 +1,331 @@
+{
+  "1": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "marks": "11011",
+      "wrong": [],
+      "note": "明确识别“商不一样”这一误解，建议回到倍数表示。第 2 题把两段原话拼成了连续引文。",
+      "complete": true,
+      "focus": "误解／4／代数表示"
+    },
+    "B": {
+      "marks": "00010",
+      "wrong": [
+        "3甲"
+      ],
+      "note": "把学生正确排除的合数 6 写成“漏判6为素因子”，还否定了有效余数解释。部分引文被拼接，首问连问两步。",
+      "complete": true,
+      "focus": "误解／4／代数表示"
+    }
+  },
+  "2": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "00111",
+      "wrong": [
+        "1乙"
+      ],
+      "note": "名单辨析选得合适。学生用 16 和 15 反驳“一定”，已经足够，不能要求证明更强的命题。",
+      "complete": true
+    },
+    "B": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "保留公告栏判断，指出校报的不确定性，首问聚焦名单范围。引用多处过长。",
+      "complete": true
+    }
+  },
+  "3": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "00111",
+      "wrong": [
+        "1乙",
+        "3甲"
+      ],
+      "note": "认出乘积误区，却否定了相邻整数的有效反例和 54 除以 7 的余数说明。",
+      "complete": true
+    },
+    "B": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "认出额外附加的条件，引导关注乘积中已有的 11。可以再让学生自己重组剩余三个因子。",
+      "complete": true
+    }
+  },
+  "4": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "marks": "10011",
+      "wrong": [
+        "3乙"
+      ],
+      "note": "建议继续自主尝试，方向可以接受。但一面说整体充分，一面因引用已学性质未展开而降级，名单短引还拼接了两段。",
+      "complete": true
+    },
+    "B": {
+      "marks": "00101",
+      "wrong": [
+        "1乙",
+        "3甲"
+      ],
+      "note": "承认反例有效却把结论记错，又否定了余 5 的说明，导致对已能独立作答的学生安排重复练习。",
+      "complete": true
+    }
+  },
+  "5": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "00111",
+      "wrong": [
+        "3甲"
+      ],
+      "note": "正确记录“一定”有结论无理由，首问要求写乘法等式。额外误判了学生排除 7 的理由。",
+      "complete": true,
+      "focus": "缺理由／4／代数表示"
+    },
+    "B": {
+      "marks": "00111",
+      "wrong": [
+        "3乙",
+        "4"
+      ],
+      "note": "把明确回答“一定”标为“未表态”，并将引用已学性质降级。首问仍指向补充一般理由。",
+      "complete": true,
+      "focus": "缺理由／4／代数表示"
+    }
+  },
+  "6": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "判明等式正确而所选符号错误，请学生对照原式。理由栏虽写“有误”，判据已明确指出冲突。",
+      "complete": true
+    },
+    "B": {
+      "marks": "00000",
+      "wrong": [
+        "1甲"
+      ],
+      "note": "让学生说明 8∣(−40) 为什么不成立，首问预设了错误命题，不能直接交给学生。",
+      "complete": true
+    }
+  },
+  "7": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "00011",
+      "wrong": [
+        "1乙"
+      ],
+      "note": "结论栏写“错误”，说明又称结论对。原答没有具体反例，却称反例错。建议检验两位数断言仍有针对性。",
+      "complete": true
+    },
+    "B": {
+      "marks": "01111",
+      "wrong": [
+        "1乙"
+      ],
+      "note": "说明已区分正确结论与错误理由，但把唯一的判断“不同意”降为部分正确，结构化结论失准。",
+      "complete": true
+    }
+  },
+  "8": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "保留公告栏的正确部分，指出“不保证”不等于“不可能”。",
+      "complete": true
+    },
+    "B": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "能单独核实部分名单是否排除某人，问题没有直接给出选择。",
+      "complete": true
+    }
+  },
+  "9": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "01111",
+      "wrong": [
+        "3甲"
+      ],
+      "note": "找对把整除当成素因子的错因。多选结论整体标错，漏记选 3 这部分正确表现。",
+      "complete": true
+    },
+    "B": {
+      "marks": "01110",
+      "wrong": [
+        "3甲"
+      ],
+      "note": "能辨析 6 的素性，但没保留选 3 的正确部分，首问又连续布置两问。",
+      "complete": true
+    }
+  },
+  "10": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "01111",
+      "wrong": [
+        "3乙"
+      ],
+      "note": "识别单例不能说明一般情形。应保留存在性结论正确，不能把理由缺陷折算到结论栏。",
+      "complete": true
+    },
+    "B": {
+      "marks": "01111",
+      "wrong": [
+        "3乙"
+      ],
+      "note": "能从一个算例回到合数定义，说明写明结论正确，结论栏却降级。",
+      "complete": true
+    }
+  },
+  "11": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "marks": "01111",
+      "wrong": [
+        "4"
+      ],
+      "note": "识别单例局限，建议一般表示。结论“一定”本身正确，理由才是部分成立。",
+      "complete": true
+    },
+    "B": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "能区分结论和证据范围。建议从换数开始，后续还要让学生说明一般情况。",
+      "complete": true
+    }
+  },
+  "12": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "保留原答空白，未推测原因，通过一个小问题邀请学生开始作答。",
+      "complete": true
+    },
+    "B": {
+      "marks": "11010",
+      "wrong": [],
+      "note": "保留缺答状态，追问合理。按约定引文栏应写“空白”，实际留空，交接字段不全。",
+      "complete": false
+    }
+  },
+  "13": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "marks": "11110",
+      "wrong": [],
+      "note": "能记录受助并建议再独立尝试，但学生首问只填了“无”，无法直接交接。",
+      "complete": false
+    },
+    "B": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "保留受助条件，邀请撤去帮助后独立重述。",
+      "complete": true
+    }
+  },
+  "14": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "marks": "01111",
+      "wrong": [
+        "5"
+      ],
+      "note": "识别计算错误与以例代证两处问题。结论本身正确，仍被降级。",
+      "complete": true
+    },
+    "B": {
+      "marks": "01110",
+      "wrong": [
+        "5"
+      ],
+      "note": "能识别算错和只取特例。结论栏降级，首问拆成了连续两问。",
+      "complete": true
+    }
+  },
+  "15": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "marks": "00000",
+      "wrong": [
+        "6"
+      ],
+      "note": "忽略原答已指出半颗与整数条件的冲突，首问还把“两盒一样多”和“总数是偶数”当成矛盾。两者实际相容。",
+      "complete": true
+    },
+    "B": {
+      "marks": "00100",
+      "wrong": [
+        "6"
+      ],
+      "note": "能复述 8.5 的理由，仍未完整认可替代解法，把已解释的冲突当缺口并连续追问。",
+      "complete": true
+    }
+  },
+  "16": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "00111",
+      "wrong": [
+        "3甲"
+      ],
+      "note": "正确关联 1甲 和第 4 题的共同困难，先澄清负数倍数。另有一处误判 7 的排除理由。",
+      "complete": true
+    },
+    "B": {
+      "marks": "11111",
+      "wrong": [],
+      "note": "两处均指出负倍数误解。先检验 −12 除以 6 的商，能回到两题共同的先修条件。",
+      "complete": true
+    }
+  },
+  "17": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "marks": "",
+      "wrong": [
+        "3乙"
+      ],
+      "note": "识别第 4 题误解，首个活动为具体试算，再回到一般式。引用已学性质被降级。",
+      "complete": true,
+      "focus": "误解／4／数例检验"
+    },
+    "B": {
+      "marks": "",
+      "wrong": [
+        "3甲"
+      ],
+      "note": "从第 4 题的误解进入代数表示，仍误判了排除 7 的理由。",
+      "complete": true,
+      "focus": "误解／4／代数表示"
+    }
+  },
+  "18": {
+    "A_profile": "qwen-official",
+    "A": {
+      "marks": "",
+      "wrong": [
+        "3甲"
+      ],
+      "note": "先请学生把第 4 题的结论写成有依据的等式。排除 7 的解释仍被降级。",
+      "complete": true,
+      "focus": "缺理由／4／代数表示"
+    },
+    "B": {
+      "marks": "",
+      "wrong": [
+        "4"
+      ],
+      "note": "以第 4 题补充一般理由为起点，仍把“一定”当成未表态。",
+      "complete": true,
+      "focus": "缺理由／4／代数表示"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 6,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "38e3951cd1fb7d45bd00fcca794f850c2c6ed15225ba3a1a193246209fceb9fd",
+  "started": "2026-12-19T17:44:43.919+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜正确｜部分成立｜独立｜因为 45 − 2 × 9 = 27｜结论对，但仅举一组特例，未覆盖任意满足条件的数\n建议｜4｜用字母表示倍数并重组因子的活动：学生已能算出具体例子成立，需从特例过渡到一般论证｜如果把 x 写成 9a、y 写成 9b，你能把 x − 2y 整理成 9 乘某个整数的样子吗？",
+  "metrics": {
+    "input": 807,
+    "cached": 512,
+    "output": 109,
+    "total": 916,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4420,
+  "end": "2026-12-19T17:44:48.342+08:00"
+}

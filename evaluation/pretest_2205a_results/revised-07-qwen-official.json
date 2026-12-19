@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 7,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "fc047fdab86d04f1aa7c370542a083e1db9187710458bb3030724d684f6c408f",
+  "started": "2026-12-19T17:37:04.562+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1乙｜正确｜有误｜独立｜8 的倍数都是两位数｜不同意成立，但8的倍数不限两位数\n建议｜1乙｜辨析8的倍数范围并用相邻数差1说明不整除｜8的最小正倍数是几？",
+  "metrics": {
+    "input": 784,
+    "cached": 512,
+    "output": 54,
+    "total": 838,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 3746,
+  "end": "2026-12-19T17:37:08.311+08:00"
+}

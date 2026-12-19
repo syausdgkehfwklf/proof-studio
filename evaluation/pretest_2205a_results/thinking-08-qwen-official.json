@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 8,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "1caaae10ece701c8840cc557b9afc4dab5290164f5a1dfe4def5f503228e4f2f",
+  "started": "2026-12-19T11:27:45.976+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "2｜部分正确｜部分成立｜独立｜校报一定没有｜公告栏判断对；校报为子集，小林可能在也可能不在\n建议｜2｜用小名单实例检验“一部分”的多种可能，区分“未列出”与“不在其中”｜你能写出两份都只列一部分、但情况不同的校报名单吗？",
+  "metrics": {
+    "input": 327,
+    "cached": 0,
+    "output": 425,
+    "reasoning": 350,
+    "total": 752,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 6332,
+  "end": "2026-12-19T11:27:52.309+08:00"
+}

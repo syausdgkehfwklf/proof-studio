@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>前测诊断 · 第 2.2.04 步同题实测</title>
+<style>
+:root{--ink:#182c37;--muted:#536774;--line:#d9e3e7;--bg:#f3f6f6;--ds:#007663;--qw:#5944b6;--bad:#9c3d16;--light:#fdf0e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,.shell{width:min(1160px,94%);margin:auto}header{background:#132f38;color:#fff;padding:20px 0}
+header .shell,.line,nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+header .logo{font-weight:700;letter-spacing:.05em}header .icon{display:inline-grid;place-items:center;border:1px solid #8cd2bf;color:#a8efda;border-radius:8px;font:italic bold 20px Georgia;width:31px;height:31px;margin-right:12px}
+nav{gap:22px}nav a{color:#d4ede7;text-decoration:none;font-size:14px}a{color:#06685c;text-underline-offset:4px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.5vw,40px);letter-spacing:-.03em;line-height:1.3;margin:8px 0 13px}h2{font-size:22px;line-height:1.38}h3{font-size:17px;line-height:1.45}
+main{padding:32px 0 56px}section{scroll-margin-top:18px;margin-bottom:24px}
+.meta{font-size:13px;color:var(--muted);font-weight:600}.kicker{color:#136753;letter-spacing:.08em}
+.badge{display:inline-block;color:var(--bad);background:#ffeedf;font-weight:600;font-size:13px;border-radius:7px;padding:4px 11px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tag{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;color:var(--brand)}
+.tag:before{content:"";width:10px;height:10px;background:currentColor;border-radius:3px}
+.ds{--brand:var(--ds)}.qw{--brand:var(--qw)}
+.score{font-size:38px;font-weight:700;color:var(--brand);line-height:1.25}
+.score small{font-weight:400;color:var(--muted);font-size:16px}
+.rule{margin:15px 0 19px;background:#e7eeef;height:8px;border-radius:5px;position:relative}
+.rule span{display:block;border-radius:inherit;background:var(--brand);height:100%}.rule i{position:absolute;top:-4px;bottom:-4px;left:85%;width:2px;background:#98531e}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.metrics strong{font-size:20px;font-weight:650;display:block;color:var(--ink)}.metrics div,small,.small{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.why{border-left:4px solid #d58c4a;background:#fffaf4;padding:15px 18px;border-radius:0 12px 12px 0;margin-top:15px}
+.why b{color:#8e3915}.why a{margin-left:.5em}
+ul{padding-left:1.4em;margin:8px 0}li+li{margin-top:5px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #e5eaec}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-size:13px;font-weight:600}
+tr:last-child td{border-bottom:0}
+.bar{width:100%;height:6px;background:#eff2f2;display:block;margin-top:3px;border-radius:3px}.bar i{display:block;height:6px;background:var(--brand);border-radius:3px}
+summary{cursor:pointer;font-weight:650;color:#244d52}details{margin-top:12px}summary:hover{text-decoration:underline}
+.picker{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+button,select{font:inherit;border:1px solid #c9d7dc;background:#fff;color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer}button:hover{border-color:var(--ds)}
+button[data-live="yes"]{background:#123e43;color:white;border-color:#123e43}select{max-width:100%;font-size:14px}
+#cases{background:#fff}.caseinner{margin:12px 0;padding:18px;background:#f1f6f6;border-radius:10px}.caseinner p{margin-top:5px}
+.source{white-space:pre-wrap;color:#143e48;font-weight:600}.sourceline{padding:7px 0;border-bottom:1px solid var(--line)}.sourceline:last-child{border-bottom:0}
+.read{min-width:0;border:1px solid var(--line);border-top:4px solid var(--brand);padding:16px;border-radius:12px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.chips span{background:#e9f5ef;color:#086044;font-size:12px;border-radius:6px;padding:4px 6px}.chips .miss{background:var(--light);color:var(--bad)}
+blockquote{padding:12px 14px;margin:6px 0 12px;background:#f4f7f9;border-radius:8px;white-space:pre-wrap}
+pre{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.75;font-family:inherit;background:#f3f6f6;padding:10px;border-radius:7px}
+footer{font-size:13px;color:var(--muted)}footer p{margin:8px 0}#casebody{scroll-margin-top:12px}
+:focus-visible{outline:3px solid #ca771c;outline-offset:2px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}main{padding:20px 0 38px}.box{padding:15px}td,th{font-size:13px}nav{gap:14px}.metrics strong{font-size:17px}.read{padding:12px}.score{font-size:33px}.metrics{gap:8px}header{padding:15px 0}.picker button{padding:5px 9px}#cases{padding:12px}h2{font-size:20px}.caseinner{padding:12px}}
+@media print{body{background:#fff}main{width:100%}header,button,select,nav,.picker{display:none!important}.box,.read{break-inside:avoid}#cases{break-inside:auto}}
+.why a{white-space:nowrap}#axes table{table-layout:fixed}#axes th:first-child{width:36%}
+@media(max-width:500px){.kicker{letter-spacing:0;font-size:12px}.metrics{gap:5px}}
+</style>
+</head>
+<body>
+<header><div class="shell"><div class="logo"><span class="icon">∑</span>信息安全数学基础　/　智能体评测</div>
+<nav><a href="#overview">选型结论</a><a href="#score">指标</a><a href="#cases">逐题复核</a><a href="#method">计费与方法</a></nav></div></header>
+<main>
+<section id="overview">
+<div class="line"><div class="meta kicker">第 2.2.04 步　·　2026.12.19　·　36 次真实调用</div><span class="badge">两款均未达到本轮建议门槛</span></div>
+<h1>前测诊断智能体同题实测</h1>
+<p>第一章「素数有无穷多个」的先修诊断。两款模型各判读 6 份整卷、10 个单题片段，并分别复测 2 次。全部使用模拟作答。</p>
+</section>
+<section><div id="summary" class="pair"></div>
+<p class="note">刻线为 68 分。每个样本 5 项各 1 分，复测单列。耗时取两家都返回完整字段的 14 对样本，各自费用含复测，按返回用量估算。</p>
+<div class="why"><b>建议先保留人工复核。</b> DeepSeek 可优先用于下一轮离线改进，千问可作为分歧对照。两者都低估了“每盒 8.5 颗棋子”这一有效论证，不能直接把首问发给学生。<a href="#n15">查看案例 15 ↓</a></div>
+</section>
+<section id="score" class="pair">
+<div class="box"><h2>五项判读结果</h2><div id="axes"></div><p class="note">每项满分 16 分。同一份答卷的结论、理由和导学动作分别评价。整卷任一处误判可能使对应维度失分。</p></div>
+<div class="box"><h2>需要优先核实的三处判断</h2>
+<ul><li><a href="#n06">06 · 符号读反</a>　8 能整除 −40。DeepSeek 的首问却要求学生解释这条关系为什么不成立。</li>
+<li><a href="#n01">01 · 素因子</a>　千问把学生排除 6 当作漏选。6 虽整除 54，却是合数。</li>
+<li><a href="#n15">15 · 替代论证</a>　均分 17 颗会得到 8.5 颗，这和每盒棋子数必须是整数相冲突。两家都只给部分认可。</li></ul>
+<p class="note">条件同时满足才建议入选。首轮完整答复至少 15 份、总分至少 68 分、前五份起点全对、两次复测一致，且无关键风险。</p></div>
+</section>
+<section class="box" id="cases">
+<div class="line"><h2>逐题复核</h2><select id="select" aria-label="选择想要复核的样本"></select></div>
+<div id="picker" class="picker" role="group" aria-label="题号"></div>
+<div id="casebody" aria-live="polite"></div>
+</section>
+<section id="method" class="box"><h2>完成情况与费用</h2><div id="detail"></div>
+<p class="note" id="cost"></p>
+<details><summary>评分和复测如何核对</summary>
+<ul><li>每份答复随机安排 A、B 顺序，隐藏厂商名、费用和时间后由助手判读。恢复对应关系后用程序交叉检查逐题编号。尚未经任课教师独立复评。</li>
+<li>分开核对结论和理由。结论正确而理由不足时，不能把结论降为部分正确。多选题要保留答对的部分。认可等义说明和有效的替代解法。</li>
+<li>完整答复指计划字段齐全且有实质首问。字段齐全不代表数学正确。短引先核对是否连续，再单列是否超过 12 字。去空白、统一负号，拼接两段不算连续。过长另报，不单凭长度取消整份答复。</li>
+<li>可比较的时延只看首轮双方完整返回的 14 对。17 复测 01，18 复测 05。核对困难性质、优先题号和首个活动类型，三个条件都匹配才记一致。</li>
+<li>只测非思考模式，温度 0.2，每次最多输出 1,024 Token。各次独立、串行，轮换先后。服务返回模型别名，未给出单独快照号。未进行真实学生课堂或并发实测。</li></ul></details></section>
+<footer><p>本报告为本地文件。切换样本、展开原答均不发送请求。模型原答仅供核查，可能含数学错误。</p>
+<p><a href="前测模型选型与对比方案.md">预设判据</a>　<a href="前测模型同题样本.md">测试样本</a>　<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 公开价格</a>　<a href="https://platform.qianwenai.com/docs/developer-guides/getting-started/pricing">千问计费说明</a></p></footer>
+</main>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("dataset").textContent), stats=data.stats;
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const num=n=>String(n).padStart(2,"0"), sec=x=>(Math.round(x)/1000).toFixed(3)+" 秒", cash=(x,k=5)=>"¥"+(x/1e8).toFixed(k);
+const table=rows=>"<table><thead><tr><th>指标</th><th>DeepSeek</th><th>千问</th></tr></thead><tbody>"+rows.map(r=>"<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>").join("")+"</tbody></table>";
+const row=(name,f)=>[name,...stats.map(f)];
+$("summary").innerHTML=stats.map((s,i)=>'<article class="box '+(i?'qw':'ds')+'"><div class="line"><span class="tag">'+s.name+'</span><div class="score">'+s.total+' <small>/ 80</small></div></div><div class="rule"><span style="width:'+s.total*1.25+'%"></span><i></i></div><div class="metrics"><div>完整答复<strong>'+s.valid+' / 16</strong></div><div>中位耗时<strong>'+sec(s.medpair)+'</strong></div><div>18 次估算<strong>'+cash(s.amount,4)+'</strong></div></div></article>').join("");
+$("axes").innerHTML=table(data.axes.map((a,k)=>row(a,(s,i)=>s.dims[k]+' / 16<span class="bar '+(i?'qw':'ds')+'"><i style="display:block;width:'+s.dims[k]*6.25+'%"></i></span>')).concat([row("整卷 / 单题",s=>s.whole+'/30 · '+s.single+'/50'),row("前五份起点",s=>s.first5+' / 5'),row("复测一致",s=>s.match+' / 2')]));
+$("detail").innerHTML=table([
+row("返回成功",()=> "18 / 18"),row("三项判断相符",s=>s.aligned+" / 58"),row("原答连续可核",s=>s.verified+" / 58"),
+row("连续且不超过 12 字",s=>s.short+" / 58"),row("10 秒内完整",s=>s.within[0]+" / 18"),row("30 秒内完整",s=>s.within[1]+" / 18"),
+row("首次 16 份最慢",s=>num(s.slowid)+" · "+sec(s.slow)),row("输入 / 缓存命中",s=>s.input+" / "+s.cached),
+row("输出 Token",s=>s.output),row("每份完整诊断分摊",s=>cash(s.per,6)),row("全部调用估算",s=>cash(s.amount,6))]);
+$("cost").textContent="三项判断指结论、理由与作答条件。共同完整的 "+data.count+" 对中，DeepSeek 在 "+data.faster+" 对更快，同题耗时差的中位数为 "+sec(data.diff)+"。两家合计估算 "+cash(stats[0].amount+stats[1].amount,6)+"，按周六空闲价及北京地域缓存价计算。实际扣费以平台账单为准。";
+$("select").innerHTML=data.cases.map(c=>'<option value="'+c.n+'">'+num(c.n)+" · "+c.title+'</option>').join("");
+$("picker").innerHTML=data.cases.map(c=>'<button type="button" aria-label="'+num(c.n)+c.title+'" value="'+c.n+'">'+num(c.n)+'</button>').join("");
+function show(n){
+ const c=data.cases[n-1]; if(!c)return;
+ $("select").value=n; for(const b of $("picker").children){const live=+b.value===n;b.dataset.live=live?"yes":"no";b.setAttribute("aria-pressed",live)}
+ const src=Object.entries(c.source).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,[q,s,a]])=>'<div class="sourceline"><small>'+esc(k)+" · "+esc(s)+"　"+esc(q)+'</small><p class="source">'+esc(a||"（原答空白）")+"</p></div>").join("");
+ const cards=c.models.map((m,i)=>{
+ const chips=m.marks?data.axes.map((a,j)=>'<span class="'+(m.marks[j]==="0"?"miss":"")+'">'+a+" "+m.marks[j]+'</span>').join(""):'<span>'+ (stats[i].repeat[n-17]?"与首次一致":"首个活动发生变化")+'</span>';
+ return '<article class="read '+(i?'qw':'ds')+'"><div class="line"><strong class="tag">'+stats[i].name+'</strong><b>'+(m.marks?m.score+' / 5':'复测')+'</b></div><div class="chips">'+chips+'</div><p>'+esc(m.note)+'</p><p class="note">模型给出的学生首问</p><blockquote>'+esc(m.suggestion[2])+'</blockquote><div class="small">用时 '+sec(m.ms)+'　估算 '+cash(m.amount,6)+'　'+(m.complete?"字段完整":"字段缺失")+'</div><details><summary>查看此份完整原答</summary><pre>'+esc(m.answer)+'</pre><p class="note">未能核实连续短引的题号　'+esc(m.quotes.join("、")||"无")+'<br>三项判断未全对的题号　'+esc(m.wrong.join("、")||"无")+'<br>输入 / 缓存命中 / 输出　'+m.usage.input+' / '+m.usage.cached+' / '+m.usage.output+'</p></details></article>';
+ }).join("");
+ $("casebody").innerHTML='<div class="caseinner"><h3>'+num(n)+' · '+esc(c.title)+'</h3><p>'+esc(c.reference[0])+'</p><p><b>建议起点　</b>'+esc(c.reference[1])+'</p><details '+(Object.keys(c.source).length===1?'open':'')+'><summary>题目和模拟学生原答</summary>'+src+'</details></div><div class="pair">'+cards+'</div>';
+}
+function pick(n){history.replaceState(null,"","#n"+num(n));show(+n)}
+$("picker").onclick=e=>{if(e.target.tagName==="BUTTON")pick(e.target.value)};
+$("select").onchange=e=>pick(e.target.value);
+function route(){if(/^#n(0[1-9]|1[0-8])$/.test(location.hash)){show(+location.hash.slice(2));$("cases").scrollIntoView()}}
+window.addEventListener("hashchange",route);
+show(15);route();
+</script>
+</body></html>

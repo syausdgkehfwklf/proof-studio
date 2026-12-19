@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 12,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "823b2ba9429be3a2704abebd2992bbcdc021423aa7a5ea86c260dbb17076634c",
+  "started": "2026-12-19T11:28:15.284+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜空白｜无任何作答，结论与理由均无证据\n建议｜4｜先澄清条件含义再自主举例试探，因当前无作答可判｜“a 和 b 都是 6 的倍数”这句话，对这两个数有什么限制？你能先写出几个符合条件的数吗？",
+  "metrics": {
+    "input": 302,
+    "cached": 256,
+    "output": 237,
+    "reasoning": 163,
+    "total": 539,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4457,
+  "end": "2026-12-19T11:28:19.743+08:00"
+}

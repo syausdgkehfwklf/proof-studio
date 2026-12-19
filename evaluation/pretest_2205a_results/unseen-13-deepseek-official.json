@@ -1,0 +1,29 @@
+{
+  "stage": "unseen",
+  "case": 13,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "1825506b59d4437ee5c54b6b5379e1bb28bfb289b0a0e842a61c25ce48249a59",
+  "started": "2026-12-19T17:45:14.080+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "3乙｜正确｜部分成立｜独立｜“21 有素因子 7”｜结论正确，单例不足以覆盖所有合数\n建议｜3乙｜用合数分解与素因子辨析活动，比较“举一个例子”和“对所有合数说明”的差别｜你能把“其他合数当然也有”这句话，用一个不依赖具体数值的理由说清楚吗？",
+  "metrics": {
+    "input": 757,
+    "cached": 512,
+    "output": 83,
+    "total": 840,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2537,
+  "end": "2026-12-19T17:45:16.620+08:00"
+}

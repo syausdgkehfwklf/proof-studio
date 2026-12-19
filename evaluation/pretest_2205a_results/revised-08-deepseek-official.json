@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 8,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "9e9cd454e95172d661a9a2be8cff2a33dbc745a2eff4f246960f3b1a68c06c18",
+  "started": "2026-12-19T17:37:08.318+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "2｜部分正确｜有误｜独立｜“校报一定没有”｜公告栏判断正确；校报只列部分，无法确定\n建议｜2｜辨析“全部名单”与“部分名单”的包含关系，用“部分名单可能包含也可能不包含某人”作判据｜校报只列出部分获奖者，小林获奖了，他的名字在校报名单上可能有哪些情况？",
+  "metrics": {
+    "input": 788,
+    "cached": 640,
+    "output": 85,
+    "total": 873,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2839,
+  "end": "2026-12-19T17:37:14.942+08:00"
+}

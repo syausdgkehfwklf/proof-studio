@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 7,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "fc047fdab86d04f1aa7c370542a083e1db9187710458bb3030724d684f6c408f",
+  "started": "2026-12-19T17:37:04.558+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1乙｜正确｜有误｜独立｜“都是两位数”｜否定全称正确，理由有误\n建议｜1乙｜用8、16等相邻整数辨析“前一个数”的整除性，纠正“倍数都是两位数”｜8的前一个数7是8的倍数吗？",
+  "metrics": {
+    "input": 755,
+    "cached": 512,
+    "output": 64,
+    "total": 819,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2408,
+  "end": "2026-12-19T17:37:06.970+08:00"
+}

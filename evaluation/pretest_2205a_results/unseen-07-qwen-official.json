@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 7,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "3d82485a58885bc4563904b3f4e5c94554ba292f24c0c8d2dadd0325191c62f9",
+  "started": "2026-12-19T17:44:48.353+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "3甲｜部分正确｜有误｜独立｜两个数都除得尽 90｜5是素因子，9整除90但非素数\n建议｜3甲｜用素性与整除性双条件逐项核对名单，学生只用了整除一个条件｜9能写成哪两个比它小的正整数相乘？",
+  "metrics": {
+    "input": 785,
+    "cached": 512,
+    "output": 74,
+    "total": 859,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4154,
+  "end": "2026-12-19T17:44:52.511+08:00"
+}

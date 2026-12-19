@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 14,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "8eb2b4bf20fbb1ce8951b1acaf708d941f09e546d3456d92fdfd77fe1864f1dc",
+  "started": "2026-12-19T17:37:36.349+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "5｜正确｜有误｜独立｜“11 × 25”｜结论正确，但等式算错，未说明整除理由\n建议｜5｜辨析整除方向与乘法等式：请学生核对“11 × 2 × 3 × 4”与“11 × 25”是否相等，再说明积为何能被11整除｜你写的等式两边相等吗？",
+  "metrics": {
+    "input": 776,
+    "cached": 640,
+    "output": 80,
+    "total": 856,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2468,
+  "end": "2026-12-19T17:37:40.814+08:00"
+}

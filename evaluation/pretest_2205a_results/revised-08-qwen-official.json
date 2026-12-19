@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 8,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "9e9cd454e95172d661a9a2be8cff2a33dbc745a2eff4f246960f3b1a68c06c18",
+  "started": "2026-12-19T17:37:08.315+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "2｜部分正确｜有误｜独立｜校报一定没有｜公告栏全名单必含，校报部分名单无法确定\n建议｜2｜用分组活动辨析\"全部\"与\"一部分\"：把获奖者圈成一组，再从中圈出校报子集，观察小林可能落在子集内或外｜你说校报\"只选了一部分\"，那小林有没有可能恰好被选进这一部分里呢？",
+  "metrics": {
+    "input": 817,
+    "cached": 512,
+    "output": 94,
+    "total": 911,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 6620,
+  "end": "2026-12-19T17:37:14.939+08:00"
+}

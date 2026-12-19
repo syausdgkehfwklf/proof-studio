@@ -1,0 +1,26 @@
+{
+  "case": 6,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "b8945868e35ace6d13a3b6dfb8ab7f0c8acc3dab605bb64f2cc6892f361b46a8",
+  "started": "2026-12-19T10:59:06.249+08:00",
+  "timeout": 45,
+  "order": 11,
+  "status": "done",
+  "answer": "1甲｜错误｜有误｜独立｜第二个对，因为 −40 = 8 × (−5)｜所给等式支持第一种写法，结论与理由冲突\n建议｜1甲｜请学生把整除记号按定义展开成乘法等式，再与自己写出的等式对照｜你写的 −40 = 8 × (−5)，对应的是哪一个记号？",
+  "metrics": {
+    "input": 305,
+    "cached": 256,
+    "output": 86,
+    "total": 391,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 2559,
+  "end": "2026-12-19T10:59:08.809+08:00"
+}

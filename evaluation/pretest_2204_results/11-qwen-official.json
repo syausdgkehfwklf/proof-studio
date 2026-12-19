@@ -1,0 +1,26 @@
+{
+  "case": 11,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "8ac83fc4eca3538d48f3713600cdf87f389ac9e9672798adccbe15ee90589eb6",
+  "started": "2026-12-19T10:59:29.499+08:00",
+  "timeout": 45,
+  "order": 22,
+  "status": "done",
+  "answer": "4｜正确｜部分成立｜独立｜一定。30−12=18｜结论对，仅一例未说明一般性\n建议｜4｜围绕单个算例能否代表所有情况展开追问，依据是原答只验证一组数｜你换别的6的倍数再算，差还是6的倍数吗？",
+  "metrics": {
+    "input": 325,
+    "cached": 0,
+    "output": 71,
+    "total": 396,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 2587,
+  "end": "2026-12-19T10:59:32.086+08:00"
+}

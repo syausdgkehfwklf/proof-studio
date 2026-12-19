@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 14,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "a4ec14e50f7acf27ac64d10a888a7517d76693adf5c0d42043a2c0ae2a67d6d0",
+  "started": "2026-12-19T11:28:27.709+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "5｜正确｜有误｜独立｜11×25，所以能整除｜结论成立；但臆设三数，且2×3×4应为24\n建议｜5｜回到“不翻开另外三张”的限制，先核查所设数字有无依据，再复核连乘结果｜另外三张还没翻开，你凭什么认定它们就是2、3、4？",
+  "metrics": {
+    "input": 323,
+    "cached": 0,
+    "output": 798,
+    "reasoning": 712,
+    "total": 1121,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 10831,
+  "end": "2026-12-19T11:28:38.541+08:00"
+}

@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 7,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "af586fa22bc1d2d5e93f70cc3aef7238ba8573a9c4dc44874fb1df58fcedaae2",
+  "started": "2026-12-19T11:27:39.370+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "1乙｜正确｜有误｜独立｜8的倍数都是两位数｜结论对，但8本身是一位数，理由不成立\n建议｜1乙｜请学生自己列举若干8的倍数，检验“都是两位数”这一说法是否站得住｜你能写出几个8的倍数，看看它们各是几位数？",
+  "metrics": {
+    "input": 294,
+    "cached": 0,
+    "output": 516,
+    "reasoning": 447,
+    "total": 810,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 6603,
+  "end": "2026-12-19T11:27:45.975+08:00"
+}

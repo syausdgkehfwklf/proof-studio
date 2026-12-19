@@ -1,0 +1,29 @@
+{
+  "stage": "unseen",
+  "case": 14,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "39994bdbc0d29c5f7ee33a8bf44e6689f0e524b467e4eb6370220a97cde598d2",
+  "started": "2026-12-19T17:45:17.950+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜空白｜无作答，无法判读\n建议｜4｜先口述判断，再尝试用整除的乘法与加减性质说明｜你能先说说 x−2y 是不是 9 的倍数吗？",
+  "metrics": {
+    "input": 752,
+    "cached": 512,
+    "output": 56,
+    "total": 808,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2176,
+  "end": "2026-12-19T17:45:21.440+08:00"
+}

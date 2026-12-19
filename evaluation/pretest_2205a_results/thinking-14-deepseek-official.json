@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 14,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "a4ec14e50f7acf27ac64d10a888a7517d76693adf5c0d42043a2c0ae2a67d6d0",
+  "started": "2026-12-19T11:28:27.710+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "done",
+  "answer": "5｜正确｜有误｜独立｜=11×25｜结论对；等式算错，且以2、3、4代任意三数。\n建议｜优先5｜核对等式并讨论未知三数的任意性，针对理由错误｜你写的2、3、4能代表另外三张卡片上的任意数吗？",
+  "metrics": {
+    "input": 316,
+    "cached": 0,
+    "output": 1311,
+    "reasoning": 1240,
+    "total": 1627,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 6676,
+  "end": "2026-12-19T11:28:38.542+08:00"
+}

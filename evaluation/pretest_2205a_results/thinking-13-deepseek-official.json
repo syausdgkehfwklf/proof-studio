@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 13,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "7aa428fe36a451cf8d63520204e94462d65d7e0d04703d94a180b2265adc7761",
+  "started": "2026-12-19T11:28:19.745+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜a−b=6(m−n)｜设元略去，但代数式体现两数均为6倍且整数封闭\n建议｜整体｜判断依据充分，可建议自主尝试或补充变式｜你能先说明式子中的 m、n 分别表示什么吗？",
+  "metrics": {
+    "input": 337,
+    "cached": 128,
+    "output": 1070,
+    "reasoning": 1001,
+    "total": 1407,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 5742,
+  "end": "2026-12-19T11:28:25.488+08:00"
+}

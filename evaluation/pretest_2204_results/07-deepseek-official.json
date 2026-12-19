@@ -1,0 +1,28 @@
+{
+  "case": 7,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "af586fa22bc1d2d5e93f70cc3aef7238ba8573a9c4dc44874fb1df58fcedaae2",
+  "started": "2026-12-19T10:59:10.420+08:00",
+  "timeout": 45,
+  "order": 13,
+  "status": "done",
+  "answer": "1乙｜部分正确｜部分成立｜独立｜不同意。8的倍数都是两位数｜结论正确但理由有误，8的倍数不都是两位数\n建议｜1乙｜用反例检验“8的倍数都是两位数”这一说法，并追问前一个数是否可能仍是8的倍数｜你能举出一个不是两位数的8的倍数吗？",
+  "metrics": {
+    "input": 270,
+    "cached": 0,
+    "output": 75,
+    "total": 345,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 1490,
+  "end": "2026-12-19T10:59:11.910+08:00"
+}

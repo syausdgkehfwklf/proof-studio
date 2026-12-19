@@ -1,0 +1,28 @@
+{
+  "case": 6,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "b8945868e35ace6d13a3b6dfb8ab7f0c8acc3dab605bb64f2cc6892f361b46a8",
+  "started": "2026-12-19T10:59:08.810+08:00",
+  "timeout": 45,
+  "order": 12,
+  "status": "done",
+  "answer": "1甲｜部分正确｜部分成立｜独立｜第二个对，因为 −40 = 8 × (−5)｜等式正确，未解释8∣(−40)不成立\n建议｜1甲｜补写整数乘法等式并说明整除方向｜请写出一个整数乘法等式，并说明8∣(−40)为什么不成立。",
+  "metrics": {
+    "input": 272,
+    "cached": 128,
+    "output": 70,
+    "total": 342,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 1607,
+  "end": "2026-12-19T10:59:10.418+08:00"
+}

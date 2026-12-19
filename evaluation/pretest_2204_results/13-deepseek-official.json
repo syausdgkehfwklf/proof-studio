@@ -1,0 +1,28 @@
+{
+  "case": 13,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "7aa428fe36a451cf8d63520204e94462d65d7e0d04703d94a180b2265adc7761",
+  "started": "2026-12-19T10:59:35.934+08:00",
+  "timeout": 45,
+  "order": 25,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜a − b = 6(m − n)｜设a=6m,b=6n，推出差为6的整数倍，理由完整\n建议｜整体｜学生已完整说明对所有满足条件的a、b都成立，可自主尝试类似整除性问题｜无",
+  "metrics": {
+    "input": 312,
+    "cached": 128,
+    "output": 66,
+    "total": 378,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 1576,
+  "end": "2026-12-19T10:59:37.511+08:00"
+}

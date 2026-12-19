@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 13,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "a1cc7c6faa43c215291594deb15eaaf6a7240b27c978033a0cd023c5c2662db5",
+  "started": "2026-12-19T17:37:32.171+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜a − b = 6(m − n)｜设a=6m、b=6n，差为6的整数倍，论证覆盖所有情形\n建议｜整体｜依据该生已能设倍数并说明整数差，可自主挑战：若a、b都是6的倍数，a+b、ab是否也一定是6的倍数？｜你能分别说明a+b和ab为什么一定是6的倍数吗？",
+  "metrics": {
+    "input": 797,
+    "cached": 640,
+    "output": 98,
+    "total": 895,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2693,
+  "end": "2026-12-19T17:37:34.866+08:00"
+}

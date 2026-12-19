@@ -1,0 +1,29 @@
+{
+  "stage": "unseen",
+  "case": 11,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "e3d0bc1232adccc0ec2156589678c4be9873fb7b31a1303eea98b0075d6abbeb",
+  "started": "2026-12-19T17:45:05.822+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "5｜正确｜部分成立｜独立｜“就可以整除”｜结论正确；单例不足以保证全称",
+  "metrics": {
+    "input": 754,
+    "cached": 512,
+    "output": 23,
+    "total": 777,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2139,
+  "end": "2026-12-19T17:45:07.963+08:00"
+}

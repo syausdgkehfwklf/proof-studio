@@ -1,0 +1,28 @@
+{
+  "case": 8,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "1caaae10ece701c8840cc557b9afc4dab5290164f5a1dfe4def5f503228e4f2f",
+  "started": "2026-12-19T10:59:17.696+08:00",
+  "timeout": 45,
+  "order": 16,
+  "status": "done",
+  "answer": "2｜部分正确｜部分成立｜独立｜公告栏一定有，校报一定没有｜公告栏判断正确；校报“只列一部分”不能推出小林不在\n建议｜2｜针对校报名单的推理，区分“只列一部分”与“排除某人”｜校报只列出一部分获奖者，能说明小林一定不在校报名单上吗？",
+  "metrics": {
+    "input": 303,
+    "cached": 0,
+    "output": 79,
+    "total": 382,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 1471,
+  "end": "2026-12-19T10:59:19.167+08:00"
+}

@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 11,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "8ac83fc4eca3538d48f3713600cdf87f389ac9e9672798adccbe15ee90589eb6",
+  "started": "2026-12-19T11:28:08.678+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "4｜正确｜部分成立｜独立｜一定。30−12=18｜结论对，但仅单个例子，未覆盖所有情况\n建议｜4｜引导从具体例子转向对任意倍数的说明，依据是原答只验证一组数｜换成别的6的倍数，你凭什么确定差也一定是6的倍数？",
+  "metrics": {
+    "input": 324,
+    "cached": 0,
+    "output": 430,
+    "reasoning": 355,
+    "total": 754,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 6604,
+  "end": "2026-12-19T11:28:15.283+08:00"
+}

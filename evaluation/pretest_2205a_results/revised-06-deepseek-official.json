@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 6,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "da642f88c4302b35e51d80b86aa8ed792439df02601400384bab52e8d3cbb80d",
+  "started": "2026-12-19T17:36:59.753+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1甲｜部分正确｜有误｜独立｜“第二个对”｜选对整除方向，但等式与所选项不符\n建议｜1甲｜用整除定义核对“被除数=除数×整数商”的对应关系，并辨析两种写法｜请用 −40 = 8 × (−5) 说明：这个等式支持的是 8 ∣ (−40) 还是 (−40) ∣ 8？",
+  "metrics": {
+    "input": 757,
+    "cached": 512,
+    "output": 88,
+    "total": 845,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2917,
+  "end": "2026-12-19T17:37:04.556+08:00"
+}

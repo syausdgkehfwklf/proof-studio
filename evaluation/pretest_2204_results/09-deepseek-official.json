@@ -1,0 +1,28 @@
+{
+  "case": 9,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "35e8c4857252b4c3e994ec4ca53a21e6c50078c21aa52badc83d4bb9ae7caf40",
+  "started": "2026-12-19T10:59:19.168+08:00",
+  "timeout": 45,
+  "order": 17,
+  "status": "done",
+  "answer": "3甲｜错误｜有误｜独立｜选3和6，54除以它们都是整数｜混淆素因子与因数，6非素数\n建议｜3甲｜用“素因子须同时满足是因数且是素数”的判据，引导学生逐个数检验并说明理由｜“6 是素数吗？它满足素因子的两个条件吗？”",
+  "metrics": {
+    "input": 273,
+    "cached": 0,
+    "output": 77,
+    "total": 350,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 1564,
+  "end": "2026-12-19T10:59:20.732+08:00"
+}

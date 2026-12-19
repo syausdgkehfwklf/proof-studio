@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "前测诊断与参与式导学交接设计 pretest/1",
+  "oneOf": [
+    {"$ref":"#/$defs/ref"},
+    {"$ref":"#/$defs/receipt"},
+    {"$ref":"#/$defs/scope"},
+    {"$ref":"#/$defs/evidence"},
+    {"$ref":"#/$defs/checkpoint"},
+    {"$ref":"#/$defs/review"},
+    {"$ref":"#/$defs/handoff"},
+    {"$ref":"#/$defs/probe_request"},
+    {"$ref":"#/$defs/probe_result"},
+    {"$ref":"#/$defs/student_view"}
+  ],
+  "$defs": {
+    "id": {"type":"string","pattern":"^[a-zA-Z0-9_-]{1,64}$"},
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id","skill","evidence_id","conclusion","reason","assistance","judgment","basis","uncertainty"],
+      "properties": {
+        "item_id": {"$ref":"#/$defs/id"},
+        "skill": {"$ref":"#/$defs/id"},
+        "evidence_id": {"oneOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "conclusion": {"type":"string","enum":["correct","partial","incorrect","unstated","unassessed"]},
+        "reason": {"type":"string","enum":["sufficient","partial","invalid","missing","conflict","unassessed"]},
+        "assistance": {"type":"string","enum":["independent","helped","unknown","none"]},
+        "judgment": {
+          "type": "string",
+          "enum": ["independent","difficulty","clarify","helped","unanswered","conflict","unknown","unassessed"]
+        },
+        "basis": {"type":"string","minLength":1,"maxLength":180,"pattern":"\\S"},
+        "uncertainty": {"type":"string","maxLength":180}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"judgment":{"const":"unassessed"}}},
+          "then": {
+            "properties": {
+              "evidence_id": {"const":null},
+              "conclusion": {"const":"unassessed"},
+              "reason": {"const":"unassessed"},
+              "assistance": {"const":"none"}
+            }
+          },
+          "else": {
+            "properties": {
+              "evidence_id": {"$ref":"#/$defs/id"},
+              "conclusion": {"not":{"const":"unassessed"}},
+              "reason": {"not":{"const":"unassessed"}}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"judgment":{"const":"independent"}}},
+          "then": {
+            "properties": {"conclusion":{"const":"correct"},"reason":{"const":"sufficient"},"assistance":{"const":"independent"}}
+          }
+        },
+        {
+          "if": {"properties":{"judgment":{"const":"unanswered"}}},
+          "then": {
+            "properties": {"conclusion":{"const":"unstated"},"reason":{"const":"missing"},"assistance":{"const":"none"}}
+          }
+        },
+        {
+          "if": {"properties":{"assistance":{"const":"none"}}},
+          "then": {"properties":{"judgment":{"type":"string","enum":["unanswered","unassessed"]}}}
+        },
+        {
+          "if": {"properties":{"judgment":{"const":"helped"}}},
+          "then": {"properties":{"assistance":{"const":"helped"}}}
+        },
+        {
+          "if": {
+            "properties": {"judgment":{"type":"string","enum":["clarify","conflict","unknown","helped","unanswered","unassessed"]}}
+          },
+          "then": {"properties":{"uncertainty":{"type":"string","minLength":1,"maxLength":180,"pattern":"\\S"}}}
+        }
+      ]
+    },
+    "branch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["interpretation","activity_id"],
+      "properties": {
+        "interpretation": {"type":"string","minLength":1,"maxLength":120,"pattern":"\\S"},
+        "activity_id": {"$ref":"#/$defs/id"}
+      }
+    },
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","message_id"],
+      "properties": {"v":{"const":"pretest/1"},"kind":{"const":"ref"},"message_id":{"$ref":"#/$defs/id"}}
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","message_id","status"],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"receipt"},
+        "message_id": {"$ref":"#/$defs/id"},
+        "status": {"type":"string","enum":["waiting","applied","review","closed"]}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "scope_id",
+        "mode",
+        "course_id",
+        "course_revision",
+        "lesson_id",
+        "learner_ref",
+        "topic_id",
+        "objective_id",
+        "attempt_id",
+        "form_revision",
+        "rubric_revision"
+      ],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"scope"},
+        "scope_id": {"$ref":"#/$defs/id"},
+        "mode": {"type":"string","enum":["simulation","classroom"]},
+        "course_id": {"$ref":"#/$defs/id"},
+        "course_revision": {"$ref":"#/$defs/id"},
+        "lesson_id": {"$ref":"#/$defs/id"},
+        "learner_ref": {"$ref":"#/$defs/id"},
+        "topic_id": {"$ref":"#/$defs/id"},
+        "objective_id": {"$ref":"#/$defs/id"},
+        "attempt_id": {"$ref":"#/$defs/id"},
+        "form_revision": {"$ref":"#/$defs/id"},
+        "rubric_revision": {"$ref":"#/$defs/id"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","evidence_id","scope_id","origin","origin_ref","item_id","assistance","excerpt","help_ref"],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"evidence"},
+        "evidence_id": {"$ref":"#/$defs/id"},
+        "scope_id": {"$ref":"#/$defs/id"},
+        "origin": {"type":"string","enum":["formal","guide","clarification","probe"]},
+        "origin_ref": {"$ref":"#/$defs/id"},
+        "item_id": {"$ref":"#/$defs/id"},
+        "assistance": {"type":"string","enum":["independent","helped","unknown","none"]},
+        "excerpt": {"type":"string","maxLength":200},
+        "help_ref": {"oneOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "anchor_ref": {"$ref":"#/$defs/id"}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"assistance":{"const":"helped"}}},
+          "then": {"properties":{"help_ref":{"$ref":"#/$defs/id"}}},
+          "else": {"properties":{"help_ref":{"const":null}}}
+        },
+        {
+          "if": {"properties":{"assistance":{"const":"none"}}},
+          "then": {"properties":{"excerpt":{"const":""}},"not":{"required":["anchor_ref"]}},
+          "else": {
+            "oneOf": [
+              {
+                "properties": {"excerpt":{"type":"string","minLength":1,"maxLength":200,"pattern":"\\S"}},
+                "not": {"required":["anchor_ref"]}
+              },
+              {"properties":{"excerpt":{"const":""}},"required":["anchor_ref"]}
+            ]
+          }
+        }
+      ]
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "checkpoint_id",
+        "checkpoint_revision",
+        "scope_id",
+        "guide_task_id",
+        "stage",
+        "node_id",
+        "activity_id",
+        "scene_ref",
+        "draft_ref",
+        "hints_ref",
+        "pending"
+      ],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"checkpoint"},
+        "checkpoint_id": {"$ref":"#/$defs/id"},
+        "checkpoint_revision": {"type":"integer","minimum":1},
+        "scope_id": {"$ref":"#/$defs/id"},
+        "guide_task_id": {"$ref":"#/$defs/id"},
+        "stage": {"const":"guide"},
+        "node_id": {"$ref":"#/$defs/id"},
+        "activity_id": {"$ref":"#/$defs/id"},
+        "scene_ref": {"$ref":"#/$defs/id"},
+        "draft_ref": {"oneOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "hints_ref": {"$ref":"#/$defs/id"},
+        "pending": {"type":"string","minLength":1,"maxLength":140,"pattern":"\\S"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "review_id",
+        "scope_id",
+        "reviewer_ref",
+        "source_ref",
+        "prior_review_id",
+        "action",
+        "basis",
+        "revision_note",
+        "at"
+      ],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"review"},
+        "review_id": {"$ref":"#/$defs/id"},
+        "scope_id": {"$ref":"#/$defs/id"},
+        "reviewer_ref": {"$ref":"#/$defs/id"},
+        "source_ref": {"$ref":"#/$defs/id"},
+        "prior_review_id": {"oneOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "action": {"type":"string","enum":["accept","correct","clarify","hold"]},
+        "basis": {"type":"string","minLength":1,"maxLength":240,"pattern":"\\S"},
+        "revision_note": {"type":"string","maxLength":200},
+        "at": {"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:Z|[+-]\\d{2}:\\d{2})$"}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"action":{"const":"correct"}}},
+          "then": {"properties":{"revision_note":{"type":"string","minLength":1,"maxLength":200,"pattern":"\\S"}}}
+        }
+      ]
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "message_id",
+        "scope_id",
+        "task_id",
+        "stage",
+        "submission_ref",
+        "review_id",
+        "findings",
+        "focus",
+        "activity_id",
+        "question_ref",
+        "rationale",
+        "recheck"
+      ],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"handoff"},
+        "message_id": {"$ref":"#/$defs/id"},
+        "scope_id": {"$ref":"#/$defs/id"},
+        "task_id": {"$ref":"#/$defs/id"},
+        "stage": {"const":"pretest"},
+        "submission_ref": {"$ref":"#/$defs/id"},
+        "review_id": {"$ref":"#/$defs/id"},
+        "findings": {"type":"array","items":{"$ref":"#/$defs/finding"},"minItems":1,"maxItems":64,"uniqueItems":true},
+        "focus": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":64,"uniqueItems":true},
+        "activity_id": {"$ref":"#/$defs/id"},
+        "question_ref": {"$ref":"#/$defs/id"},
+        "rationale": {"type":"string","minLength":1,"maxLength":180,"pattern":"\\S"},
+        "recheck": {"type":"string","minLength":1,"maxLength":180,"pattern":"\\S"}
+      }
+    },
+    "probe_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "message_id",
+        "scope_id",
+        "task_id",
+        "stage",
+        "handoff_id",
+        "guide_task_id",
+        "checkpoint_id",
+        "checkpoint_revision",
+        "issue_id",
+        "skill",
+        "new_evidence_id",
+        "clarification_id",
+        "question_scope_ref",
+        "question",
+        "branches"
+      ],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"probe_request"},
+        "message_id": {"$ref":"#/$defs/id"},
+        "scope_id": {"$ref":"#/$defs/id"},
+        "task_id": {"$ref":"#/$defs/id"},
+        "stage": {"const":"guide"},
+        "handoff_id": {"$ref":"#/$defs/id"},
+        "guide_task_id": {"$ref":"#/$defs/id"},
+        "checkpoint_id": {"$ref":"#/$defs/id"},
+        "checkpoint_revision": {"type":"integer","minimum":1},
+        "issue_id": {"$ref":"#/$defs/id"},
+        "skill": {"$ref":"#/$defs/id"},
+        "new_evidence_id": {"$ref":"#/$defs/id"},
+        "clarification_id": {"$ref":"#/$defs/id"},
+        "question_scope_ref": {"$ref":"#/$defs/id"},
+        "question": {"type":"string","minLength":1,"maxLength":140,"pattern":"\\S"},
+        "branches": {"type":"array","items":{"$ref":"#/$defs/branch"},"minItems":2,"maxItems":2,"uniqueItems":true}
+      }
+    },
+    "probe_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "message_id",
+        "scope_id",
+        "task_id",
+        "stage",
+        "request_id",
+        "checkpoint_id",
+        "checkpoint_revision",
+        "issue_id",
+        "review_id",
+        "probe_submission_ref",
+        "finding",
+        "next",
+        "activity_id",
+        "question_ref"
+      ],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"probe_result"},
+        "message_id": {"$ref":"#/$defs/id"},
+        "scope_id": {"$ref":"#/$defs/id"},
+        "task_id": {"$ref":"#/$defs/id"},
+        "stage": {"const":"guide"},
+        "request_id": {"$ref":"#/$defs/id"},
+        "checkpoint_id": {"$ref":"#/$defs/id"},
+        "checkpoint_revision": {"type":"integer","minimum":1},
+        "issue_id": {"$ref":"#/$defs/id"},
+        "review_id": {"$ref":"#/$defs/id"},
+        "probe_submission_ref": {"$ref":"#/$defs/id"},
+        "finding": {"$ref":"#/$defs/finding"},
+        "next": {"type":"string","enum":["resume","support","uncertain"]},
+        "activity_id": {"$ref":"#/$defs/id"},
+        "question_ref": {"$ref":"#/$defs/id"}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"next":{"const":"resume"}}},
+          "then": {"properties":{"finding":{"properties":{"judgment":{"const":"independent"}}}}}
+        },
+        {
+          "if": {"properties":{"next":{"const":"support"}}},
+          "then": {"properties":{"finding":{"properties":{"judgment":{"const":"difficulty"}}}}}
+        },
+        {
+          "if": {"properties":{"next":{"const":"uncertain"}}},
+          "then": {
+            "properties": {
+              "finding": {"properties":{"judgment":{"type":"string","enum":["clarify","helped","unanswered","conflict","unknown"]}}}
+            }
+          }
+        }
+      ]
+    },
+    "student_view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","stage","display","text"],
+      "properties": {
+        "v": {"const":"pretest/1"},
+        "kind": {"const":"student_view"},
+        "stage": {"const":"guide"},
+        "display": {"type":"string","enum":["first_question","probe","follow_up"]},
+        "text": {"type":"string","minLength":1,"maxLength":180,"pattern":"\\S"}
+      }
+    }
+  }
+}

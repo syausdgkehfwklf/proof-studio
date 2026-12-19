@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 8,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "85c22381e301bcb87420436684f1901a5c34261056dab5a2a87cbecd0e1ebe54",
+  "started": "2026-12-19T17:44:52.515+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜9(s − 2t)｜设x=9s、y=9t，差为9倍整数，论证完整\n建议｜4｜受助后撤去帮助重述整除的代数表示与合并｜若只告诉你x和y都是9的倍数，你能自己写出它们并说明x−2y仍是9的倍数吗？",
+  "metrics": {
+    "input": 828,
+    "cached": 768,
+    "output": 85,
+    "total": 913,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4522,
+  "end": "2026-12-19T17:44:57.039+08:00"
+}

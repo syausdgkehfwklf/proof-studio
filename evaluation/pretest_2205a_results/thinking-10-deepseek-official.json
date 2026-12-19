@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 10,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "139cccdd634f7b73242cac2a55bcc804ccbc166b95af83f5436fea3bf01d130a",
+  "started": "2026-12-19T11:28:00.528+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "done",
+  "answer": "3乙｜正确｜有误｜独立｜54有3这个素因子｜以特例外推全体，未说明一般依据\n建议｜3乙｜针对以特例外推，引导从合数含义作一般说明｜不用54这个例子，仅根据合数的含义，你怎样说明任意合数的情况？",
+  "metrics": {
+    "input": 290,
+    "cached": 0,
+    "output": 982,
+    "reasoning": 914,
+    "total": 1272,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 5580,
+  "end": "2026-12-19T11:28:08.677+08:00"
+}

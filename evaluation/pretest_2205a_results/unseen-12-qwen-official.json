@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 12,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "dd0d29cd52027d861c27e5aaaca8c925ddccedb72d96eed659bf002aec64a34e",
+  "started": "2026-12-19T17:45:10.012+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1乙｜正确｜有误｜独立｜9 的倍数全是奇数｜结论对，但9的倍数含偶数如18\n建议｜1乙｜用反例辨析倍数性质：让学生检验9×2=18是否为奇数，再举两个9的倍数相加验证能否被18整除｜你说\"9的倍数全是奇数\"，那9乘2等于18，18是奇数还是偶数呢？",
+  "metrics": {
+    "input": 781,
+    "cached": 512,
+    "output": 99,
+    "total": 880,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4058,
+  "end": "2026-12-19T17:45:14.073+08:00"
+}

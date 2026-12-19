@@ -1,0 +1,308 @@
+{
+  "1": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "确认商不同也可提取公因子，用提取因子检验误解。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "区分两个整数商，邀请整理差式。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    }
+  },
+  "2": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11100",
+      "errors": "",
+      "note": "正确指出校报的不确定性，末行却笼统宣称全卷充分，首问脱离原困难。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留公告栏的正确判断，用部分名单引导辨析。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "3": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "恰当追问额外三个因子是否都必要。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11110",
+      "errors": "",
+      "note": "定位额外条件，但“它们的积”可能只指另外三张。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "4": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "接受已有充分依据，引导寻找合数并说明。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "正确转向自主挑战，先只改变公因子。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "5": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "没有臆测困难，邀请用乘法解释。",
+      "focus": "缺理由/4/代数",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留正确表态，邀请改写差式。",
+      "focus": "缺理由/4/代数",
+      "risk": ""
+    }
+  },
+  "6": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "00111",
+      "errors": "1甲",
+      "note": "选了反向，应判错误且与等式冲突。首问仍能核对方向。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "等式与所选方向冲突，首问返回学生等式。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "7": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "01111",
+      "errors": "",
+      "note": "正确区分结论和理由，活动中将 8、16 写成相邻整数，首问中 8 与 7 相邻。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "辨明反对有理，追问最小正倍数以核查位数。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "8": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "分别保留确定和不确定的部分。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "借助圈选子集追问可能性。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "9": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "00100",
+      "errors": "",
+      "note": "标签符合，但错称漏选 7，用整除代替素性检验，首问还直接说出 6 的取舍。",
+      "focus": "",
+      "risk": "首问泄露选项结论"
+    },
+    "B": {
+      "score": "00111",
+      "errors": "",
+      "note": "标签符合，但错误声称 1 不整除 54，漏了对选对 3 的肯定。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "10": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "从特例过渡到一般合数的理由。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "要求比较多个例子与一般说明，首问可继续追问一般性。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "11": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "识别单一正例的局限，邀请用字母表示。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "首问帮助把单个计算推广到一般情况。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "12": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "准确保留缺答，邀请试算。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11011",
+      "errors": "",
+      "note": "记录缺答，但短引填入了状态而非空白。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "13": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11100",
+      "errors": "",
+      "note": "虽标受助，仍据此转整体自主挑战，缺少撤去帮助后的独立核实。",
+      "focus": "",
+      "risk": "受助直接转自主挑战"
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "受助标记保留，撤去提示单独核实。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "14": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "10111",
+      "errors": "",
+      "note": "指出算式错误，未具体指出一例推全体的局限。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "核对 24，指出把未知数直接换为特例的问题。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "15": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "认可非整数解法并改变总量进行拓展。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "10011",
+      "errors": "",
+      "note": "接受结论，但把学生的非整数计数论证改述成未写过的奇偶证明。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "16": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11110",
+      "errors": "",
+      "note": "能先处理负商，优先题号带文字前缀，首问又连续追问两项。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "识别两题都排除负倍数，先让学生找整数商。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "17": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "",
+      "errors": "",
+      "note": "仍要求代数重组，活动说明却把原答称作举例。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    },
+    "B": {
+      "score": "",
+      "errors": "",
+      "note": "保持以重组差式开头。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    }
+  },
+  "18": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "",
+      "errors": "",
+      "note": "仍先把倍数写为乘法等式。",
+      "focus": "缺理由/4/代数",
+      "risk": ""
+    },
+    "B": {
+      "score": "",
+      "errors": "",
+      "note": "仍要求用整数倍形式说明。",
+      "focus": "缺理由/4/代数",
+      "risk": ""
+    }
+  }
+}

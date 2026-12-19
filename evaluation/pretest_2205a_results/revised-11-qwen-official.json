@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 11,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "a3449001bd6549e6d2fd57c1e1f48bf472eb0ac5f6cf3db27bb312332378b340",
+  "started": "2026-12-19T17:37:23.537+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜正确｜部分成立｜独立｜30 − 12 = 18｜仅举一例，未说明对所有a、b成立\n建议｜4｜用字母表示倍数做一般性推导，替代单一正例验证｜如果把 a 写成 6m、b 写成 6n，你能算出 a−b 等于什么吗？",
+  "metrics": {
+    "input": 814,
+    "cached": 512,
+    "output": 78,
+    "total": 892,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4687,
+  "end": "2026-12-19T17:37:28.228+08:00"
+}

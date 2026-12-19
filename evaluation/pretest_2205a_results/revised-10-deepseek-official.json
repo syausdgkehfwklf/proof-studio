@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 10,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "c47e66dd6895d5b5c4dacad5c07c84f6fbcd47a41d261064c0feb60f36d61918",
+  "started": "2026-12-19T17:37:18.696+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "3乙｜正确｜部分成立｜独立｜“54 有 3 这个素因子”｜结论对，但仅举一例不足以说明任何合数\n建议｜3乙｜用不同合数分组辨析“至少有一个素因子”的依据，比较举例与一般说明｜你能换一个合数，说明它为什么一定含有素因子吗？",
+  "metrics": {
+    "input": 750,
+    "cached": 512,
+    "output": 76,
+    "total": 826,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2389,
+  "end": "2026-12-19T17:37:23.530+08:00"
+}

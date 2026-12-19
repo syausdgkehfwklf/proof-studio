@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 7,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "af586fa22bc1d2d5e93f70cc3aef7238ba8573a9c4dc44874fb1df58fcedaae2",
+  "started": "2026-12-19T11:27:39.370+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "done",
+  "answer": "1乙｜正确｜有误｜独立｜8的倍数都是两位数｜结论对，但理由错误，未说明相邻关系\n建议｜1乙｜围绕结论与理由是否一致做说理检查｜你能举一个具体的8的倍数，检查它前面的整数吗？",
+  "metrics": {
+    "input": 295,
+    "cached": 0,
+    "output": 543,
+    "reasoning": 484,
+    "total": 838,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 3389,
+  "end": "2026-12-19T11:27:42.759+08:00"
+}

@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 10,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "139cccdd634f7b73242cac2a55bcc804ccbc166b95af83f5436fea3bf01d130a",
+  "started": "2026-12-19T11:28:00.528+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "3乙｜正确｜有误｜独立｜所以任何合数都有｜结论对，但只举54一例推及全体\n建议｜3乙｜回顾合数定义，讨论对未指定的数如何说明，依据是举例代替了一般论证｜题目没告诉你这个数是多少，你的理由换成别的合数还能照样用吗？",
+  "metrics": {
+    "input": 290,
+    "cached": 0,
+    "output": 547,
+    "reasoning": 474,
+    "total": 837,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 8148,
+  "end": "2026-12-19T11:28:08.676+08:00"
+}

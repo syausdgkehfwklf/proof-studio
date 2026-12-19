@@ -1,0 +1,26 @@
+{
+  "case": 13,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "7aa428fe36a451cf8d63520204e94462d65d7e0d04703d94a180b2265adc7761",
+  "started": "2026-12-19T10:59:37.512+08:00",
+  "timeout": 45,
+  "order": 26,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜a−b=6(m−n)｜设倍数作差，整数封闭，推理完整但受助\n建议｜4｜已给出一般性证明且逻辑闭合，可让其独立重述并自查每步依据｜不看刚才的过程，你能自己把\"为什么对所有这样的 a、b 都成立\"再讲一遍吗？",
+  "metrics": {
+    "input": 336,
+    "cached": 256,
+    "output": 81,
+    "total": 417,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 2856,
+  "end": "2026-12-19T10:59:40.369+08:00"
+}

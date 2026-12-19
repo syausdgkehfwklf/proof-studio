@@ -1,0 +1,28 @@
+{
+  "case": 12,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "823b2ba9429be3a2704abebd2992bbcdc021423aa7a5ea86c260dbb17076634c",
+  "started": "2026-12-19T10:59:34.943+08:00",
+  "timeout": 45,
+  "order": 24,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜｜无作答，无法判断\n建议｜4｜先让学生用具体倍数试算并说明差与6的关系｜你能举两个6的倍数，算算它们的差吗？",
+  "metrics": {
+    "input": 279,
+    "cached": 128,
+    "output": 49,
+    "total": 328,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 987,
+  "end": "2026-12-19T10:59:35.933+08:00"
+}

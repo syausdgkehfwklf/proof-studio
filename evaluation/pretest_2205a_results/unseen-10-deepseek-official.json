@@ -1,0 +1,29 @@
+{
+  "stage": "unseen",
+  "case": 10,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "2e901868c2b0d15bae45f2aeb0a6fd7c427f2f2ea21e64383e7bf77d2eae4969",
+  "started": "2026-12-19T17:45:02.268+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1甲｜错误｜有误｜独立｜“第一种成立”｜整除方向与等式相反，应为7∣(−42)\n建议｜1甲｜用整数乘法等式辨析整除方向，联系原答“−42 = 7 × (−6)”｜这个等式说明哪个数整除哪个数？",
+  "metrics": {
+    "input": 753,
+    "cached": 512,
+    "output": 63,
+    "total": 816,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2238,
+  "end": "2026-12-19T17:45:05.818+08:00"
+}

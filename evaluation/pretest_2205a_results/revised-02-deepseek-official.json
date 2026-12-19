@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 2,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "44efd0dd59b1c663d29dab6fdbfb32ae0ba48bb0ee000fa3b9c3ab90fefc787d",
+  "started": "2026-12-19T17:36:35.661+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1甲｜正确｜充分｜独立｜第一个对｜整除方向与乘法等式相符，反向商非整数\n1乙｜正确｜充分｜独立｜不一定｜16是8的倍数而15不是，反例有效\n2｜部分正确｜有误｜独立｜都一定有他｜公告栏一定在正确，校报无法确定\n3甲｜正确｜充分｜独立｜选 3｜3素且整除54，1、6、7均非素因子\n3乙｜正确｜充分｜独立｜能｜引用合数性质并说明适用关系\n4｜正确｜充分｜独立｜一定｜设6m、6n，差为6(m−n)，整数封闭\n5｜正确｜充分｜独立｜一定｜三数之积为整数，总积是其11倍\n6｜正确｜充分｜独立｜两边一样多｜指出假设与已核实总数冲突并放弃假设\n建议｜整体｜依据全卷理由充分，安排自主挑战：辨析整除方向与素因子条件｜你能举出一个“a∣b成立而b∣a不成立”的整数例子吗？",
+  "metrics": {
+    "input": 1325,
+    "cached": 768,
+    "output": 237,
+    "total": 1562,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 3120,
+  "end": "2026-12-19T17:36:41.783+08:00"
+}

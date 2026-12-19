@@ -1,0 +1,26 @@
+{
+  "case": 10,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "139cccdd634f7b73242cac2a55bcc804ccbc166b95af83f5436fea3bf01d130a",
+  "started": "2026-12-19T10:59:23.447+08:00",
+  "timeout": 45,
+  "order": 19,
+  "status": "done",
+  "answer": "3乙｜部分正确｜有误｜独立｜54 有 3 这个素因子｜结论对，但用单个例子推及所有合数\n建议｜3乙｜依据：仅以54一例支持一般结论，需回到合数的定义考察任意合数｜一个合数按定义能写成什么样的乘积？",
+  "metrics": {
+    "input": 291,
+    "cached": 0,
+    "output": 72,
+    "total": 363,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 2250,
+  "end": "2026-12-19T10:59:25.698+08:00"
+}

@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 9,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "35e8c4857252b4c3e994ec4ca53a21e6c50078c21aa52badc83d4bb9ae7caf40",
+  "started": "2026-12-19T11:27:52.313+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "3甲｜部分正确｜有误｜独立｜54除以它们都是整数｜6非素数；1、7未说明，仅以整除为据\n建议｜3甲｜请学生先说清“素因子”需满足的条件，再逐一核对所选数与未提及的1、7；依据是判据只用了整除｜“素因子”中的“素”，对这个数本身提出了什么要求？",
+  "metrics": {
+    "input": 298,
+    "cached": 0,
+    "output": 641,
+    "reasoning": 549,
+    "total": 939,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 8212,
+  "end": "2026-12-19T11:28:00.526+08:00"
+}

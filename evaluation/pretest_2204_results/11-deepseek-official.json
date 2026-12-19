@@ -1,0 +1,28 @@
+{
+  "case": 11,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "8ac83fc4eca3538d48f3713600cdf87f389ac9e9672798adccbe15ee90589eb6",
+  "started": "2026-12-19T10:59:28.001+08:00",
+  "timeout": 45,
+  "order": 21,
+  "status": "done",
+  "answer": "4｜部分正确｜部分成立｜独立｜一定。30 − 12 = 18，18 是 6 的倍数。｜结论正确，但仅举一例，未解释对所有 a、b 成立。\n建议｜4｜用一般表示法引导说明任意两个 6 的倍数之差｜如果 a 和 b 都是 6 的倍数，可以分别怎样表示它们？",
+  "metrics": {
+    "input": 297,
+    "cached": 0,
+    "output": 86,
+    "total": 383,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 1496,
+  "end": "2026-12-19T10:59:29.498+08:00"
+}

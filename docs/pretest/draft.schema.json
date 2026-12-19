@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "前测模型材料与判读草稿设计 pretest-draft/1",
+  "oneOf": [
+    {"$ref":"#/$defs/formal_input"},
+    {"$ref":"#/$defs/formal_draft"},
+    {"$ref":"#/$defs/probe_input"},
+    {"$ref":"#/$defs/probe_draft"}
+  ],
+  "$defs": {
+    "key": {"type":"string","pattern":"^i[1-9][0-9]?$"},
+    "quote": {"type":"string","minLength":1,"maxLength":12,"pattern":"\\S"},
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key","shape","question","criteria","options","answer","assistance","checks"],
+      "properties": {
+        "key": {"$ref":"#/$defs/key"},
+        "shape": {"type":"string","enum":["single","multi","argument"]},
+        "question": {"type":"string","minLength":1,"maxLength":1800,"pattern":"\\S"},
+        "criteria": {"type":"string","minLength":1,"maxLength":500,"pattern":"\\S"},
+        "options": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {"type":"string","minLength":1,"maxLength":100,"pattern":"\\S"}
+        },
+        "answer": {"type":"string","minLength":1,"maxLength":2400,"pattern":"\\S"},
+        "assistance": {"type":"string","enum":["independent","helped","unknown"]},
+        "checks": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": {"type":"string","minLength":1,"maxLength":160,"pattern":"\\S"}
+        }
+      }
+    },
+    "assessed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key","conclusion","reason","issues","quote","basis"],
+      "properties": {
+        "key": {"$ref":"#/$defs/key"},
+        "conclusion": {"type":"string","enum":["correct","partial","incorrect","unstated"]},
+        "reason": {"type":"string","enum":["sufficient","partial","invalid","missing","conflict"]},
+        "issues": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {"type":"string","enum":["concept","calculation","gap","example","missing","conflict"]}
+        },
+        "quote": {"$ref":"#/$defs/quote"},
+        "basis": {"type":"string","minLength":1,"maxLength":64,"pattern":"\\S"}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"reason":{"const":"sufficient"}}},
+          "then": {"properties":{"conclusion":{"const":"correct"},"issues":{"const":[]}}}
+        },
+        {"if":{"properties":{"reason":{"const":"missing"}}},"then":{"properties":{"issues":{"const":["missing"]}}}},
+        {
+          "if": {"properties":{"reason":{"const":"conflict"}}},
+          "then": {"properties":{"issues":{"const":["conflict"]}}}
+        },
+        {
+          "if": {"properties":{"reason":{"const":"partial"}}},
+          "then": {
+            "properties": {
+              "issues": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "uniqueItems": true,
+                "items": {"type":"string","enum":["gap","example"]}
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"reason":{"const":"invalid"}}},
+          "then": {
+            "properties": {
+              "issues": {
+                "minItems": 1,
+                "items": {"type":"string","enum":["calculation","concept","gap","example"]},
+                "contains": {"type":"string","enum":["calculation","concept"]}
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"conclusion":{"const":"unstated"}}},
+          "then": {"properties":{"reason":{"type":"string","enum":["missing","partial","invalid","conflict"]}}}
+        }
+      ]
+    },
+    "held": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key","quote","review"],
+      "properties": {
+        "key": {"$ref":"#/$defs/key"},
+        "quote": {"$ref":"#/$defs/quote"},
+        "review": {"type":"string","minLength":1,"maxLength":64,"pattern":"\\S"}
+      }
+    },
+    "entry": {"oneOf":[{"$ref":"#/$defs/assessed"},{"$ref":"#/$defs/held"}]},
+    "formal_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","coverage","items"],
+      "properties": {
+        "v": {"const":"pretest-draft/1"},
+        "kind": {"const":"formal_input"},
+        "coverage": {"type":"string","enum":["full","part"]},
+        "items": {"type":"array","minItems":1,"maxItems":64,"uniqueItems":true,"items":{"$ref":"#/$defs/question"}}
+      }
+    },
+    "formal_draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","items","focus"],
+      "properties": {
+        "v": {"const":"pretest-draft/1"},
+        "kind": {"const":"formal_draft"},
+        "items": {"type":"array","minItems":1,"maxItems":64,"uniqueItems":true,"items":{"$ref":"#/$defs/entry"}},
+        "focus": {"oneOf":[{"$ref":"#/$defs/key"},{"type":"string","enum":["challenge","hold"]}]}
+      },
+      "allOf": [
+        {
+          "if": {"properties":{"focus":{"const":"challenge"}}},
+          "then": {
+            "properties": {"items":{"items":{"allOf":[{"$ref":"#/$defs/assessed"},{"properties":{"reason":{"const":"sufficient"}}}]}}}
+          }
+        },
+        {
+          "if": {"properties":{"items":{"contains":{"$ref":"#/$defs/held"}}}},
+          "then": {"properties":{"focus":{"const":"hold"}}}
+        }
+      ]
+    },
+    "probe_input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","items"],
+      "properties": {
+        "v": {"const":"pretest-draft/1"},
+        "kind": {"const":"probe_input"},
+        "items": {"type":"array","minItems":1,"maxItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/question"}}
+      }
+    },
+    "probe_draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","kind","items"],
+      "properties": {
+        "v": {"const":"pretest-draft/1"},
+        "kind": {"const":"probe_draft"},
+        "items": {"type":"array","minItems":1,"maxItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/entry"}}
+      }
+    }
+  }
+}

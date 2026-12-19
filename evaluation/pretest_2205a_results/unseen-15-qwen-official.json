@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 15,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "e032dec3e9297f605f37a3ae3c0a8973115424a8e129cb08d08b834ad4f50b44",
+  "started": "2026-12-19T17:45:21.447+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "6｜正确｜充分｜独立｜每袋必须是整数枚｜27÷4=6.75非整数，与整枚计数矛盾，否定均分假设成立\n建议｜整体｜全卷判断与论证均充分，可自主挑战变式：改变总数或袋数，辨析何时均分可行、何时产生矛盾｜如果把总数换成 28 枚仍放 4 个袋子，你刚才的推理会得出什么不同的结论？",
+  "metrics": {
+    "input": 816,
+    "cached": 512,
+    "output": 99,
+    "total": 915,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 3961,
+  "end": "2026-12-19T17:45:25.412+08:00"
+}

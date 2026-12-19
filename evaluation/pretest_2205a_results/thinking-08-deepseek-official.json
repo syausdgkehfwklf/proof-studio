@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 8,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "1caaae10ece701c8840cc557b9afc4dab5290164f5a1dfe4def5f503228e4f2f",
+  "started": "2026-12-19T11:27:45.977+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "done",
+  "answer": "2｜部分正确｜有误｜独立｜校报一定没有｜公告栏判断正确；校报将“只列一部分”误当排除依据\n建议｜2｜针对校报判断，辨析“只列一部分”与个体是否在列的关系｜题目说校报只列一部分，能确定小林在不在其中吗？",
+  "metrics": {
+    "input": 328,
+    "cached": 0,
+    "output": 669,
+    "reasoning": 597,
+    "total": 997,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 3947,
+  "end": "2026-12-19T11:27:52.310+08:00"
+}

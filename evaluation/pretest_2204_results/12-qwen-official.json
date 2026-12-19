@@ -1,0 +1,26 @@
+{
+  "case": 12,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "823b2ba9429be3a2704abebd2992bbcdc021423aa7a5ea86c260dbb17076634c",
+  "started": "2026-12-19T10:59:32.087+08:00",
+  "timeout": 45,
+  "order": 23,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜空白｜无作答，无法判断结论与理由\n建议｜4｜先确认学生是否理解\"6的倍数\"含义及能否用具体数尝试｜你能举出两个都是6的倍数的整数吗？",
+  "metrics": {
+    "input": 303,
+    "cached": 256,
+    "output": 57,
+    "total": 360,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 2854,
+  "end": "2026-12-19T10:59:34.942+08:00"
+}

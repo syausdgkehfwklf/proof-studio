@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 14,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "39994bdbc0d29c5f7ee33a8bf44e6689f0e524b467e4eb6370220a97cde598d2",
+  "started": "2026-12-19T17:45:17.948+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜缺答｜空白\n建议｜4｜邀请尝试：先取一组能被9整除的x、y，算出x−2y再看它能否被9整除｜你能先写出一组都能被9整除的x和y吗？",
+  "metrics": {
+    "input": 781,
+    "cached": 768,
+    "output": 66,
+    "total": 847,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 3484,
+  "end": "2026-12-19T17:45:21.435+08:00"
+}

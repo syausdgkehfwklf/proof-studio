@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 13,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "a1cc7c6faa43c215291594deb15eaaf6a7240b27c978033a0cd023c5c2662db5",
+  "started": "2026-12-19T17:37:32.174+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜m − n 也是整数｜设a=6m、b=6n，差为6(m−n)，整数倍成立\n建议｜4｜学生已用字母表示倍数并说明差的整数性，但系受助完成，宜撤去帮助独立重述同一论证｜不看刚才的写法，你能自己设出 a 和 b 并说明 a−b 为什么一定是 6 的倍数吗？",
+  "metrics": {
+    "input": 825,
+    "cached": 768,
+    "output": 100,
+    "total": 925,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4164,
+  "end": "2026-12-19T17:37:36.341+08:00"
+}

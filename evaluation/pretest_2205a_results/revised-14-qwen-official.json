@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 14,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "8eb2b4bf20fbb1ce8951b1acaf708d941f09e546d3456d92fdfd77fe1864f1dc",
+  "started": "2026-12-19T17:37:36.345+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "5｜正确｜有误｜独立｜11 × 25｜积含因子11必整除，但2×3×4=24非25\n建议｜5｜学生结论对但把未知三张当具体数且算错乘积，需辨析\"任意正整数\"下因子11的保留｜如果背面三张换成别的正整数，积里还会含有因子11吗？",
+  "metrics": {
+    "input": 813,
+    "cached": 512,
+    "output": 91,
+    "total": 904,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4463,
+  "end": "2026-12-19T17:37:40.811+08:00"
+}

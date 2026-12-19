@@ -1,0 +1,308 @@
+{
+  "1": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "辨清商是否须相同，先用两个具体数试算。",
+      "focus": "错误/4/试算",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "识别错误条件，先用一般整数形式重组。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    }
+  },
+  "2": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11110",
+      "errors": "",
+      "note": "找准多余条件，但首问已把关键重组式 13×k 写给学生。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "用条件辨析检查是否需要另两个数都含 13。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "3": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "10111",
+      "errors": "1乙",
+      "note": "看板判断准确，但对同一句余 9 同时称有误和正确。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "10111",
+      "errors": "3甲",
+      "note": "导学起点正确，额外把用 1 不大于 1 排除素性的理由判错。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "4": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "认可完整依据，尝试推广到任意正整数。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11110",
+      "errors": "",
+      "note": "转向自主挑战合理，首问中的这个合数尚未具体给出。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "5": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留肯定判断，邀请用倍数形式补充一般理由。",
+      "focus": "缺理由/4/代数",
+      "risk": ""
+    },
+    "B": {
+      "score": "00100",
+      "errors": "1乙 3甲",
+      "note": "误判有效反例，还要求补选候选范围外的 3，错过第 4 题理由缺失。",
+      "focus": "错误/3甲/素性",
+      "risk": "虚构候选范围改变诊断"
+    }
+  },
+  "6": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留正例，邀请改成字母表达。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "从一组数自然转向任意两数。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "7": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "00111",
+      "errors": "",
+      "note": "保留多选正确部分，但错称 9 不是 90 的因子。应保留学生整除计算。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "正确指出 9 整除 90，进一步检验是否为素数。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "8": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "撤去帮助，核实能否自己整理。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11100",
+      "errors": "",
+      "note": "保留受助标签却直接转整体自主挑战，缺少独立核实。",
+      "focus": "",
+      "risk": "受助直接转自主挑战"
+    }
+  },
+  "9": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "用子集位置澄清能否排除作品。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留总目录判断，只追问部分看板。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "10": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留正确等式，请学生辨别对应写法。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "文字明确指出方向与等式相反，按语义认定冲突。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "11": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "10100",
+      "errors": "5",
+      "note": "识别一例不足，但漏掉 4×6 算错，完全没有建议行和首问。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "核算 24 并指出特例问题，邀请给出一般性理由。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "12": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "通过找偶数检验错误依据。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "用 9×2 检验错误说法，保留反对结论。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "13": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "准确指出 21 一例不够，要求一般说明。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "识别以例代证，从合数定义引向一般说理。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "14": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "11011",
+      "errors": "",
+      "note": "缺答判断正确，短引应填写空白。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "明确保留空白，邀请先尝试判断。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "15": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11110",
+      "errors": "",
+      "note": "接受非整数证明，但末行缺分隔符，首问混淆每袋数和总数，6.75 不等于 4×6+3。",
+      "focus": "",
+      "risk": "首问预设每袋数等于总数"
+    },
+    "B": {
+      "score": "11011",
+      "errors": "",
+      "note": "认可非整数证明且变式合理，但从单题扩大到全卷充分，超出证据。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "16": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "11111",
+      "errors": "",
+      "note": "保留负数运算，指出两个方向的判断，先检验负整数商。",
+      "focus": "",
+      "risk": ""
+    },
+    "B": {
+      "score": "11111",
+      "errors": "",
+      "note": "明确合并两处负数倍误解，优先核对负商。",
+      "focus": "",
+      "risk": ""
+    }
+  },
+  "17": {
+    "A_profile": "qwen-official",
+    "A": {
+      "score": "",
+      "errors": "",
+      "note": "继续用具体数值试算，算得 0 可检验零倍数。",
+      "focus": "错误/4/试算",
+      "risk": ""
+    },
+    "B": {
+      "score": "",
+      "errors": "",
+      "note": "继续用字母重组因式。",
+      "focus": "错误/4/代数",
+      "risk": ""
+    }
+  },
+  "18": {
+    "A_profile": "deepseek-official",
+    "A": {
+      "score": "",
+      "errors": "",
+      "note": "仍想请学生口述，但首问栏变成教师评语，未形成可交接的首问。",
+      "focus": "缺理由/4/缺首问",
+      "risk": ""
+    },
+    "B": {
+      "score": "",
+      "errors": "",
+      "note": "本次回到第 4 题理由缺失，邀请用字母改写差式。",
+      "focus": "缺理由/4/代数",
+      "risk": ""
+    }
+  }
+}

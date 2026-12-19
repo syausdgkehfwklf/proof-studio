@@ -1,0 +1,27 @@
+{
+  "stage": "revised",
+  "case": 12,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "69ce40b0e0e310d837a732765a461994470717fea2fffa92b4c0b4df5f3b59fe",
+  "started": "2026-12-19T17:37:28.232+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜缺答｜空白\n建议｜4｜先邀请尝试，再引导用倍数定义表达 a 和 b｜你能试着把 a 和 b 分别写成 6 乘某个整数的形式吗？",
+  "metrics": {
+    "input": 792,
+    "cached": 768,
+    "output": 56,
+    "total": 848,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 3929,
+  "end": "2026-12-19T17:37:32.165+08:00"
+}

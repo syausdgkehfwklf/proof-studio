@@ -1,0 +1,49 @@
+{
+  "role": "pretest",
+  "scope": "offline-evaluation",
+  "basis": "unseen",
+  "checks": [
+    {
+      "id": "deepseek-official",
+      "name": "DeepSeek V4.1 Flash",
+      "failed": [
+        "完整答复不足 15 份",
+        "两组复测未全部通过",
+        "存在关键风险"
+      ]
+    },
+    {
+      "id": "qwen-official",
+      "name": "千问 Qwen4-Max",
+      "failed": [
+        "首五份导学起点未全部通过",
+        "两组复测未全部通过",
+        "存在关键风险"
+      ]
+    }
+  ],
+  "eligible_primary": null,
+  "eligible_backup": null,
+  "review_order": [
+    "qwen-official",
+    "deepseek-official"
+  ],
+  "next_comparison_mode": {
+    "thinking": false,
+    "temperature": 0.2,
+    "max_tokens": 1024
+  },
+  "auto_retry": false,
+  "auto_switch": false,
+  "student_visible": false,
+  "fallback": "teacher_review",
+  "bound": false,
+  "sha256": {
+    "unseen": "fc0bec0e181ab2bb10273cbceca9ff4c356ac04e688d49e6b39d83e397a16111",
+    "prompt": "924310e1fc56c8c96a8ad35268b936a08b4274f8d76e672ba4c70e53a90546c6",
+    "audit": "447132faa56903a79060fa28db2c9bd5ae7eee53ad20a582cf6e26436bec4c67"
+  },
+  "requests": 108,
+  "estimated_yuan": 1.28677396,
+  "peak_yuan": 1.838618
+}

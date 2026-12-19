@@ -1,0 +1,29 @@
+{
+  "stage": "unseen",
+  "case": 8,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "85c22381e301bcb87420436684f1901a5c34261056dab5a2a87cbecd0e1ebe54",
+  "started": "2026-12-19T17:44:52.517+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜“s − 2t 当然也是整数”｜设整数参数并说明差仍为整数，论证成立\n建议｜整体｜依据第4题已能设整数参数并说明差仍为整数，可自主挑战：把系数2换成任意整数k，判断x−ky是否仍一定是9的倍数并说明理由｜如果把2换成任意整数k，x−ky是否仍一定是9的倍数？",
+  "metrics": {
+    "input": 799,
+    "cached": 640,
+    "output": 97,
+    "total": 896,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2705,
+  "end": "2026-12-19T17:44:57.042+08:00"
+}

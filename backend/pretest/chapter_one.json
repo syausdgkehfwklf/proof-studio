@@ -1,0 +1,247 @@
+{
+  "full_coverage": true,
+  "questions": [
+    {
+      "item_id": "1a",
+      "skill": "direction",
+      "shape": "single",
+      "question": "下面两种写法中，哪一种成立？请写出一个整数乘法等式，并解释另一种写法为什么不成立。　8 ∣ (−40)　(−40) ∣ 8",
+      "criteria": "核对记号方向和乘法等式是否相符，保留另一方向的说明。",
+      "options": [
+        "8 ∣ (−40)",
+        "(−40) ∣ 8"
+      ],
+      "priority": 1
+    },
+    {
+      "item_id": "1b",
+      "skill": "neighbor",
+      "shape": "single",
+      "question": "有人说，一个正整数是 8 的倍数，它前面的那个整数也一定是 8 的倍数。你同意吗？请说明理由。",
+      "criteria": "区分最终表态和论证。一个符合条件的反例足以反驳全称命题。",
+      "options": [],
+      "priority": 2
+    },
+    {
+      "item_id": "2",
+      "skill": "list-coverage",
+      "shape": "multi",
+      "question": "一场比赛有多名获奖者。公告栏列出了全部获奖者，校报只列出了其中一部分。小林在这场比赛中获奖了。小林的名字在公告栏的获奖名单上吗？在校报的获奖名单上呢？请分别从“一定在”“一定不在”“无法确定”中选择，并说明依据。",
+      "criteria": "分别判断两个对象，明确证据能保证或不能排除的范围。",
+      "options": [],
+      "priority": 3,
+      "related": [
+        "5"
+      ]
+    },
+    {
+      "item_id": "3a",
+      "skill": "prime-factor",
+      "shape": "multi",
+      "question": "在 1、3、6、7 中，哪些是 54 的素因子？请分别说明选或不选的理由。",
+      "criteria": "只在所列候选内逐项核实素性与整除性，接受等价的余数说明。",
+      "options": [
+        "1",
+        "3",
+        "6",
+        "7"
+      ],
+      "priority": 4
+    },
+    {
+      "item_id": "3b",
+      "skill": "existence",
+      "shape": "single",
+      "question": "只知道某个正整数是合数，不知道它具体是多少。能确定它至少有一个素因子吗？请说明依据。",
+      "criteria": "区分保证存在与给出具体数。允许说明适用条件后引用已学定理。",
+      "options": [],
+      "priority": 5
+    },
+    {
+      "item_id": "4",
+      "skill": "difference",
+      "shape": "single",
+      "question": "已知整数 a 和 b 都是 6 的倍数。a − b 一定是 6 的倍数吗？如果认为一定成立，请解释为什么对所有满足条件的 a 和 b 都成立。如果认为不一定，请给出一个反例。",
+      "criteria": "判明结论后检查一般性。核对整数倍条件，不把负商排除。",
+      "options": [],
+      "priority": 6
+    },
+    {
+      "item_id": "5",
+      "skill": "factor-product",
+      "shape": "single",
+      "question": "四张卡片上各写着一个正整数。一张写着 11，其余三张背面朝上。把四个数相乘，积一定能被 11 整除吗？不翻开另外三张卡片，你能说明理由吗？",
+      "criteria": "核对乘积算术和论证范围，区分一个例子与对任意因子的理由。",
+      "options": [],
+      "priority": 7
+    },
+    {
+      "item_id": "6",
+      "skill": "contradiction",
+      "shape": "argument",
+      "question": "已经核实，两盒棋子一共 17 颗。小安暂时假设两盒的棋子一样多，由此推得棋子总数一定是偶数。哪两个判断彼此冲突？小安应当放弃哪个假设？请写清理由。",
+      "criteria": "判断冲突及被否定的假设，接受整件计数矛盾等同样充分的论证。",
+      "options": [],
+      "priority": 8
+    }
+  ],
+  "activities": {
+    "direction": {
+      "activity_id": "read-symbol",
+      "question_ref": "first-direction",
+      "text": "怎样把你选的整除式读成一句话？",
+      "recheck": "能指明哪一个数是除数，并写出整数商。"
+    },
+    "conflict": {
+      "activity_id": "read-symbol",
+      "question_ref": "first-conflict",
+      "text": "你写出的依据和你选择的说法相符吗？",
+      "recheck": "能把选择与等式对应起来。"
+    },
+    "neighbor": {
+      "activity_id": "neighbors",
+      "question_ref": "first-neighbor",
+      "text": "你能选一个 8 的倍数，检查它前面的整数吗？",
+      "recheck": "能说明一个反例为什么足够。"
+    },
+    "list-coverage": {
+      "activity_id": "condition-cards",
+      "question_ref": "first-list",
+      "text": "哪张名单保证每一位获奖者都在上面？",
+      "recheck": "撤去条件卡后，观察能否在原证明中说明清单的范围。"
+    },
+    "prime-factor": {
+      "activity_id": "factor-conditions",
+      "question_ref": "first-factors",
+      "text": "你选这几个数时分别核对了哪些条件？",
+      "recheck": "能对每个候选分别说明素性和整除性。"
+    },
+    "existence": {
+      "activity_id": "existence",
+      "question_ref": "first-existence",
+      "text": "只知道是合数时，你可以用哪条已经学过的性质？",
+      "recheck": "能区分保证存在与指出具体数。"
+    },
+    "difference": {
+      "activity_id": "grouping",
+      "question_ref": "first-difference",
+      "text": "从 30 个物件中整组拿走 12 个，余下的还能按 6 个一组分完吗？",
+      "recheck": "换一组数后，能解释任意两组之差。"
+    },
+    "factor-product": {
+      "activity_id": "factor-tree",
+      "question_ref": "first-product",
+      "text": "如果把盖着的三个数看成一组，整个乘积可以怎样写？",
+      "recheck": "能自己重组并说明其余因子的积是整数。"
+    },
+    "contradiction": {
+      "activity_id": "assumption",
+      "question_ref": "first-contradiction",
+      "text": "哪条信息是已经核实的，哪条只是暂时假设的？",
+      "recheck": "能够说明冲突发生在哪里。"
+    },
+    "challenge": {
+      "activity_id": "challenge",
+      "question_ref": "first-challenge",
+      "text": "要论证素数有无穷多个，你会从哪里开始？",
+      "recheck": "观察学生实际证明，保留求助入口。"
+    },
+    "missing": {
+      "activity_id": "explain",
+      "question_ref": "first-reason",
+      "text": "你是根据什么作出这个判断的？",
+      "recheck": "取得新理由后再决定是否需要帮助。"
+    },
+    "missing-difference": {
+      "activity_id": "explain",
+      "question_ref": "first-general",
+      "text": "你怎么判断换成其他两个 6 的倍数也成立？",
+      "recheck": "取得新理由后再决定是否需要分组。"
+    },
+    "example": {
+      "activity_id": "generalize",
+      "question_ref": "first-example",
+      "text": "这个例子能说明所有情况吗？",
+      "recheck": "能说明推理适用于任意满足条件的情形。"
+    },
+    "calculation": {
+      "activity_id": "recalculate",
+      "question_ref": "first-calc",
+      "text": "你能重新核算等式两边的数值吗？",
+      "recheck": "计算核实后再检查理由的适用范围。"
+    },
+    "gap": {
+      "activity_id": "explain",
+      "question_ref": "first-gap",
+      "text": "从你写出的这一步，怎样推出下一步呢？",
+      "recheck": "能说明两步之间的依据。"
+    },
+    "helped": {
+      "activity_id": "withdraw",
+      "question_ref": "first-helped",
+      "text": "暂时不看提示，你会怎样解释刚才的判断？",
+      "recheck": "撤去提示，再核实独立说明。"
+    },
+    "unknown": {
+      "activity_id": "neutral-explain",
+      "question_ref": "first-unknown",
+      "text": "请用自己的话说说你是怎么想的。",
+      "recheck": "核实独立作答条件。"
+    },
+    "unanswered": {
+      "activity_id": "neutral-explain",
+      "question_ref": "first-empty",
+      "text": "你愿意先说说哪一步还不确定吗？",
+      "recheck": "有了新的尝试再判断。"
+    },
+    "clarify": {
+      "activity_id": "neutral-explain",
+      "question_ref": "first-clarify",
+      "text": "你愿意再解释一下刚才的想法吗？",
+      "recheck": "取得补充说明后再判断。"
+    },
+    "probe-blank": {
+      "activity_id": "neutral-explain",
+      "question_ref": "follow-try",
+      "text": "回到原图后，你愿意先指出哪一处还不确定吗？",
+      "recheck": "等待补充证据。"
+    }
+  },
+  "probes": [
+    {
+      "pool": "pool-grouping",
+      "node_id": "p015-4-product",
+      "item": {
+        "item_id": "short-Q26",
+        "skill": "divisibility",
+        "shape": "single",
+        "question": "把 26 枚棋子按每袋 4 枚装，能恰好装完吗？请写出你的依据。",
+        "criteria": "只核对能否用余数或完整分组解释判断。",
+        "options": [],
+        "priority": 1,
+        "required": false
+      },
+      "question": "能否独立用余数判断一个整数能否整除另一个整数？",
+      "resume": {
+        "activity_id": "condition-cards",
+        "question_ref": "follow-list",
+        "text": "要说明 q∣P，清单中的哪项信息可以用？",
+        "recheck": "单独核实清单归属。"
+      },
+      "support": {
+        "activity_id": "grouping",
+        "question_ref": "follow-groups",
+        "text": "分完六袋后，剩下的棋子还能单独装满一袋吗？",
+        "recheck": "能解释余数对完整分组的影响。"
+      },
+      "uncertain": {
+        "activity_id": "neutral-explain",
+        "question_ref": "follow-own",
+        "text": "暂时不看提示，你会怎样解释刚才的判断？",
+        "recheck": "等待独立解释。"
+      },
+      "resume_if": "能独立核实具体整除关系，接着核实清单依据。",
+      "support_if": "把有余数也视为恰好分完，先核实整组的含义。"
+    }
+  ]
+}

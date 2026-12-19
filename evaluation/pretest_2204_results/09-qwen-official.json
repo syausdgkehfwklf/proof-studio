@@ -1,0 +1,26 @@
+{
+  "case": 9,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "35e8c4857252b4c3e994ec4ca53a21e6c50078c21aa52badc83d4bb9ae7caf40",
+  "started": "2026-12-19T10:59:20.733+08:00",
+  "timeout": 45,
+  "order": 18,
+  "status": "done",
+  "answer": "3甲｜错误｜有误｜独立｜选 3 和 6，54 除以它们都是整数｜把整除当素因子，6非素数\n建议｜3甲｜先辨\"素因子\"需同时满足哪两个条件，再逐个核对1、3、6、7｜\"素因子\"里的\"素\"字，对候选数提出了什么要求？",
+  "metrics": {
+    "input": 299,
+    "cached": 0,
+    "output": 84,
+    "total": 383,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 2711,
+  "end": "2026-12-19T10:59:23.445+08:00"
+}

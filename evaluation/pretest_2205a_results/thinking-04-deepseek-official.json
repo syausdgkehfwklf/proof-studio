@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 4,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "95391d1e834a479143a13a02e1259cc41df30e943b29082ef4304720ab674094",
+  "started": "2026-12-19T11:26:31.303+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "incomplete",
+  "answer": "",
+  "metrics": {
+    "input": 868,
+    "cached": 512,
+    "output": 4096,
+    "reasoning": 4096,
+    "total": 4964,
+    "returned_model": "deepseek-flash",
+    "finish": "length"
+  },
+  "ms": 19286,
+  "end": "2026-12-19T11:27:08.682+08:00"
+}

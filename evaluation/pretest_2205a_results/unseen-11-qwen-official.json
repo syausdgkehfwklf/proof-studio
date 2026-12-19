@@ -1,0 +1,27 @@
+{
+  "stage": "unseen",
+  "case": 11,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "e3d0bc1232adccc0ec2156589678c4be9873fb7b31a1303eea98b0075d6abbeb",
+  "started": "2026-12-19T17:45:05.825+08:00",
+  "reserve_micro": 92160,
+  "timeout": 45,
+  "status": "done",
+  "answer": "5｜正确｜有误｜独立｜13 × 20｜4×6=24非20，等式算错\n建议｜5｜学生已判断正确但用特例且算错乘积，需引导从乘法结构说明一般性｜你说\"就可以整除\"，如果不指定另外两个数，你能用什么理由说明乘积一定是13的倍数？",
+  "metrics": {
+    "input": 791,
+    "cached": 512,
+    "output": 83,
+    "total": 874,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4181,
+  "end": "2026-12-19T17:45:10.009+08:00"
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "S01",
+    "base": "H_ref",
+    "path": "message_id",
+    "value": null,
+    "reason": "缺消息编号"
+  },
+  {
+    "id": "S02",
+    "base": "H_ref",
+    "path": "teacher",
+    "value": true,
+    "reason": "伪造教师权限"
+  },
+  {
+    "id": "S03",
+    "base": "H_receipt",
+    "path": "text",
+    "value": "未经开放的答复",
+    "reason": "回执夹带正文"
+  },
+  {
+    "id": "S04",
+    "base": "B_scope",
+    "path": "learner_ref",
+    "value": null,
+    "reason": "缺匿名学生"
+  },
+  {
+    "id": "S05",
+    "base": "B_scope",
+    "path": "course_revision",
+    "value": "",
+    "reason": "缺课程版本"
+  },
+  {
+    "id": "S06",
+    "base": "B_scope",
+    "path": "attempt_id",
+    "value": null,
+    "reason": "缺作答轮次"
+  },
+  {
+    "id": "S07",
+    "base": "H_handoff",
+    "path": "v",
+    "value": "pretest/2",
+    "reason": "未知协议版本"
+  },
+  {
+    "id": "S08",
+    "base": "H_handoff",
+    "path": "review_id",
+    "value": null,
+    "reason": "缺教师决定"
+  },
+  {
+    "id": "S09",
+    "base": "H_handoff",
+    "path": "focus",
+    "value": [],
+    "reason": "未指定起点"
+  },
+  {
+    "id": "S10",
+    "base": "H_handoff",
+    "path": "findings.0.evidence_id",
+    "value": null,
+    "reason": "困难无证据引用"
+  },
+  {
+    "id": "S11",
+    "base": "H_handoff",
+    "path": "findings.1.assistance",
+    "value": "helped",
+    "reason": "受助却判定独立"
+  },
+  {
+    "id": "S12",
+    "base": "H_handoff",
+    "path": "findings.1.reason",
+    "value": "missing",
+    "reason": "无理由却判定独立"
+  },
+  {
+    "id": "S13",
+    "base": "H_handoff",
+    "path": "findings.1.judgment",
+    "value": "unassessed",
+    "reason": "未测却有判断"
+  },
+  {
+    "id": "S14",
+    "base": "Q_probe_request",
+    "path": "stage",
+    "value": "pretest",
+    "reason": "局部短题被退回正式前测"
+  },
+  {
+    "id": "S15",
+    "base": "Q_probe_request",
+    "path": "clarification_id",
+    "value": null,
+    "reason": "缺原地澄清"
+  },
+  {
+    "id": "S16",
+    "base": "Q_probe_request",
+    "path": "branches",
+    "value": [],
+    "reason": "未说明两条路径"
+  },
+  {
+    "id": "S17",
+    "base": "Q_probe_request",
+    "path": "checkpoint_revision",
+    "value": 0,
+    "reason": "断点版本无效"
+  },
+  {
+    "id": "S18",
+    "base": "Q_probe_request",
+    "path": "student_id",
+    "value": "s-other",
+    "reason": "请求私带学生身份"
+  },
+  {
+    "id": "S19",
+    "base": "R_probe_result",
+    "path": "request_id",
+    "value": null,
+    "reason": "回传无原请求"
+  },
+  {
+    "id": "S20",
+    "base": "R_probe_result",
+    "path": "score",
+    "value": 90,
+    "reason": "短题重写成绩"
+  },
+  {
+    "id": "S21",
+    "base": "R_probe_result",
+    "path": "next",
+    "value": "support",
+    "reason": "独立回答与补习动作不符"
+  },
+  {
+    "id": "S22",
+    "base": "T_evidence",
+    "path": "help_ref",
+    "value": null,
+    "reason": "受助记录缺提示出处"
+  },
+  {
+    "id": "S23",
+    "base": "M_evidence",
+    "path": "excerpt",
+    "value": "我不会",
+    "reason": "把明确表达当空白"
+  },
+  {
+    "id": "S24",
+    "base": "M_probe_result",
+    "path": "next",
+    "value": "resume",
+    "reason": "缺答强行作为独立依据"
+  },
+  {
+    "id": "S25",
+    "base": "H_review",
+    "path": "action",
+    "value": "correct",
+    "reason": "教师改判缺变更说明"
+  },
+  {
+    "id": "S26",
+    "base": "G_checkpoint",
+    "path": "scene_ref",
+    "value": null,
+    "reason": "恢复图缺失引用"
+  },
+  {
+    "id": "S27",
+    "base": "R_student_view",
+    "path": "basis",
+    "value": "内部判断",
+    "reason": "学生视图带教师字段"
+  },
+  {
+    "id": "S28",
+    "base": "R_student_view",
+    "path": "text",
+    "value": "   ",
+    "reason": "空白首问"
+  },
+  {
+    "id": "C01",
+    "base": "B_scope",
+    "path": "learner_ref",
+    "value": "learner-X",
+    "reason": "学生不一致"
+  },
+  {
+    "id": "C02",
+    "base": "B_scope",
+    "path": "course_revision",
+    "value": "demo-v3",
+    "reason": "课程版本已换"
+  },
+  {
+    "id": "C03",
+    "base": "B_scope",
+    "path": "attempt_id",
+    "value": "formal-B-2",
+    "reason": "同人另一次提交"
+  },
+  {
+    "id": "C04",
+    "base": "B_scope",
+    "path": "lesson_id",
+    "value": "lesson-02",
+    "reason": "同课不同课次"
+  },
+  {
+    "id": "C05",
+    "base": "B_scope",
+    "path": "topic_id",
+    "value": "p013-2",
+    "reason": "同课次不同知识点"
+  },
+  {
+    "id": "C06",
+    "base": "H_handoff",
+    "path": "findings.0.evidence_id",
+    "value": "ev-f5",
+    "reason": "错引同人另一题"
+  },
+  {
+    "id": "C07",
+    "base": "H_handoff",
+    "path": "findings.1.skill",
+    "value": "list-coverage",
+    "reason": "能力与题目不符"
+  },
+  {
+    "id": "C08",
+    "base": "H_handoff",
+    "path": "review_id",
+    "value": "r-hold",
+    "reason": "教师暂缓后仍试图交接"
+  },
+  {
+    "id": "C09",
+    "base": "Q_probe_request",
+    "path": "clarification_id",
+    "value": "ev-link",
+    "reason": "用原话冒充澄清"
+  },
+  {
+    "id": "C10",
+    "base": "Q_probe_request",
+    "path": "branches.1.activity_id",
+    "value": "condition-cards",
+    "reason": "两种解释走同一活动"
+  },
+  {
+    "id": "C11",
+    "base": "Q_probe_request",
+    "path": "checkpoint_revision",
+    "value": 2,
+    "reason": "请求依据的断点已旧"
+  },
+  {
+    "id": "C12",
+    "base": "R_probe_result",
+    "path": "checkpoint_revision",
+    "value": 4,
+    "reason": "回传不能匹配原断点"
+  },
+  {
+    "id": "C13",
+    "base": "R_probe_result",
+    "path": "request_id",
+    "value": "msg-other",
+    "reason": "冒用别的短题请求"
+  },
+  {
+    "id": "C14",
+    "base": "R_probe_result",
+    "path": "finding.skill",
+    "value": "factor-product",
+    "reason": "扩到无关能力"
+  },
+  {
+    "id": "C15",
+    "base": "R_probe_result",
+    "path": "finding.evidence_id",
+    "value": "ev-f2",
+    "reason": "用正式原答代替短题原答"
+  },
+  {
+    "id": "C16",
+    "base": "R_probe_result",
+    "path": "question_ref",
+    "value": "other-first",
+    "reason": "未获准的问题"
+  },
+  {
+    "id": "C17",
+    "base": "R_student_view",
+    "path": "text",
+    "value": "系统自行填写的另一个问题",
+    "reason": "改写已放行的首问"
+  },
+  {
+    "id": "C18",
+    "base": "R_probe_result",
+    "path": "issue_id",
+    "value": "issue-other",
+    "reason": "换成另一疑点"
+  },
+  {
+    "id": "C19",
+    "base": "B_scope",
+    "path": "mode",
+    "value": "classroom",
+    "reason": "把模拟卷改成课堂材料"
+  },
+  {
+    "id": "C20",
+    "base": "R_probe_result",
+    "path": "review_id",
+    "value": "r-start",
+    "reason": "拿首次决定批准后续短题"
+  },
+  {
+    "id": "S29",
+    "base": "P_evidence",
+    "path": "anchor_ref",
+    "value": null,
+    "reason": "非空图示作答缺原图位置"
+  },
+  {
+    "id": "S30",
+    "base": "M_evidence",
+    "path": "anchor_ref",
+    "value": "student-graph-node-3",
+    "reason": "空答夹带图示依据"
+  }
+]

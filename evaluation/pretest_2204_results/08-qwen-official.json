@@ -1,0 +1,26 @@
+{
+  "case": 8,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "1caaae10ece701c8840cc557b9afc4dab5290164f5a1dfe4def5f503228e4f2f",
+  "started": "2026-12-19T10:59:14.745+08:00",
+  "timeout": 45,
+  "order": 15,
+  "status": "done",
+  "answer": "2｜部分正确｜有误｜独立｜公告栏一定有，校报一定没有｜公告栏判断对；校报\"一部分\"不排除小林，应为无法确定\n建议｜2｜聚焦校报名单：学生把\"只列一部分\"等同于\"不含小林\"，需区分\"部分\"是否包含特定个体｜校报只登了一部分获奖者，这一部分里可能有小林吗？",
+  "metrics": {
+    "input": 328,
+    "cached": 0,
+    "output": 84,
+    "total": 412,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 2948,
+  "end": "2026-12-19T10:59:17.695+08:00"
+}

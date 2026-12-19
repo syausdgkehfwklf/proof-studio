@@ -1,0 +1,26 @@
+{
+  "case": 14,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": false,
+    "max_completion_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "a4ec14e50f7acf27ac64d10a888a7517d76693adf5c0d42043a2c0ae2a67d6d0",
+  "started": "2026-12-19T10:59:40.370+08:00",
+  "timeout": 45,
+  "order": 27,
+  "status": "done",
+  "answer": "5｜部分正确｜有误｜独立｜11×2×3×4=11×25｜结论对，但擅自设数且算错积\n建议｜5｜从\"其余三张未知\"出发，讨论任意正整数时积与11的关系｜如果不假设那三张是2、3、4，换成别的数，积还能被11整除吗？为什么？",
+  "metrics": {
+    "input": 324,
+    "cached": 0,
+    "output": 88,
+    "total": 412,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 4554,
+  "end": "2026-12-19T10:59:44.924+08:00"
+}

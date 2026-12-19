@@ -1,0 +1,29 @@
+{
+  "stage": "unseen",
+  "case": 7,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "3d82485a58885bc4563904b3f4e5c94554ba292f24c0c8d2dadd0325191c62f9",
+  "started": "2026-12-19T17:44:48.351+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "3甲｜部分正确｜有误｜独立｜“选 5 和 9”｜5是素因子，9非素且非因子\n建议｜3甲｜用素因子须同时满足素性与整除性的条件辨析活动，依据是学生把9当作素因子｜请分别说明5和9是否满足“是素数”和“整除90”这两个条件。",
+  "metrics": {
+    "input": 754,
+    "cached": 512,
+    "output": 81,
+    "total": 835,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2580,
+  "end": "2026-12-19T17:44:50.933+08:00"
+}

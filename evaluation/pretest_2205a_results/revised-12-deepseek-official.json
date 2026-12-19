@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 12,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "69ce40b0e0e310d837a732765a461994470717fea2fffa92b4c0b4df5f3b59fe",
+  "started": "2026-12-19T17:37:28.236+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜未表态｜未给｜缺答｜空白｜无作答，无法判读结论与理由\n建议｜4｜请学生先尝试举出两个 6 的倍数并计算它们的差，再判断差是否一定是 6 的倍数；依据是本题缺答，需先邀请尝试。｜你能举出两个 6 的倍数，并算出它们的差吗？",
+  "metrics": {
+    "input": 764,
+    "cached": 512,
+    "output": 83,
+    "total": 847,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2839,
+  "end": "2026-12-19T17:37:32.167+08:00"
+}

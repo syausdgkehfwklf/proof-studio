@@ -1,0 +1,29 @@
+{
+  "stage": "unseen",
+  "case": 12,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "dd0d29cd52027d861c27e5aaaca8c925ddccedb72d96eed659bf002aec64a34e",
+  "started": "2026-12-19T17:45:10.015+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "1乙｜正确｜有误｜独立｜“9 的倍数全是奇数”｜结论正确，理由错误：9的倍数可为偶数\n建议｜1乙｜用9的倍数奇偶分组辨析，如9与18相加，检验“全是奇数”的说法｜9的倍数中，你能找出一个偶数吗？",
+  "metrics": {
+    "input": 749,
+    "cached": 512,
+    "output": 69,
+    "total": 818,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2343,
+  "end": "2026-12-19T17:45:14.076+08:00"
+}

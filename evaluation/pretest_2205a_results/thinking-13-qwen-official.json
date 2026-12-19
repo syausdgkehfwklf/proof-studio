@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 13,
+  "profile": "qwen-official",
+  "model": "qwen4-max",
+  "options": {
+    "enable_thinking": true,
+    "thinking_budget": 3072,
+    "max_completion_tokens": 4096,
+    "temperature": 0.2
+  },
+  "digest": "7aa428fe36a451cf8d63520204e94462d65d7e0d04703d94a180b2265adc7761",
+  "started": "2026-12-19T11:28:19.746+08:00",
+  "reserve_micro": 163840,
+  "timeout": 85,
+  "status": "done",
+  "answer": "4｜正确｜充分｜受助｜m − n 也是整数｜以整数一般表示并说明差为整数，覆盖所有情形；受助故独立性未明\n建议｜4｜请学生自述 m、n 的来源及为何为整数，核实受助下能否独立完成一般化说明｜你式子里的 m 和 n 是从哪里来的，它们分别代表什么？",
+  "metrics": {
+    "input": 335,
+    "cached": 256,
+    "output": 537,
+    "reasoning": 452,
+    "total": 872,
+    "returned_model": "qwen4-max",
+    "finish": "stop"
+  },
+  "ms": 7961,
+  "end": "2026-12-19T11:28:27.708+08:00"
+}

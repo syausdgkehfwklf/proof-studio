@@ -1,0 +1,29 @@
+{
+  "stage": "thinking",
+  "case": 11,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 4096
+  },
+  "digest": "8ac83fc4eca3538d48f3713600cdf87f389ac9e9672798adccbe15ee90589eb6",
+  "started": "2026-12-19T11:28:08.678+08:00",
+  "reserve_micro": 40960,
+  "timeout": 85,
+  "status": "done",
+  "answer": "4｜正确｜部分成立｜独立｜一定。30 − 12｜结论正确；仅验证一个特例，未说明对任意倍数成立。\n建议｜4｜聚焦理由补足：引导用字母表示任意两个6的倍数，说明差的倍数关系｜你能用字母表示任意两个6的倍数，并改写它们的差吗？",
+  "metrics": {
+    "input": 322,
+    "cached": 0,
+    "output": 1057,
+    "reasoning": 984,
+    "total": 1379,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 5479,
+  "end": "2026-12-19T11:28:14.157+08:00"
+}

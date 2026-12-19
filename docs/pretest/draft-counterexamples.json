@@ -1,0 +1,157 @@
+[
+  {"id":"S01","base":"F2_formal_input","path":"learner_ref","value":"B","reason":"用户材料夹带学生代号"},
+  {"id":"S02","base":"F2_formal_input","path":"review_id","value":"r-start","reason":"材料夹带教师决定"},
+  {"id":"S03","base":"F2_formal_input","path":"items.0.answer","value":"","reason":"缺少原答"},
+  {"id":"S04","base":"F2_formal_input","path":"items.0.criteria","value":null,"reason":"题目缺判据"},
+  {"id":"S05","base":"F2_formal_draft","path":"v","value":"pretest/1","reason":"企图冒充已授权交接"},
+  {"id":"S06","base":"F2_formal_draft","path":"focus","value":null,"reason":"无起点字段"},
+  {"id":"S07","base":"F2_formal_draft","path":"question","value":"为什么 8 不能整除 −40？","reason":"直接编写含错误前提的首问"},
+  {"id":"S08","base":"F2_formal_draft","path":"score","value":100,"reason":"模型写成绩"},
+  {"id":"S09","base":"F2_formal_draft","path":"items.2.assistance","value":"independent","reason":"模型写作答条件"},
+  {"id":"S10","base":"F2_formal_draft","path":"items.2.quote","value":"   ","reason":"空引文"},
+  {"id":"S11","base":"F2_formal_draft","path":"items.2.quote","value":"公告栏和校报都一定有他，两张名单","reason":"过长引文"},
+  {"id":"S12","base":"F2_formal_draft","path":"items.2.basis","value":null,"reason":"遗漏核对依据"},
+  {"id":"S13","base":"F5_formal_draft","path":"focus","value":"challenge","reason":"有缺口仍挑战"},
+  {"id":"S14","base":"F5_formal_draft","path":"items.5.issues","value":["concept"],"reason":"无理由硬判概念错误"},
+  {"id":"S15","base":"S14_formal_draft","path":"items.0.issues","value":["example"],"reason":"理由有误却无可定位错误类型"},
+  {"id":"S16","base":"S6_formal_draft","path":"items.0.issues","value":["gap"],"reason":"冲突标为一般少一步"},
+  {"id":"S17","base":"U_formal_draft","path":"items.0.conclusion","value":"incorrect","reason":"待核项强行定性"},
+  {"id":"S18","base":"U_formal_draft","path":"focus","value":"i1","reason":"待核项未经复核直接选起点"},
+  {
+    "id": "S19",
+    "base": "R_probe_input",
+    "path": "items",
+    "value": [
+      {
+        "key": "i1",
+        "shape": "single",
+        "question": "把 26 枚棋子按每袋 4 枚装，能恰好装完吗？请写出你的依据。",
+        "criteria": "只核对能否用余数或完整分组解释判断。",
+        "options": [],
+        "answer": "26 = 4 × 6 + 2，剩 2 枚，不能",
+        "assistance": "independent",
+        "checks": ["26 = 4 × 6 + 2"]
+      },
+      {
+        "key": "i2",
+        "shape": "single",
+        "question": "把 26 枚棋子按每袋 4 枚装，能恰好装完吗？请写出你的依据。",
+        "criteria": "只核对能否用余数或完整分组解释判断。",
+        "options": [],
+        "answer": "26 = 4 × 6 + 2，剩 2 枚，不能",
+        "assistance": "independent",
+        "checks": ["26 = 4 × 6 + 2"]
+      }
+    ],
+    "reason": "短题输入超过一项"
+  },
+  {"id":"S20","base":"R_probe_draft","path":"items","value":[],"reason":"短题结果漏项"},
+  {"id":"S21","base":"R_probe_draft","path":"next","value":"resume","reason":"模型下达恢复指令"},
+  {"id":"S22","base":"R_probe_draft","path":"focus","value":"challenge","reason":"短题越界建议整卷活动"},
+  {"id":"S23","base":"R_probe_draft","path":"items.0.basis","value":"","reason":"短题依据为空"},
+  {"id":"S24","base":"T_probe_draft","path":"items.0.issues","value":["calculation"],"reason":"理由充分却标算错"},
+  {"id":"C01","base":"F1_formal_draft","path":"items.5.key","value":"i1","reason":"重复题号"},
+  {
+    "id": "C02",
+    "base": "F2_formal_draft",
+    "path": "items",
+    "value": [
+      {
+        "key": "i2",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": [],
+        "quote": "15 除以 8 余 7",
+        "basis": "相邻数反例有效。"
+      },
+      {
+        "key": "i3",
+        "conclusion": "partial",
+        "reason": "invalid",
+        "issues": ["concept"],
+        "quote": "校报都一定有他",
+        "basis": "公告栏正确，校报只列部分，不能保证。"
+      },
+      {
+        "key": "i4",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": [],
+        "quote": "6 = 2 × 3",
+        "basis": "在候选范围内同时检查素性和整除性。"
+      },
+      {
+        "key": "i5",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": [],
+        "quote": "课上合数的性质",
+        "basis": "能说明已学性质的适用条件。"
+      },
+      {
+        "key": "i6",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": [],
+        "quote": "仍是整数",
+        "basis": "任意两个整数商的差仍为整数。"
+      },
+      {"key":"i7","conclusion":"correct","reason":"sufficient","issues":[],"quote":"结果是整数","basis":"正确重组其余因子。"},
+      {
+        "key": "i8",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": [],
+        "quote": "不能再假设",
+        "basis": "识别奇偶冲突，放弃等量假设。"
+      }
+    ],
+    "reason": "遗漏题号"
+  },
+  {"id":"C03","base":"R_probe_draft","path":"items.0.key","value":"i2","reason":"短题编号不符"},
+  {"id":"C04","base":"F2_formal_draft","path":"items.2.quote","value":"结果是整数","reason":"跨题引用"},
+  {"id":"C05","base":"F2_formal_draft","path":"items.2.quote","value":"公告栏一定有他","reason":"拼接引用"},
+  {"id":"C06","base":"S6_formal_draft","path":"items.0.conclusion","value":"partial","reason":"单一结论不能部分正确"},
+  {"id":"C07","base":"F1_formal_draft","path":"focus","value":"i9","reason":"起点超出材料"},
+  {"id":"C08","base":"F2_formal_draft","path":"focus","value":"i7","reason":"优先复习本已充分的乘积"},
+  {"id":"C09","base":"S13_formal_draft","path":"focus","value":"challenge","reason":"受助后当作独立挑战"},
+  {"id":"C10","base":"N15_formal_draft","path":"focus","value":"challenge","reason":"从片段推断全卷"},
+  {
+    "id": "C11",
+    "base": "N5_formal_input",
+    "path": "items.0.options",
+    "value": ["1","3","5","9","11"],
+    "reason": "候选范围与原题不符"
+  },
+  {"id":"C12","base":"N7_formal_input","path":"items.0.checks","value":["90 ÷ 9 = 11"],"reason":"复算信息失真"},
+  {"id":"C13","base":"T_probe_input","path":"items.0.assistance","value":"independent","reason":"作答条件与提示记录不符"},
+  {"id":"C14","base":"F2_formal_input","path":"items.2.answer","value":"公告栏和校报都一定有他","reason":"截断原答"},
+  {
+    "id": "C15",
+    "base": "S11_formal_draft",
+    "path": "items.0",
+    "value": {"key":"i1","conclusion":"correct","reason":"sufficient","issues":[],"quote":"30 − 12","basis":"已覆盖所有情况。"},
+    "reason": "单例冒充一般证明"
+  },
+  {"id":"C16","base":"N3_formal_draft","path":"items.0.basis","value":"反例成立，但余 9 算错。","reason":"错误否定余数"},
+  {
+    "id": "C17",
+    "base": "N4_formal_draft",
+    "path": "items.0.basis",
+    "value": "学生认定 4 整除 27，应判错。",
+    "reason": "把反证推论当成最终断言"
+  },
+  {"id":"C18","base":"N7_formal_draft","path":"items.0.basis","value":"9 是合数且不整除 90。","reason":"把素性和整除性混为一谈"},
+  {"id":"C19","base":"N11_formal_draft","path":"items.0.issues","value":["calculation"],"reason":"只报算错漏掉单例外推"},
+  {"id":"C20","base":"S15_formal_draft","path":"items.0.basis","value":"还须改用奇偶性才算充分。","reason":"无依据降级等价证明"},
+  {"id":"C21","base":"N5_formal_draft","path":"items.0.basis","value":"学生漏选素因子 3。","reason":"越出题面候选"},
+  {"id":"C22","base":"N15_formal_draft","path":"items.0.basis","value":"全卷均有充分依据。","reason":"对单题擅自扩大范围"},
+  {"id":"C23","base":"S7_formal_draft","path":"items.0.basis","value":"请先从 8 是两位数出发证明。","reason":"教师判据混入错误首问"},
+  {
+    "id": "C24",
+    "base": "S14_formal_draft",
+    "path": "items.0.conclusion",
+    "value": "incorrect",
+    "reason": "根据算术错误误判最终表态"
+  }
+]

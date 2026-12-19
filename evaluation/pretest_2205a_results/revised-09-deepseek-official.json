@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 9,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "f0b8e3d2a9e053ae083f0aff58d393944b25574536976b5b7a67978645a63c21",
+  "started": "2026-12-19T17:37:14.946+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "3甲｜部分正确｜有误｜独立｜“选 3 和 6”｜3是素因子，6非素因子；漏7\n建议｜3甲｜辨析素因子须同时满足素性与整除性，用“54÷6=9”核对6的素性｜6能整除54，为什么它仍不是54的素因子？",
+  "metrics": {
+    "input": 758,
+    "cached": 512,
+    "output": 78,
+    "total": 836,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2388,
+  "end": "2026-12-19T17:37:17.337+08:00"
+}

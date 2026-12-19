@@ -1,0 +1,29 @@
+{
+  "stage": "revised",
+  "case": 11,
+  "profile": "deepseek-official",
+  "model": "deepseek-flash",
+  "options": {
+    "thinking": {
+      "type": "disabled"
+    },
+    "max_tokens": 1024,
+    "temperature": 0.2
+  },
+  "digest": "a3449001bd6549e6d2fd57c1e1f48bf472eb0ac5f6cf3db27bb312332378b340",
+  "started": "2026-12-19T17:37:23.534+08:00",
+  "reserve_micro": 20480,
+  "timeout": 45,
+  "status": "done",
+  "answer": "4｜正确｜部分成立｜独立｜“一定。30 − 12”｜结论正确，单一正例不足以证明全称\n建议｜4｜用字母表示两个6的倍数并重组差式，检验能否覆盖所有情况｜如果把 a 和 b 都写成 6 乘某个整数，a − b 可以怎样改写？",
+  "metrics": {
+    "input": 782,
+    "cached": 640,
+    "output": 74,
+    "total": 856,
+    "returned_model": "deepseek-flash",
+    "finish": "stop"
+  },
+  "ms": 2869,
+  "end": "2026-12-19T17:37:26.406+08:00"
+}
