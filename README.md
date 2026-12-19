@@ -67,5 +67,5 @@ prepare.py 从固定来源获取模型、分词器和 pgserver 的独立 Postgre
 - [共享课程知识库设计](COURSE_KNOWLEDGE_BASE.md) · [素数证明溯源、导学提示与验收用例](docs/COURSE_KB_WALKTHROUGH.md)
 - [数学证明模型实测 · 交互报告](docs/数学证明模型实测.html) · [核验依据与复现步骤](MATH_MODEL_EVALUATION.md)
 - [官方模型配置](docs/official-models.png) · [工作台截图](docs/overview.png) · [课程检索](docs/library.png) · [任务回传](docs/trace.png)
-- [进度与下一步](PROGRESS.md) · [总计划](PROJECT_PLAN.md) · [授权规则](AGENTS.md)
+- [进度与下一步](PROGRESS.md) · [总计划](PROJECT_PLAN.md) · [前测、可视化与导学搭建计划](docs/后续搭建计划.md) · [授权规则](AGENTS.md)
 - [系统架构](ARCHITECTURE.md) · [智能体名录](AGENT_REGISTRY.md) · [通信协议](AGENT_PROTOCOL.md) · [验收记录](TEST_REPORT.md)
