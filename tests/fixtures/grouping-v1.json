@@ -1,0 +1,992 @@
+{
+  "tool": "grouping",
+  "edition": 1,
+  "index": 1,
+  "items": [
+    {
+      "params": [
+        30,
+        12,
+        6
+      ],
+      "initialView": "graphic",
+      "events": [
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-1",
+            "event_id": "local-1-e1",
+            "kind": "act",
+            "expected_revision": 0,
+            "op": {
+              "type": "predict",
+              "text": "能整除"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-1",
+            "event_id": "local-1-e1",
+            "kind": "evidence",
+            "attempt_id": "local-1-try1",
+            "before": 0,
+            "after": 1,
+            "round": "practice",
+            "assistance": {
+              "condition": "unknown",
+              "help_refs": []
+            },
+            "work_ref": "work-local-1-e1",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        }
+      ],
+      "moves": [
+        [
+          "a",
+          true
+        ]
+      ],
+      "frame": {
+        "v": "visual/1",
+        "kind": "scene",
+        "tool": "grouping",
+        "scene_id": "local-1",
+        "revision": 1,
+        "phase": "operate",
+        "layout": "graphic",
+        "preset": "difference-6",
+        "edition": "chapter1-demo-v1",
+        "attempt_id": "local-1-try1",
+        "round": "practice",
+        "event_ref": "local-1-e1",
+        "state": {
+          "rows": [],
+          "removed": 0,
+          "difference": null
+        }
+      },
+      "help": [],
+      "ui": {
+        "draft": "",
+        "fields": [
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          }
+        ],
+        "shown": false
+      }
+    },
+    {
+      "params": [
+        12,
+        9,
+        3
+      ],
+      "initialView": "graphic",
+      "events": [
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e1",
+            "kind": "act",
+            "expected_revision": 0,
+            "op": {
+              "type": "predict",
+              "text": "还不确定"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e1",
+            "kind": "evidence",
+            "attempt_id": "local-2-try1",
+            "before": 0,
+            "after": 1,
+            "round": "practice",
+            "assistance": {
+              "condition": "unknown",
+              "help_refs": []
+            },
+            "work_ref": "work-local-2-e1",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e2",
+            "kind": "act",
+            "expected_revision": 1,
+            "op": {
+              "type": "ask-hint"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e2",
+            "kind": "evidence",
+            "attempt_id": "local-2-try1",
+            "before": 1,
+            "after": 2,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-2-e2",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e3",
+            "kind": "act",
+            "expected_revision": 2,
+            "op": {
+              "type": "reset"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e3",
+            "kind": "evidence",
+            "attempt_id": "local-2-try1",
+            "before": 2,
+            "after": 3,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-2-e3",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e4",
+            "kind": "act",
+            "expected_revision": 3,
+            "op": {
+              "type": "predict",
+              "text": "能整除"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e4",
+            "kind": "evidence",
+            "attempt_id": "local-2-try2",
+            "before": 3,
+            "after": 4,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-2-e4",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e5",
+            "kind": "act",
+            "expected_revision": 4,
+            "op": {
+              "type": "arrange",
+              "row": "a",
+              "groups": 4,
+              "loose": 0
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e5",
+            "kind": "evidence",
+            "attempt_id": "local-2-try2",
+            "before": 4,
+            "after": 5,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-2-e5",
+            "check": {
+              "type": "division",
+              "row": "a",
+              "value": 12,
+              "divisor": 3,
+              "quotient": 4,
+              "remainder": 0,
+              "status": "matched"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": [
+            [
+              "a",
+              true
+            ],
+            [
+              "a",
+              true
+            ],
+            [
+              "a",
+              true
+            ],
+            [
+              "a",
+              true
+            ]
+          ],
+          "extra": {
+            "fields": [
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              }
+            ]
+          }
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e6",
+            "kind": "act",
+            "expected_revision": 5,
+            "op": {
+              "type": "arrange",
+              "row": "b",
+              "groups": 3,
+              "loose": 0
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e6",
+            "kind": "evidence",
+            "attempt_id": "local-2-try2",
+            "before": 5,
+            "after": 6,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-2-e6",
+            "check": {
+              "type": "division",
+              "row": "b",
+              "value": 9,
+              "divisor": 3,
+              "quotient": 3,
+              "remainder": 0,
+              "status": "matched"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": [
+            [
+              "b",
+              true
+            ],
+            [
+              "b",
+              true
+            ],
+            [
+              "b",
+              true
+            ]
+          ],
+          "extra": {
+            "fields": [
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              }
+            ]
+          }
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e7",
+            "kind": "act",
+            "expected_revision": 6,
+            "op": {
+              "type": "remove",
+              "count": 3
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-2",
+            "event_id": "local-2-e7",
+            "kind": "evidence",
+            "attempt_id": "local-2-try2",
+            "before": 6,
+            "after": 7,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-2-e7",
+            "check": {
+              "type": "division",
+              "row": "difference",
+              "value": 3,
+              "divisor": 3,
+              "quotient": 1,
+              "remainder": 0,
+              "status": "matched"
+            },
+            "feedback": "explain"
+          },
+          "gestures": [],
+          "extra": {}
+        }
+      ],
+      "moves": [],
+      "frame": {
+        "v": "visual/1",
+        "kind": "scene",
+        "tool": "grouping",
+        "scene_id": "local-2",
+        "revision": 7,
+        "phase": "explain",
+        "layout": "graphic",
+        "preset": "difference-3",
+        "edition": "chapter1-demo-v1",
+        "attempt_id": "local-2-try2",
+        "round": "practice",
+        "event_ref": "local-2-e7",
+        "state": {
+          "rows": [
+            {
+              "row": "a",
+              "groups": 4,
+              "loose": 0
+            },
+            {
+              "row": "b",
+              "groups": 3,
+              "loose": 0
+            },
+            {
+              "row": "difference",
+              "groups": 1,
+              "loose": 0
+            }
+          ],
+          "removed": 3,
+          "difference": 3
+        }
+      },
+      "help": [
+        "hint-arrange-0-1"
+      ],
+      "ui": {
+        "draft": "还剩一组，因为 4−3=1。草稿",
+        "fields": [
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          }
+        ],
+        "shown": false
+      }
+    },
+    {
+      "params": [
+        26,
+        null,
+        4
+      ],
+      "initialView": "graphic",
+      "events": [
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e1",
+            "kind": "act",
+            "expected_revision": 0,
+            "op": {
+              "type": "predict",
+              "text": "不能整除"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e1",
+            "kind": "evidence",
+            "attempt_id": "local-3-try1",
+            "before": 0,
+            "after": 1,
+            "round": "practice",
+            "assistance": {
+              "condition": "unknown",
+              "help_refs": []
+            },
+            "work_ref": "work-local-3-e1",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e2",
+            "kind": "act",
+            "expected_revision": 1,
+            "op": {
+              "type": "set-view",
+              "layout": "text"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e2",
+            "kind": "evidence",
+            "attempt_id": "local-3-try1",
+            "before": 1,
+            "after": 2,
+            "round": "practice",
+            "assistance": {
+              "condition": "unknown",
+              "help_refs": []
+            },
+            "work_ref": "work-local-3-e2",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e3",
+            "kind": "act",
+            "expected_revision": 2,
+            "op": {
+              "type": "arrange",
+              "row": "a",
+              "groups": 5,
+              "loose": 6
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e3",
+            "kind": "evidence",
+            "attempt_id": "local-3-try1",
+            "before": 2,
+            "after": 3,
+            "round": "practice",
+            "assistance": {
+              "condition": "unknown",
+              "help_refs": []
+            },
+            "work_ref": "work-local-3-e3",
+            "check": {
+              "type": "division",
+              "row": "a",
+              "value": 26,
+              "divisor": 4,
+              "quotient": 6,
+              "remainder": 2,
+              "status": "mismatch"
+            },
+            "feedback": "retry"
+          },
+          "gestures": [],
+          "extra": {
+            "fields": [
+              {
+                "groups": "5",
+                "loose": "6",
+                "typed": true
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              }
+            ]
+          }
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e4",
+            "kind": "act",
+            "expected_revision": 3,
+            "op": {
+              "type": "ask-hint"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e4",
+            "kind": "evidence",
+            "attempt_id": "local-3-try1",
+            "before": 3,
+            "after": 4,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-3-e4",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e5",
+            "kind": "act",
+            "expected_revision": 4,
+            "op": {
+              "type": "arrange",
+              "row": "a",
+              "groups": 6,
+              "loose": 2
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e5",
+            "kind": "evidence",
+            "attempt_id": "local-3-try1",
+            "before": 4,
+            "after": 5,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-3-e5",
+            "check": {
+              "type": "division",
+              "row": "a",
+              "value": 26,
+              "divisor": 4,
+              "quotient": 6,
+              "remainder": 2,
+              "status": "matched"
+            },
+            "feedback": "explain"
+          },
+          "gestures": [],
+          "extra": {
+            "fields": [
+              {
+                "groups": "6",
+                "loose": "2",
+                "typed": true
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              },
+              {
+                "groups": "",
+                "loose": "",
+                "typed": false
+              }
+            ]
+          }
+        },
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e6",
+            "kind": "act",
+            "expected_revision": 5,
+            "op": {
+              "type": "explain",
+              "text": "26=4×6+2，余下两枚不够一组。"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-3",
+            "event_id": "local-3-e6",
+            "kind": "evidence",
+            "attempt_id": "local-3-try1",
+            "before": 5,
+            "after": 6,
+            "round": "practice",
+            "assistance": {
+              "condition": "helped",
+              "help_refs": [
+                "hint-arrange-0-1"
+              ]
+            },
+            "work_ref": "work-local-3-e6",
+            "check": {
+              "type": "reasoning",
+              "status": "pending"
+            },
+            "feedback": "await-review"
+          },
+          "gestures": []
+        }
+      ],
+      "moves": [],
+      "frame": {
+        "v": "visual/1",
+        "kind": "scene",
+        "tool": "grouping",
+        "scene_id": "local-3",
+        "revision": 6,
+        "phase": "review",
+        "layout": "text",
+        "preset": "remainder-4",
+        "edition": "chapter1-demo-v1",
+        "attempt_id": "local-3-try1",
+        "round": "practice",
+        "event_ref": "local-3-e6",
+        "state": {
+          "rows": [
+            {
+              "row": "a",
+              "groups": 6,
+              "loose": 2
+            }
+          ],
+          "removed": 0,
+          "difference": null
+        }
+      },
+      "help": [
+        "hint-arrange-0-1"
+      ],
+      "ui": {
+        "draft": "26=4×6+2，余下两枚不够一组。",
+        "fields": [
+          {
+            "groups": "6",
+            "loose": "2",
+            "typed": true
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          }
+        ],
+        "shown": false
+      }
+    },
+    {
+      "params": [
+        12,
+        30,
+        6
+      ],
+      "initialView": "text",
+      "events": [
+        {
+          "act": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-4",
+            "event_id": "local-4-e1",
+            "kind": "act",
+            "expected_revision": 0,
+            "op": {
+              "type": "predict",
+              "text": "能整除"
+            }
+          },
+          "evidence": {
+            "v": "visual/1",
+            "tool": "grouping",
+            "scene_id": "local-4",
+            "event_id": "local-4-e1",
+            "kind": "evidence",
+            "attempt_id": "local-4-try1",
+            "before": 0,
+            "after": 1,
+            "round": "practice",
+            "assistance": {
+              "condition": "unknown",
+              "help_refs": []
+            },
+            "work_ref": "work-local-4-e1",
+            "check": {
+              "type": "record",
+              "status": "recorded"
+            },
+            "feedback": "recorded"
+          },
+          "gestures": []
+        }
+      ],
+      "moves": [],
+      "frame": {
+        "v": "visual/1",
+        "kind": "scene",
+        "tool": "grouping",
+        "scene_id": "local-4",
+        "revision": 1,
+        "phase": "operate",
+        "layout": "text",
+        "preset": "local-grouping",
+        "edition": "chapter1-demo-v1",
+        "attempt_id": "local-4-try1",
+        "round": "practice",
+        "event_ref": "local-4-e1",
+        "state": {
+          "rows": [],
+          "removed": 0,
+          "difference": null
+        }
+      },
+      "help": [],
+      "ui": {
+        "draft": "",
+        "fields": [
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          }
+        ],
+        "shown": false
+      }
+    },
+    {
+      "params": [
+        12,
+        9,
+        3
+      ],
+      "initialView": "text",
+      "events": [],
+      "moves": [],
+      "frame": {
+        "v": "visual/1",
+        "kind": "scene",
+        "tool": "grouping",
+        "scene_id": "local-5",
+        "revision": 0,
+        "phase": "predict",
+        "layout": "text",
+        "preset": "difference-3",
+        "edition": "chapter1-demo-v1",
+        "attempt_id": "local-5-try1",
+        "round": "practice",
+        "event_ref": null,
+        "state": {
+          "rows": [],
+          "removed": 0,
+          "difference": null
+        }
+      },
+      "help": [],
+      "ui": {
+        "draft": "",
+        "fields": [
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          },
+          {
+            "groups": "",
+            "loose": "",
+            "typed": false
+          }
+        ],
+        "shown": false
+      }
+    }
+  ]
+}

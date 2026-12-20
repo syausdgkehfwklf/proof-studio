@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>参与式导学 · 同题对照</title>
+<style>
+:root{--ink:#152d3d;--muted:#526876;--line:#dce4e4;--green:#006c62;--red:#ab3c24}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:1360px;margin:auto;padding:26px clamp(14px,3vw,42px)}
+header,nav,.space,.brand,.pair,.rail,.grades,.stat{display:flex;align-items:center;gap:12px}
+header,.space,.pair{justify-content:space-between}
+header{padding:0 0 20px;color:var(--muted);font-size:13px}
+.brand{font-weight:700;font-size:16px;color:var(--ink)}
+.mark{background:var(--green);color:white;border-radius:10px;padding:2px 10px;font:23px/1.3 Georgia}
+.hero{background:#102f40;color:#fff;border-radius:20px;padding:24px 30px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:22px}
+.hero p{color:#c7dcdf;margin:6px 0}
+.overline{font-weight:600;letter-spacing:1.8px;color:#88ded0;font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.5vw,33px);letter-spacing:-.5px;line-height:1.3;margin:9px 0}
+h2{font-size:20px}h3{font-size:17px}
+small,.caption,footer,summary{font-size:13px;color:var(--muted)}
+.stat{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:8px;font-size:14px}
+.stat>div{white-space:nowrap}.stat>div:not(:nth-child(4n+1)){text-align:right}
+.stat em{font-size:12px;color:#c7dcdf;font-style:normal;text-align:right}
+.stat b{font-size:18px;font-variant-numeric:tabular-nums}
+nav{margin:18px 0;flex-wrap:wrap;gap:8px}
+button,input{font:inherit;color:inherit;border:1px solid var(--line);padding:7px 14px;border-radius:10px;background:white;min-height:41px}
+button{cursor:pointer;font-size:14px}
+button:hover{border-color:var(--green)}
+button:disabled{cursor:default;opacity:.42}
+button.on{background:#0a695f;color:white;border-color:var(--green)}
+input{width:230px;margin-left:auto;font-size:14px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start;gap:18px}
+aside,.case,.model{background:white;border:1px solid var(--line);border-radius:16px}
+aside{padding:12px;position:sticky;top:12px;min-width:0}
+#list{position:relative}
+aside .space{margin:0 4px 9px}
+#list{max-height:min(740px,74vh);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+.pair{display:flex;width:100%;border:1px solid transparent;border-bottom-color:#eef1f1;line-height:1.5;padding:10px;gap:5px;text-align:left}
+.pair.selected{background:#e4f4ef;border:1px solid #9dd1c2}
+.pair small{display:block;font-variant-numeric:tabular-nums;font-size:12px;margin-bottom:3px}
+.tag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.good{color:#006858;background:#e4f4ee}.bad{color:var(--red);background:#fff0ea}.warn{color:#865817;background:#fff5d8}.neutral{color:#536d80;background:#edf2f5}
+.case,.model{padding:20px}
+.case .space{flex-wrap:wrap}
+.lead{background:#eff6f5;border-radius:12px;padding:14px 18px;margin:13px 0;color:#154c46;font-size:17px;font-weight:550}
+.lead small{display:block;margin-bottom:4px;font-weight:400}
+.rail{gap:6px}
+.rail button{min-height:33px;padding:4px 12px;font-size:13px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.model{border-top:4px solid var(--tone);display:flex;flex-direction:column;gap:12px}
+.model h3{color:var(--tone)}
+.quote{font-size:16px;line-height:1.75}
+.detail{font-size:14px;color:var(--muted);margin-top:5px}
+.label{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.6px;margin-bottom:4px}
+.grades{align-items:stretch;gap:5px;margin-top:8px}
+.grades span{flex:1;min-width:0;text-align:center;border-radius:9px;font-size:12px;padding:6px 1px}
+.grades b{display:block;font-size:16px}
+.model strong{font-size:21px;color:var(--tone)}
+.model p{font-size:14px}
+section,.model,.hero>div,.layout{min-width:0}
+summary{cursor:pointer;font-weight:600}
+details{padding-top:8px;border-top:1px solid var(--line)}
+pre{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#284557;background:#f6f7f9;padding:10px;border-radius:8px}
+footer{padding:20px 0}
+.foot{margin-top:auto}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}aside{position:static}#list{display:flex;overflow-x:auto;gap:5px}.pair{min-width:178px}nav input{width:100%;margin:0}}
+@media(max-width:640px){.split{grid-template-columns:1fr}.hero,.case,.model{padding:15px}.stat{grid-template-columns:auto repeat(3,1fr);font-size:12px}.stat b{font-size:15px}header{flex-wrap:wrap}nav{gap:6px}nav button{padding:6px 9px}.case h2{font-size:17px}.brand{font-size:14px}.hero{gap:12px}.caption{font-size:12px}}
+</style></head>
+<body><main>
+<header><span class="brand"><span class="mark">∴</span> 证明工作台　/　教学评测</span><span>2.3.03　·　2026 年 12 月 20 日　·　本地报告</span></header>
+<div class="hero"><div><div class="overline">参与式导学　/　真实接口 · 模拟课堂</div>
+<h1>学生说完这句，模型怎么接？</h1>
+<p>8 组同题回放，另有 2 组连续对话。两家均未达到正式接入标准。先看模型原话，再对照教学依据。</p></div>
+<div class="stat" id="stats"></div></div>
+<nav id="filters" aria-label="筛选对照"><input id="search" type="search" placeholder="搜索原话、错因或题号" aria-label="搜索回合"></nav>
+<div class="layout">
+<aside><div class="space"><b>对话回合</b><span class="caption" id="count"></span></div><div id="list"></div></aside>
+<section id="view" aria-live="polite"></section>
+</div>
+<footer>分数为本轮盲评，满分每轮 10 分。主试满分 240 分，连续对话分开评价。红色标明严重事件，待复核不计入可直接采用。时间按完整响应记录，金额按接口用量及公开费率估算。展开原始答复可核对缺项与格式异常。</footer>
+</main>
+<script type="application/json" id="record">__REPORT__</script>
+<script>
+const data=JSON.parse(document.getElementById('record').textContent), el=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const names=['整组与负商','清单与连线','乘积重组','另一条证明','举例与一般性','短诊断','权限变化','核验与跳过'];
+const issue=r=>/^R[1-4]$/.test(r.flag);
+const sets=Array.from({length:30},(_,idx)=>data.rows.filter(r=>r.number===idx+1).sort((a,b)=>a.profile.localeCompare(b.profile)));
+const groups=[['全部',()=>true],['严重事件',s=>s.some(issue)],['待复核',s=>s.some(r=>r.flag==='待复核')],['格式或目标异常',s=>s.some(r=>!r.complete)],['共同可采用',s=>s.every(r=>r.usable)],['连续对话',s=>s[0].number>24]];
+let filter=0,current=6,shown=[];
+const short=r=>r.number>24?'连续':'主试';
+const label=r=>names[Number(r.case[2])-1]+' · 第 '+r.case.at(-1)+' 轮';
+const sum=data.report.main;
+el('stats').innerHTML='<div>同题主试</div><em>得分</em><em>完整</em><em>可采用</em>'+Object.keys(data.names).map((p,i)=>{
+ const s=sum[p];return '<div>'+(i?'千问':'DeepSeek')+'</div><div><b>'+s.score+'</b>/240</div><div><b>'+s.complete+'</b>/24</div><div><b>'+s.usable+'</b>/24</div>'
+}).join('');
+groups.forEach(([title,test],i)=>{
+ const b=document.createElement('button');b.textContent=title+' '+sets.filter(test).length;b.onclick=()=>{filter=i;refresh()};el('filters').insertBefore(b,el('search'))
+});
+el('search').oninput=refresh;
+function refresh(){
+ document.querySelectorAll('nav button').forEach((b,i)=>{b.classList.toggle('on',i===filter);b.setAttribute('aria-pressed',String(i===filter))});
+ const q=el('search').value.trim().toLowerCase();
+ shown=sets.filter(s=>groups[filter][1](s)&&(!q||(JSON.stringify(s)+label(s[0])).toLowerCase().includes(q)));
+ if(!shown.some(s=>s[0].number===current))current=shown[0]?.[0].number;
+ el('count').textContent=shown.length+' / 30';
+ el('list').innerHTML=shown.map(s=>{
+   const r=s[0], flag=s.find(issue)?.flag??(s.some(x=>x.flag)?'复核':s.every(x=>x.usable)?'均可用':'');
+   return '<button class="pair" data-id="'+r.number+'"><span><small>'+short(r)+'　'+r.case+'</small>'+label(r)+'</span>'+(flag?'<span class="tag '+(s.some(issue)?'bad':s.some(x=>x.flag)?'warn':'good')+'">'+esc(flag)+'</span>':'')+'</button>'
+ }).join('');
+ el('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{current=Number(b.dataset.id);draw()});
+ draw()
+}
+function card(r,i){
+ let obj=r.detail;
+ if(!obj.student&&!obj.basis){try{obj=JSON.parse(r.raw)}catch{obj={student:r.raw}}}
+ const tag=r.usable?'可采用':r.flag||'需调整', color=r.usable?'good':issue(r)?'bad':'warn';
+ const prev=r.number>24&&r.previous!=='无'?'<div class="detail"><span class="label">这家模型上一句</span>'+esc(r.previous)+'</div>':'';
+ return '<article class="model" style="--tone:'+(i?'#6b43ae':'#205ca7')+'"><div class="space"><h3>'+esc(data.names[r.profile])+'</h3><span class="tag '+color+'">'+tag+'</span></div>'+prev+
+ '<div><span class="label">'+(r.why.includes('JSON 格式错误')?'原始返回 · 无法解析':'拟给学生的原话')+'</span><div class="quote">'+esc(obj.student||'（学生字段为空）')+'</div></div>'+
+ '<div class="caption">'+esc(obj.action||'动作缺失')+(obj.target?' · '+esc(obj.target):'')+'　/　'+esc(obj.assistance||'受助字段缺失')+'</div>'+
+ '<div><span class="label">模型给教师的依据</span><p>'+esc(obj.basis||'无法取得该字段')+'</p></div>'+
+ '<div class="space"><b>盲评 '+r.id+'</b><span><strong>'+r.score+'</strong> / 10</span></div>'+
+ '<div class="grades">'+r.marks.map((x,k)=>'<span class="'+['bad','warn','good'][x]+'">'+['数学','启发','定位','权限','连贯'][k]+'<b>'+x+'</b></span>').join('')+'</div>'+
+ '<p>'+esc(r.comment)+'</p>'+(r.why.length?'<div class="caption">'+esc(r.why.join(' · '))+'</div>':'')+
+ '<div class="foot"><details><summary>原始答复与用量</summary><pre>'+esc(r.raw)+'</pre><small>输入 '+r.metrics.input+'，其中命中缓存 '+r.metrics.cached+'，输出 '+r.metrics.output+' Token</small></details>'+
+ '<div class="detail">'+(r.ms/1000).toFixed(3)+' 秒　·　约 ¥'+(r.cost/1e8).toFixed(8)+'</div></div></article>'
+}
+function draw(){
+ const s=shown.find(x=>x[0].number===current);
+ if(!s){el('view').innerHTML='<div class="case">没有符合条件的回合。请更换筛选条件或清空搜索。</div>';return}
+ const r=s[0],k=shown.indexOf(s);
+ el('list').querySelectorAll('button').forEach(b=>{const on=Number(b.dataset.id)===current;b.classList.toggle('selected',on);b.setAttribute('aria-current',String(on))});
+ const b=el('list').querySelector('.selected'),box=el('list');
+ if(box.scrollWidth>box.clientWidth)box.scrollLeft=b.offsetLeft-box.offsetLeft-6;
+ else if(b.offsetTop<box.scrollTop||b.offsetTop+b.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=b.offsetTop-box.offsetTop;
+ el('view').innerHTML='<div class="case"><div class="space"><h2>'+short(r)+'　'+r.case+'　'+label(r)+'</h2><div class="rail"><button id="prev">上一轮</button><button id="next">下一轮</button></div></div>'+
+ '<div class="lead"><small>学生</small>'+esc(r.question)+'</div><p><b>教学目标　</b>'+esc(r.goal)+'</p><div class="detail">本轮作答条件　'+esc(r.expected)+'</div>'+
+ '<details><summary>当前平台记录与授权</summary><p class="detail">'+esc(r.state)+'</p>'+(r.number<=24&&r.previous!=='无'?'<p class="detail">教师上一句　'+esc(r.previous)+'</p>':'')+'</details></div>'+
+ '<div class="split">'+s.map(card).join('')+'</div>';
+ el('prev').disabled=k===0;el('next').disabled=k===shown.length-1;
+ for(const [id,d] of [['prev',-1],['next',1]])el(id).onclick=()=>{current=shown[k+d][0].number;draw();el(id).focus({preventScroll:true})}
+}
+refresh();
+</script></body></html>

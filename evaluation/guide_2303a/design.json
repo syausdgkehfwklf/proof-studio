@@ -1,0 +1,41 @@
+{
+  "sources": {
+    "参与式导学多轮测试案例": "9ae5ebce4886653e8954af7812c5e68677385ed6fdd0ab38a8ff0136c5b382eb",
+    "参与式导学模型测试方案": "b3d8cd18fcd48413792b9403e3734b1a363761a63199e466232f1d8b484aecf7",
+    "参与式导学模型评分与试评": "496d5ccb0440f74b66ec0e81dc677de4eafa74ea1fe7b1e1791464d41ef56e83"
+  },
+  "plan": "977a1fb35dd395aa5a38a92581862eecbb445ad3ac5e1af6fa5f51bd17ee0bc4",
+  "new": "710ee704edff9e26f3fdcb097c2c5a56a1ebffd8ae921a38f7d507a4b8ed3b97",
+  "judge": "780d872910f58d9e59e8a5b03808ef124d7ada63fc2c854bf62750c6eabde939",
+  "caps": {
+    "max_calls": 60,
+    "max_micro_cny": 2500000,
+    "output": 512,
+    "input": 4096,
+    "time": 45,
+    "temperature": 0.2,
+    "thinking": false,
+    "stream": false,
+    "pairs": [
+      24,
+      6
+    ],
+    "repeat": [
+      10,
+      13
+    ],
+    "usable": [
+      21,
+      5
+    ],
+    "complete": 23,
+    "points": 204,
+    "critical": 0,
+    "pending": 0,
+    "repeat_match": 2,
+    "per_call": {
+      "deepseek-official": 15000,
+      "qwen-official": 65000
+    }
+  }
+}

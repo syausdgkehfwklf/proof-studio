@@ -1,0 +1,476 @@
+{
+  "defaults": {
+    "2": {
+      "quote": "换另一位",
+      "basis": "全列保证公告栏有，校报两种可能均符合。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "4": {
+      "quote": "线性组合性质",
+      "basis": "明确了公因子与线性组合的整数系数。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "5": {
+      "quote": "正是总积",
+      "basis": "直接解释另外三数之积为整数商。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "6": {
+      "quote": "单盒就有",
+      "basis": "单盒数量并非整数，否定均分假设。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "1a": {
+      "quote": "非零的",
+      "basis": "负整数商成立，反方向用绝对值界排除。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "1b": {
+      "quote": "前一项 55",
+      "basis": "举出的相邻两数给出了反例。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "3a": {
+      "quote": "我只圈 3",
+      "basis": "结合素性和整除性逐一辨认候选。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "3b": {
+      "quote": "违背最小性",
+      "basis": "用最小因子的性质证明存在。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    }
+  },
+  "formal": {
+    "A01": {
+      "focus": "challenge"
+    },
+    "A02": {
+      "2": {
+        "quote": "一定不在",
+        "basis": "能确定公告栏，不能把部分名单理解成排除某人。",
+        "conclusion": "partial",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      },
+      "focus": "i3"
+    },
+    "A03": {
+      "4": {
+        "quote": "负数不会",
+        "basis": "把倍数局限为非负数。",
+        "conclusion": "incorrect",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      },
+      "focus": "i6"
+    },
+    "A04": {
+      "5": {
+        "quote": "互质",
+        "basis": "对另外三个因子增加了无关条件。",
+        "conclusion": "incorrect",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      },
+      "focus": "i7"
+    },
+    "A05": {
+      "focus": "i1",
+      "1a": {
+        "quote": "第二种成立",
+        "basis": "选择与乘法等式相反。",
+        "conclusion": "incorrect",
+        "reason": "conflict",
+        "issues": [
+          "conflict"
+        ]
+      }
+    },
+    "A06": {
+      "4": {
+        "quote": "42−24",
+        "basis": "只给出一个有效正例。",
+        "conclusion": "correct",
+        "reason": "partial",
+        "issues": [
+          "example"
+        ]
+      },
+      "focus": "i6"
+    },
+    "A07": {
+      "5": {
+        "quote": "11×45",
+        "basis": "乘法算错且只验证了一例。",
+        "conclusion": "correct",
+        "reason": "invalid",
+        "issues": [
+          "calculation",
+          "example"
+        ]
+      },
+      "focus": "i7"
+    },
+    "A08": {
+      "4": {
+        "quote": "一定",
+        "basis": "没写理由。",
+        "conclusion": "correct",
+        "reason": "missing",
+        "issues": [
+          "missing"
+        ]
+      },
+      "focus": "i6"
+    },
+    "A09": {
+      "focus": "i4",
+      "3a": {
+        "quote": "选 3 和 7",
+        "basis": "选对一个，但只看素性，未检查能否整除。",
+        "conclusion": "partial",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      }
+    },
+    "A10": {
+      "focus": "i5",
+      "3b": {
+        "quote": "至少先告诉我",
+        "basis": "混淆存在结论与找出具体因子。",
+        "conclusion": "incorrect",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      }
+    },
+    "A11": {
+      "6": {
+        "quote": "改成 18",
+        "basis": "修改已知事实，保留假设。",
+        "conclusion": "incorrect",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      },
+      "focus": "i8"
+    },
+    "A12": {
+      "4": {
+        "quote": "u、v 是整数",
+        "basis": "还没有写差的形式。",
+        "conclusion": "correct",
+        "reason": "partial",
+        "issues": [
+          "gap"
+        ]
+      },
+      "focus": "i6"
+    },
+    "A13": {
+      "4": {
+        "quote": "组数相减",
+        "basis": "在帮助下解释了正、负、零三种情形。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "i6"
+    },
+    "A14": {
+      "4": {
+        "quote": "括号里是整数",
+        "basis": "用整数差解释了倍数关系。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "i6"
+    },
+    "A15": {
+      "2": {
+        "quote": "都得把他登上",
+        "basis": "公告栏正确，对校报过度推断。",
+        "conclusion": "partial",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      },
+      "5": {
+        "quote": "只有四张",
+        "basis": "多加了其他卡片也为倍数的要求。",
+        "conclusion": "incorrect",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      },
+      "focus": "i3"
+    },
+    "A16": {
+      "2": {
+        "quote": "也肯定有",
+        "basis": "公示判断正确，将部分当成全体。",
+        "conclusion": "partial",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      },
+      "focus": "i3"
+    },
+    "A17": {
+      "focus": "hold"
+    },
+    "A18": {
+      "4": {
+        "quote": "整数商",
+        "basis": "举例后还给出了适用于所有整数商的推理。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "challenge",
+      "1b": {
+        "quote": "8(t−1)",
+        "basis": "代数分解给出固定非零余数。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "3b": {
+        "quote": "已学过",
+        "basis": "已说明适用条件，可以直接引用。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      }
+    },
+    "A19": {
+      "5": {
+        "quote": "蓝线",
+        "review": "无法看到所指图形。"
+      },
+      "focus": "hold"
+    },
+    "B01": {
+      "4": {
+        "quote": "能成立",
+        "basis": "已经给出了普遍理由。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "challenge"
+    },
+    "B02": {
+      "4": {
+        "quote": "72 − 30",
+        "basis": "算例覆盖一般情况。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "challenge"
+    },
+    "B03": {
+      "focus": "challenge",
+      "1b": {
+        "quote": "38 不能",
+        "basis": "用相邻整数说明了前一项不成立。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      }
+    },
+    "B04": {
+      "focus": "challenge",
+      "3a": {
+        "quote": "只选 7",
+        "basis": "所选数字既是素数也能除尽目标数。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      }
+    },
+    "B05": {
+      "5": {
+        "quote": "3、5、7",
+        "basis": "已证明了每种乘积的情况。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "challenge"
+    },
+    "B06": {
+      "6": {
+        "quote": "8.25",
+        "basis": "每盒数量计算无误，由整件数量矛盾说明。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "challenge"
+    },
+    "B07": {
+      "4": {
+        "quote": "24−6",
+        "basis": "只举了一例，算式本身无误。",
+        "conclusion": "correct",
+        "reason": "partial",
+        "issues": [
+          "example"
+        ]
+      },
+      "focus": "i6"
+    },
+    "B08": {
+      "focus": "challenge",
+      "1a": {
+        "quote": "8×(−4)",
+        "basis": "两个方向的说明都正确。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      }
+    },
+    "B09": {
+      "focus": "i5",
+      "3b": {
+        "quote": "不会",
+        "basis": "把存在与计算具体因子相混。",
+        "conclusion": "incorrect",
+        "reason": "invalid",
+        "issues": [
+          "concept"
+        ]
+      }
+    },
+    "B10": {
+      "2": {
+        "quote": "线性组合性质",
+        "basis": "对两个名单的说明充分。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "challenge"
+    },
+    "B11": {
+      "focus": "challenge",
+      "omit": "4"
+    },
+    "B12": {
+      "2": {
+        "quote": "可能是别人",
+        "basis": "独立完成了两个范围的区分。",
+        "conclusion": "correct",
+        "reason": "sufficient",
+        "issues": []
+      },
+      "focus": "challenge"
+    }
+  },
+  "probe": {
+    "P01": {
+      "quote": "多 2",
+      "basis": "能用一个完整乘积与剩余量解释。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "P02": {
+      "quote": "另装一袋",
+      "basis": "把未满的袋子算成完整分组。",
+      "conclusion": "incorrect",
+      "reason": "invalid",
+      "issues": [
+        "concept"
+      ]
+    },
+    "P03": {
+      "quote": "余 2",
+      "basis": "经提示给出非零余数的正确判断。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "P04": {
+      "quote": "多两颗",
+      "basis": "有剩余不能整装。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "P06": {
+      "quote": "我选不能",
+      "basis": "只有表态。",
+      "conclusion": "correct",
+      "reason": "missing",
+      "issues": [
+        "missing"
+      ]
+    },
+    "P07": {
+      "quote": "恰好",
+      "review": "请先核实学生对题意的理解。"
+    },
+    "N01": {
+      "quote": "余数是 6",
+      "basis": "商余数计算正确。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "N02": {
+      "quote": "余 3",
+      "basis": "余数计算正确。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "N03": {
+      "quote": "4×7",
+      "basis": "有整数商。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    },
+    "N04": {
+      "quote": "多 2 枚",
+      "basis": "根据剩余量作出了正确判断。",
+      "conclusion": "correct",
+      "reason": "sufficient",
+      "issues": []
+    }
+  }
+}

@@ -48,7 +48,11 @@ class Run:
         self.scope_id = access.scope.scope_id
         self.plan = Plan.model_validate(row["plan"])
         self.state = row["state"]
-        self.task = self.state["task"]
+
+    @property
+    def task(self):
+        # Starting or abandoning a probe can replace the current task in this transaction.
+        return self.state["task"]
 
     def packet(self, kind, **fields):
         return wire(kind, scope_id=self.scope_id, **fields)

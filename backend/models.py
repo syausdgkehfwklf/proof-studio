@@ -224,6 +224,8 @@ def invoke(mid, system, question, task_id=None, *, probe=False, end=None):
         chain.append(
             db.one("SELECT * FROM models WHERE id=%s", (original["fallback"],))
         )
+    if any(m["provider"] == "simulation" for m in chain):
+        raise HTTPException(403, "隔离模拟配置不执行推理")
     if probe and mid in official.PROFILES:
         official.check_profile(original)
     budget = (

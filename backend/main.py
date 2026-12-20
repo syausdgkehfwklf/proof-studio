@@ -25,6 +25,7 @@ from . import course_api, db, library, models, official
 from .collaboration import ID, AgentSpec, Name, Strict, Task, Text, run
 from .materials import api as materials_api
 from .proof import registry as proof_registry
+from .pretest import registry as pretest_registry
 from .proof.contracts import AGENT as PROOF_AGENT
 
 
@@ -213,6 +214,8 @@ def create_model(spec: ModelSpec):
 
 @api.put("/models/{key}")
 def save_model(spec: ModelSpec, key: ID):
+    if key == pretest_registry.STUB or spec.fallback == pretest_registry.STUB:
+        raise HTTPException(403, "前测模拟配置不提供模型服务")
     if key in official.PROFILES:
         raise HTTPException(422, "官方配置的接入平台、服务地址和模型标识不可更改")
     if spec.provider == "compatible":
@@ -264,6 +267,7 @@ def create_agent(spec: AgentSpec):
 
 @api.put("/agents/{key}")
 def save_agent(spec: AgentSpec, key: ID):
+    pretest_registry.guard_update(key, spec)
     if spec.output_mode == "quote" and not spec.kb:
         raise HTTPException(422, "原文摘录模式需要关联课程知识库")
     with db.connect() as conn:

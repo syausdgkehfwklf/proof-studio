@@ -14,6 +14,11 @@ from .course_store import fingerprint
 from .proof import service as proof
 from .proof import store
 from .proof.contracts import Binding, Receipt, Work
+from .pretest import registry as pretest_registry
+from .pretest import exchange as pretest_exchange
+from .pretest import contracts as pt
+from .pretest import PretestService
+from .pretest.repository import uid as pretest_id
 
 
 class Strict(BaseModel):
@@ -80,6 +85,142 @@ def _insert_task(con, task, revision, signature, sender="console", parent=None):
             revision,
         ),
     ).fetchone()
+
+
+def _pretest_job(run, sender, receiver, ref, attempt):
+    """Build the v1 envelope here, never from user text or a caller-selected route."""
+    pt.require(type(attempt) is int and 0 <= attempt <= 9999, "任务尝试编号无效")
+    versions = pretest_registry.authorize(run.db, sender, receiver)
+    # Opaque, stable per message and explicit attempt. No learner or teacher in v1 context.
+    public_id = db.fingerprint(f"pretest/1:{ref.message_id}:{attempt}")
+    task = Task(task_id=public_id, receiver=receiver, task_type="collaborate",
+                input=ref.model_dump_json())
+    signature = fingerprint(["pretest/1", sender, task.model_dump(), run.scope_id, run.actor])
+    row = _insert_task(run.db, task, versions[receiver], signature, sender)
+    if not row:
+        row = run.db.execute("SELECT * FROM tasks WHERE task_id=%s FOR UPDATE", (public_id,)).fetchone()
+        replay(row, signature)
+        pt.require(row["status"] == "done", "任务正在执行或已中止，请核对原任务状态")
+    return row, versions
+
+
+def _pretest_receipt(con, row, ref, response):
+    receipt = pt.Receipt.model_validate(response)
+    pt.require(receipt.message_id == ref.message_id, "交接回执不匹配")
+    if row["status"] == "running":
+        saved = con.execute(
+            """UPDATE tasks SET status='done',result=%s,finished=now(),next_action=%s
+               WHERE task_id=%s AND status='running' RETURNING task_id""",
+            (receipt.model_dump_json(), "review" if receipt.status == "review" else "finish",
+             row["task_id"])).fetchone()
+        pt.require(saved, "协作任务已关闭")
+    # A replay returns today's authorized state. Never resurrect an old approval from tasks.result.
+    return receipt.model_dump()
+
+
+class PretestHub:
+    """Trusted server dispatcher for pretest/1, only in an injected simulation database.
+
+    Like request_proof this path shares v1 task issuance but bypasses generic prompts,
+    context inheritance, model retries and public HTTP task construction.
+    """
+
+    def __init__(self, connect, simulator=None, *, clock=time.monotonic):
+        self.service = PretestService(connect, simulator)
+        self.clock = clock
+
+    def _deadline(self, end):
+        now = self.clock()
+        limit = now + 100
+        end = limit if end is None else min(end, limit)
+        if not now < end:
+            raise HTTPException(504, "前测协作超时，请核对当前进度")
+        return end
+
+    @staticmethod
+    def _guide(access):
+        pt.require(access.role == "guide" and access.actor == pretest_registry.GUIDE,
+                   "未获授权的导学接收端")
+
+    def diagnose(self, access, task_id, *, attempt=0, deadline=None):
+        """Dispatch one confirmed submission. Teacher obtains the draft only via teacher_record."""
+        end = self._deadline(deadline)
+        service = self.service
+        with service.store.locked(access, "teacher") as run:
+            pt.require(run.task["task_id"] == task_id and run.task["submission"], "请核对本轮提交")
+            if not run.task.get("work_ref"):
+                run.task["work_ref"] = pretest_id()
+            ref = pt.Reference(v=pt.VERSION, kind="ref", message_id=run.task["work_ref"])
+            row, versions = _pretest_job(run, "platform", pretest_registry.AGENT, ref, attempt)
+            if row["status"] == "done":
+                pt.require(run.task["source"], "诊断记录不可用")
+                return _pretest_receipt(run.db, row, ref, pt.Receipt.model_validate_json(row["result"]))
+            self._deadline(end)
+
+        def bounded(system, packet):
+            self._deadline(end)
+            reply = service.model(system, packet)
+            self._deadline(end)
+            return reply
+
+        # Release both locks before invoking the local simulator. The service's single
+        # claim and immutable source survive a lost receipt or a dispatcher restart.
+        try:
+            worker = PretestService(service.store.connect, bounded if service.model else None)
+            report = worker.diagnose(access, task_id)
+            with service.store.locked(access, "teacher") as run:
+                active = pretest_registry.authorize(run.db, "platform", pretest_registry.AGENT)
+                pt.require(active == versions and run.task.get("work_ref") == ref.message_id
+                           and report["source_ref"] and report["source_ref"] == run.task["source"],
+                           "任务、角色版本或诊断结果已变更")
+                self._deadline(end)
+                return _pretest_receipt(run.db, row, ref, dict(
+                    v=pt.VERSION, kind="receipt", message_id=ref.message_id, status="review"))
+        except Exception:
+            # No private exception, authorization data or answer is copied to v1 history.
+            with service.store.connect() as con:
+                con.execute("""UPDATE pretest_lab.tasks SET status='failed',finished=now(),
+                               next_action='review',error='未完成交接，请核对原件与授权'
+                               WHERE task_id=%s AND status='running' AND signature=%s""",
+                            (row["task_id"], row["signature"]))
+            raise
+
+    def deliver(self, access, reference, *, attempt=0, deadline=None):
+        """Teacher-confirmed handoff or short result. Commit progress and receipt together."""
+        self._guide(access)
+        end = self._deadline(deadline)
+        ref = pt.Reference.model_validate(reference)
+        with self.service.store.locked(access, "guide") as run:
+            found = run.db.execute(
+                """SELECT category FROM pretest_sim.records WHERE scope_id=%s AND record_id=%s
+                   AND category IN ('handoff','probe_result')""",
+                (run.scope_id, ref.message_id)).fetchone()
+            pt.require(found, "此范围没有该交接")
+            row, _ = _pretest_job(run, pretest_registry.AGENT, pretest_registry.GUIDE, ref, attempt)
+            response = pretest_exchange.receive(run, ref)
+            self._deadline(end)
+            return _pretest_receipt(run.db, row, ref, response)
+
+    def request_probe(self, access, op_id, start, *, attempt=0, deadline=None):
+        """A fresh guide-to-pretest task, never a recursive child of the formal handoff."""
+        self._guide(access)
+        end = self._deadline(deadline)
+        start = pt.ProbeStart.model_validate(start)
+        with self.service.store.locked(access, "guide") as run:
+            issued = run.operate(op_id, "request_probe", start.model_dump(),
+                                 lambda: pretest_exchange.request_probe(run, start))
+            ref = pt.Reference.model_validate(issued)
+            row, _ = _pretest_job(run, pretest_registry.GUIDE, pretest_registry.AGENT, ref, attempt)
+            response = pretest_exchange.receive(run, ref)
+            self._deadline(end)
+            return _pretest_receipt(run.db, row, ref, response)
+
+    def guide(self, access):
+        """The simulated receiver reads the latest private projection, not a v1 task body."""
+        self._guide(access)
+        with self.service.store.locked(access, "guide") as run:
+            pretest_registry.authorize(run.db, pretest_registry.AGENT, pretest_registry.GUIDE)
+            return pretest_exchange.guide_view(run)
 
 
 def request_proof(
@@ -204,6 +345,9 @@ def run(
     deadline = deadline or time.monotonic() + 100
     if time.monotonic() >= deadline:
         raise HTTPException(504, "任务超过时间限制")
+    if (task.receiver in pretest_registry.RESERVED or sender in pretest_registry.RESERVED
+            or pretest_registry.RESERVED.intersection(task.route)):
+        raise HTTPException(403, "前测与导学仅允许通过服务端受控交接")
     # Authorize before replay, outside generic delegation, history and retry logic.
     if task.receiver == proof.AGENT:
         if task.receiver in visited or len(visited) >= 4:
@@ -325,7 +469,8 @@ def perform(a, t, visited, deadline):
     target = t.route[0] if t.route else None
     content = t.input
     # Signed proof tasks must not be offered to the generic model as a tool.
-    delegates = [key for key in a["delegates"] if key != proof.AGENT]
+    delegates = [key for key in a["delegates"]
+                 if key != proof.AGENT and key not in pretest_registry.RESERVED]
     if not target and t.task_type == "collaborate" and delegates:
         available = db.all_rows(
             "SELECT id,name,capability FROM agents WHERE id=ANY(%s) AND enabled",
@@ -349,6 +494,8 @@ def perform(a, t, visited, deadline):
         ):
             raise HTTPException(422, "协作请求格式无效")
     if target is not None:
+        if target in pretest_registry.RESERVED:
+            raise HTTPException(403, "通用模型不能发起前测协作")
         if target == proof.AGENT:
             raise HTTPException(403, "通用模型不能发起证明请求")
         if target not in a["delegates"]:

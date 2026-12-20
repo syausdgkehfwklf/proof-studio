@@ -1,0 +1,46 @@
+/* 本地演示的视图与进度工具栏 */
+.practiceBar,.saveBox,.viewToggle,.savedRow,.textRow{display:flex;align-items:center;gap:10px}
+.practiceBar,.savedRow,.textRow{justify-content:space-between}
+.practiceBar{margin:-4px 0 16px;flex-wrap:wrap}
+.viewToggle{padding:4px;gap:0;background:#e7e9f7;border-radius:12px}
+.viewToggle button{font-size:14px;min-height:33px;padding:6px 16px;border:0;color:#555f7c;background:none}
+.viewToggle button[aria-pressed=true]{color:var(--violet);background:#fff;box-shadow:0 1px 5px #4339b315}
+#saveState{font-size:13px;color:var(--sub)}
+#sessions{font-size:14px;background:transparent;border-color:#d6dbee}
+.savedRow{padding:13px 0;border-bottom:1px solid var(--line)}
+.savedRow button,.savedRow>strong{flex:none}
+.savedRow>strong{font-size:14px;color:var(--mint)}
+.savedRow .caption{font-size:13px;margin-top:4px}
+.inText .canvas{background:white;padding:18px 26px}
+.textPanel{color:var(--ink);font-size:16px;width:100%}
+.textPanel fieldset{border:1px solid var(--line);padding:10px 18px;border-radius:12px;min-width:0;margin:12px 0}
+.textPanel legend{font-weight:600;color:var(--violet);padding:0 8px}
+.textRow{padding:10px 0;border-bottom:1px solid #eaedf6;flex-wrap:wrap}
+.textRow:last-child{border:0}
+.textRow [aria-pressed=true]{background:#eeedff;color:var(--violet);border-color:#9188f3}
+.textRow button{min-width:88px}
+.textRow span{flex:1;min-width:100px;overflow-wrap:anywhere}
+.inText .sheet{box-shadow:none}
+.inText .textPanel li{margin:6px 0}
+.textPanel details{margin-top:14px}
+.textPanel summary{cursor:pointer;color:var(--violet)}
+.textPanel select{font:inherit;border:1px solid var(--line);border-radius:8px;background:white;padding:7px}
+@media(max-width:760px){
+ .practiceBar{margin:0 4px 12px;gap:8px}
+ .saveBox{gap:6px}.saveBox #sessions,.viewToggle button{font-size:13px;padding:5px 9px}
+ .saveBox #saveState{font-size:12px}.textPanel{font-size:14px}
+ .inText .canvas{padding:12px}.textPanel fieldset{padding:6px 10px}
+}
+@media(max-width:480px){.practiceBar .viewToggle{flex:1}.viewToggle button{flex:1;white-space:nowrap}.practiceBar .saveBox{width:100%;justify-content:space-between}}
+.inText .textPanel{grid-column:1/-1}
+.inText .sheet .textPanel{grid-column:2}
+@media(min-width:900px){
+ .textPanel.splitPanel{display:grid;grid-template-columns:1.1fr 1fr;gap:0 20px}
+ .splitPanel>strong,.splitPanel>p{grid-column:1/-1}
+ .splitPanel fieldset{align-self:start}
+ .splitPanel .textRow{padding:7px 0}
+}
+@media(max-width:760px){
+ .inText .sheet .textPanel,.inText .sheet.compact>div{grid-column:1/-1}
+ .inText .sheet .textPanel .actions{flex-wrap:wrap}
+}

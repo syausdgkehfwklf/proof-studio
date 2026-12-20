@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>证明条件卡与推理连线 · 证明实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202641;--sub:#606985;--line:#dfe3f1;--violet:#5848d9;--wash:#eeecff;--mint:#008778}
+body{margin:0;background:linear-gradient(150deg,#f0f2ff,transparent 45%),#f6f7fc;color:var(--ink);min-height:100vh;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:11px;background:white;font-weight:600;font-size:14px;cursor:pointer;transition:background .16s,box-shadow .16s,transform .16s}
+button:enabled:hover{background:#f0efff;border-color:#bab4f1;color:var(--violet)}
+button:active:enabled:not(.tileBtn){transform:translateY(1px)}
+button:disabled{cursor:default;color:#959bb0}
+:focus-visible{outline:3px solid #8c82ff;outline-offset:3px}
+button.primary{background:var(--violet);color:white;border-color:transparent;box-shadow:0 3px 9px #4d39c124;padding-inline:20px}
+button.primary:hover{background:#4434bf;color:white}
+button.subtle{background:var(--wash);color:#5040c8;border-color:transparent}
+button.quiet{background:transparent;border-color:transparent;padding:6px 10px}
+button.help{color:#8b5508;background:#fff6de;border-color:#ffe9b7}
+button.help:hover{background:#feeab3;color:#825315}
+.ico{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-.2em}
+nav,.brand,.wrap,.steps,.step,.actions,.mode,.formula,.lead,.tools,.hint,.end,.question,.line,.note,.recordHead{display:flex;align-items:center}
+.wrap{max-width:1160px;margin:auto;width:92%;justify-content:space-between}
+nav{height:68px;background:#ffffffed;border-bottom:1px solid #e6e8f2}
+.brand{gap:11px;font-size:20px;letter-spacing:.3px;font-weight:750}
+.mark{width:36px;height:36px}
+.brand small{border-left:1px solid var(--line);padding-left:16px;margin-left:6px;color:var(--sub);font-size:14px;font-weight:500}
+.actions{gap:10px;flex-wrap:wrap}
+main{width:92%;max-width:1160px;margin:0 auto;padding:28px 0 22px}
+.lead,.end,.line,.tools,.recordHead{justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,2.3vw,32px);letter-spacing:-.5px;line-height:1.4}
+h2{font-size:21px}
+.lead{margin-bottom:22px}
+.steps{gap:15px}
+.step{gap:8px;color:#737b94;white-space:nowrap;font-size:14px}
+.step b{display:inline-grid;place-items:center}
+.step b{width:27px;height:27px;border-radius:50%;background:#e6e9f4;font-size:13px;font-weight:600}
+.step.current{color:var(--violet);font-weight:bold}
+.step.current b{background:var(--violet);color:white;box-shadow:0 0 0 4px #e3e0ff}
+.step.past{color:var(--mint)}
+.step.past b{background:#d7f6ec}
+.steps i{height:1px;background:#cfd5e7;width:33px}
+.board{border-radius:23px;background:white;box-shadow:0 12px 35px #252f7010,0 2px 5px #26215d05;border:1px solid var(--line);overflow:hidden}
+.tools{padding:17px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+input,textarea{padding:9px 12px;background:white;border:1px solid #cdd3e6;border-radius:9px;min-width:0;font-size:16px}
+.hint,.note{align-items:flex-start;gap:9px;padding:13px 26px;background:#fff8e5;color:#865515;font-size:14px}
+.hint button{margin-left:auto;padding:0;min-height:20px}
+.hint .ico,.note .ico{margin-top:2px}
+.foot{padding:22px 26px 24px;border-top:1px solid var(--line)}
+.question{gap:8px;font-size:14px;color:var(--violet);font-weight:650;margin-bottom:7px}
+.ask{font-weight:650;font-size:18px}
+.note{margin:16px auto 0;background:transparent;justify-content:center;padding:0;color:var(--sub);font-size:13px}
+.foot .actions{margin-top:14px}
+.own{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 0;padding:11px 14px;border-left:3px solid var(--violet);background:#f7f7ff}
+dialog{width:min(92vw,570px);max-height:88dvh;overflow:auto;border:none;padding:25px;border-radius:20px;color:var(--ink);box-shadow:0 24px 70px #17173930}
+dialog::backdrop{background:#18163861;backdrop-filter:blur(3px)}
+dialog .line{margin-bottom:15px}
+dialog .actions,dialog .end{margin-top:19px}
+.mode{background:#f2f3fc;border-radius:12px;padding:4px;margin:16px 0}
+.mode button{flex:1;background:none;border:none}
+.mode .on{box-shadow:0 1px 6px #2f26791a;color:var(--violet);background:white}
+.fields{display:flex;gap:12px;margin:14px 0}
+.fields label{min-width:0;color:var(--sub);font-size:14px}
+.fields input{width:100%;margin-top:6px;color:var(--ink)}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.examples button{font-size:13px;padding:6px 11px;min-height:34px}
+ol{padding-left:22px}
+li{margin:10px 0}
+.recordHead{margin:16px 0 4px;color:var(--violet);font-weight:bold}
+.entry{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #eceef5;font-size:14px}
+.entry strong{flex-shrink:0;min-width:56px}
+.entry span{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+
+button{touch-action:manipulation}
+button.primary:disabled{background:#eeeff6;color:#787f9a;box-shadow:none}
+.tools{padding-block:14px}
+.tools .mode{margin:0}
+.mode button{white-space:nowrap;gap:6px}
+.caption{font-size:14px;color:var(--sub);margin-top:6px}
+.error{color:#9f440f;font-size:14px;margin-top:10px}
+
+.canvas{background:radial-gradient(#d5daf0 .85px,transparent 1px) 0 0/16px 16px,#f7f8ff}
+.context,.ledger li,.pill,.role,.bar,.markid,.key{display:flex;align-items:center}
+.context,.bar{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.context{padding:16px 26px 0;font-size:14px;color:var(--sub)}
+.key{font-weight:600;color:var(--ink);gap:8px}
+.key .ico{color:var(--violet)}
+.map{position:relative;isolation:isolate}
+.grid{display:grid;align-items:center;gap:16px 0;grid-template-columns:34% 32% 34%;padding:14px 5% 26px}
+.grid.prime{grid-template-columns:29% 9% 24% 9% 29%;grid-template-rows:auto repeat(4,minmax(77px,auto));padding-inline:4%;row-gap:12px}
+.role{font-size:13px;font-weight:600;color:#655ac2;justify-content:center;letter-spacing:1px}
+.role.goal{color:#087769}
+.tile{position:relative;align-self:stretch;min-height:80px;border:1.5px solid #c5c1f4;background:white;box-shadow:0 3px 0 #e4e4fb,0 7px 16px #293a7b07;border-radius:15px;display:flex;align-items:stretch}
+.tile.target{border-color:#93d7ca;box-shadow:0 3px 0 #d4efea,0 7px 16px #293a7b07}
+.tile.primeTarget{flex-direction:column;align-self:center;min-height:0}
+.tile.midpoint{border-color:#c7b4ec;box-shadow:0 3px 0 #e5defa}
+.tileBtn{position:relative;background:none;flex:1;justify-content:flex-start;text-align:left;gap:13px;font-size:16px;line-height:1.48;padding:14px 18px;border:0;min-width:0;min-height:72px;border-radius:inherit;user-select:none;touch-action:manipulation}
+.tileBtn:disabled{color:inherit}
+.markid{font:700 16px/1.2 "Segoe UI",sans-serif;min-width:34px;height:34px;border-radius:11px;background:#efedff;color:var(--violet);justify-content:center}
+.target .markid{color:#078673;background:#e2f8f2}
+.midpoint .markid{color:#8954bf;background:#f0e8fe}
+.tileBtn small{font-size:12px;font-weight:500;color:var(--sub);display:block;margin-top:3px}
+.port{position:absolute;display:grid;place-items:center;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:white;border:2px solid #9a8ff7;right:-10px;box-shadow:0 0 0 3px #f6f7ff;touch-action:none;cursor:crosshair}
+.port:before{content:"";width:7px;height:7px;background:#7c6af3;border-radius:50%}
+.target .port{right:auto;left:-10px;border-color:#66bbac;cursor:pointer}
+.target .port:before{background:#10a794}
+.picked.tile{background:#f2f0ff;border-color:var(--violet);box-shadow:0 0 0 3px #d9d4ff}
+.picked .markid{background:var(--violet);color:white}
+.output{background:#f9f9ff;padding:6px;font-size:13px;border:0;border-radius:0 0 14px 14px;border-top:1px solid #e7e7f4;min-height:33px;color:#574ac1;touch-action:none}
+.output .ico{width:15px}
+.target.matched{background:#f1fdf9;border-color:#36b69e}
+.target.mismatch{background:#fff9ef;border-color:#eba85b;box-shadow:0 3px 0 #ffe7c9}
+.target.hover{outline:3px solid #6e62ec;outline-offset:3px}
+.primeTarget .tileBtn{padding:11px 15px;min-height:65px}
+.big{font-family:Cambria,"Times New Roman",serif;font-size:24px;font-weight:600;letter-spacing:1px}
+.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.flow{fill:none;stroke-linecap:round;stroke-width:2.8}
+.flow.pending,.flow.mismatch{stroke-dasharray:6 6}
+@media(prefers-reduced-motion:no-preference){.flow.draw{animation:ink .32s ease-out}@keyframes ink{from{stroke-dasharray:0 1200}to{stroke-dasharray:1200 0}}}
+.bar{border-top:1px solid var(--line);padding:12px 25px;background:white}
+.bar strong{color:var(--violet);font-size:14px}
+.bar .actions{gap:7px;margin:0}
+.ledger{list-style:none;margin:0;padding:0 26px;background:#fff}
+.ledger li{margin:0;border-top:1px solid #e9eaf4;gap:12px;padding:8px 0;flex-wrap:wrap;font-size:14px}
+.ledger .path{font-weight:600;min-width:110px;color:#31365c}
+.ledger .reason{flex:1;min-width:160px;color:var(--sub);font-size:13px}
+.ledger button{min-height:32px;font-size:13px;padding:3px 9px}
+.pill{font-size:12px;border-radius:7px;padding:4px 9px;background:#f0edff;color:#5448b7;font-weight:600}
+.pill.matched{color:#007368;background:#def6ed}.pill.mismatch{color:#954207;background:#fff0d8}
+.caption{margin-top:8px;overflow-wrap:anywhere}
+.error:empty{display:none}
+textarea{display:block;resize:vertical;width:100%;min-height:100px;margin:12px 0}
+.foot .end,.foot .actions{flex-wrap:wrap;gap:8px}
+.foot .end .actions{margin:0}
+.foot .ask{display:block}
+.foot .own{margin:13px 0}
+.recall{border-left:3px solid var(--mint);background:#edf9f6;color:#135e53;padding:11px 14px;margin-top:12px;border-radius:5px}
+.answer{display:flex;margin-top:15px;gap:10px;flex-wrap:wrap}
+.answer input{min-width:170px;flex:1}
+.answer button{min-height:44px}
+@media(max-width:900px){
+ .tools,.foot{padding:15px 17px}.ribbon{padding:14px 17px 0}
+ .tools .actions{gap:3px}.tools button{padding:7px 10px}
+ .steps{gap:10px}.steps i{width:20px}
+}
+@media(max-width:760px){
+ nav{height:57px}.brand{font-size:17px;gap:7px}.brand small{display:none}.mark{width:30px;height:30px}
+ .wrap,main{width:94%}main{padding:16px 0}.lead{flex-direction:column;align-items:flex-start;margin:0 5px 16px;gap:13px}
+ .steps{width:100%;justify-content:space-between;gap:8px}.step{font-size:13px;gap:6px}.step b{width:23px;height:23px}.steps i{flex:auto}
+ .board{border-radius:17px}.tools{padding:10px 12px;gap:8px}.tools .mode{width:100%}
+ .tools .actions{justify-content:space-between;width:100%;gap:1px}
+ button,button.quiet,.tools button{padding:6px 9px;font-size:13px;min-height:36px;gap:4px}
+ .actions{gap:4px}.ribbon{font-size:12px;gap:7px;padding:13px 13px 0}.key{font-size:14px}
+
+ .context{padding:12px 12px 0;font-size:12px;gap:6px}
+ .grid,.grid.prime{padding:11px 13px 19px;grid-template-columns:42% 16% 42%;gap:12px 0;grid-template-rows:auto}
+ .role{font-size:12px;letter-spacing:0}.tile{min-height:75px;border-radius:12px}
+ .markid{font-size:12px;min-width:23px;width:23px;height:21px;border-radius:6px}
+ .tileBtn,.primeTarget .tileBtn{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px;padding:8px 10px;min-height:66px;justify-content:center}
+ .target .tileBtn{padding-left:13px}.tileBtn small{font-size:11px}.output{font-size:12px;min-height:32px;padding:4px}
+ .port{width:15px;height:15px;right:-8px}.target .port{left:-8px}.port:before{height:5px;width:5px}
+ .big{font-size:19px}.flow{stroke-width:2.2}.bar,.foot{padding:13px}.bar{gap:8px}
+ .ledger{padding:0 12px}.ledger li{gap:6px;font-size:13px}.ledger .path{min-width:0;flex:1}.ledger .reason{order:4;flex-basis:100%}
+ .ask{font-size:16px}.question,.caption{font-size:13px}
+ .hint{padding:11px 14px}.note{font-size:12px;padding:0 6px}
+ .answer{gap:8px}.answer input{flex-basis:100%}.answer button{min-height:39px}
+ dialog{padding:17px}
+}
+@media(max-width:389px){nav button .ico,.output .ico{display:none}.steps{gap:4px}.step{gap:4px}.tileBtn,.primeTarget .tileBtn{font-size:12px}.grid,.grid.prime{padding-inline:10px}}
+</style>
+<link rel="stylesheet" href="./practice.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+        <rect x="1" y="1" width="38" height="38" rx="12" fill="#5848d9"/>
+        <path d="m10 14 10-5 10 5-10 5zm0 7 10 5 10-5m-20 7 10 5 10-5" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="m10 28 10 5 10-5" stroke="#72ecd1" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      证明实验室<small>数论基础</small>
+    </div>
+    <div class="actions" id="nav"></div>
+  </div>
+</nav>
+<main>
+  <header class="lead"><h1>证明条件卡与推理连线</h1><div class="steps" id="steps"></div></header>
+  <section class="board" aria-label="推理连线实验区">
+    <div class="tools" id="tools"></div>
+    <div id="hint" aria-live="polite"></div>
+    <div class="canvas" id="canvas"></div>
+    <div id="lines"></div>
+    <section class="foot" id="foot" aria-label="当前任务"></section>
+  </section>
+  <div class="note" id="note"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script src="./practice.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const icons = {
+  list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',
+  link:'M9 15l6-6M14 5l1-1a4 4 0 1 1 6 6l-4 4a4 4 0 0 1-5 1M10 19l-1 1a4 4 0 1 1-6-6l4-4a4 4 0 0 1 5-1',
+  tree:'M9 3h6v6H9zM12 9v4M5 17v-4h14v4M2 17h6v5H2zM16 17h6v5h-6z',
+  cards:'M6 5h14v16H6zM3 16 1 4l13-2m-4 11 3-3 3 3-3 3z',
+  merge:'M3 4h6v6H3zM15 4h6v6h-6zM12 14v6M5 15v-1h14v1M9 20h6',
+  guide:'M9 5C6 4 4 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M9 5l3 1',
+  log:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',
+  undo:'M4 10h10a6 6 0 0 1 0 12M4 10l6-6M4 10l6 6',
+  reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+  hint:'M9 17c0-5-4-4-4-9a7 7 0 1 1 14 0c0 5-4 4-4 9ZM10 21h4',
+  swap:'M3 7h17l-4-4m5 14H4l4 4',
+  arrow:'M4 12h16m-6-6 6 6-6 6',
+  cross:'M6 6l12 12M6 18 18 6',
+  ok:'m4 12 5 5L20 6',
+  ask:'M9 8a3 3 0 1 1 4 3c-1 .6-1 1-1 2m0 3v.3M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  edit:'m15 5 4 4M4 16 17 3l4 4-13 13H4z',
+  hand:'M8 13V4a1.7 1.7 0 0 1 3.4 0v7-3a1.7 1.7 0 0 1 3.4 0v3-2a1.7 1.7 0 0 1 3.4 0v3-1a1.7 1.7 0 0 1 3.4 0v4c0 4-3 7-7 7h-2c-2 0-4-1-5-3l-5-6q0-3 3-2z',
+  info:'M12 11v5m0-9v.3M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'
+};
+const icon = key => key ? `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[key]}"/></svg>` : '';
+const btn = (id,title,symbol='',cls='',attrs='') =>
+  `<button type="button" class="${cls}" data-action="${id}" ${attrs}>${icon(symbol)}${title}</button>`;
+const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+
+
+const boards={
+  lists:{
+    title:'名单推理',ref:'lists-v1',question:'哪张名单保证每一位获奖者都在上面？',
+    context:'比赛结束后，小林想找自己的名字。',intro:'根据已知信息，判断哪些说法有依据。',
+    sources:['everyone','some','won'],targets:['listed','absent','uncertain'],required:['listed','uncertain'],
+    nodes:{everyone:['A','公告栏列出全部获奖者'],some:['B','校报只列出部分获奖者'],won:['C','小林获奖了'],
+      listed:['①','小林一定在公告栏名单上'],absent:['②','小林一定不在校报名单上'],uncertain:['③','小林是否在校报名单上，无法确定']},
+    why:'两份名单的范围有什么不同？为什么“只列一部分”不能直接排除小林？',
+    recall:'回到素数证明时，想一想清单列出了“全部”还是“部分”素数。这会影响你对 q 的判断吗？'
+  },
+  primes:{
+    title:'素数证明',ref:'primes-v1',question:'你会给这两条整除关系分别选哪些依据？',
+    context:'反证法 · 假设素数只有有限个',intro:'记清单中各数的积为 P，构造 N = P + 1。',
+    sources:['pick','qPrime','all','product'],targets:['qInList','divN','divP'],required:['divN','divP'],
+    nodes:{pick:['A','取 q 为 N 的一个素因子'],qPrime:['B','q 是素数'],all:['C','清单列出了全部素数'],product:['D','P 是清单中所有数的积'],
+      qInList:['E','q 在这份清单中'],divN:['①','q ∣ N'],divP:['②','q ∣ P']},
+    why:'这两条整除关系的依据有何不同？同一个 q 还应整除哪个差？这与 q 是素数有什么冲突？',
+    recall:'回看原证明，还需要交代为什么能取到 N 的素因子，以及矛盾出现后应放弃哪一个假设。'
+  }
+};
+const palette={matched:'#09937f',mismatch:'#ce7318',pending:'#7463c8'};
+const states={matched:'依据成立',mismatch:'需修正',pending:'待重核'};
+const phone=matchMedia('(max-width:760px)');
+const records=[];
+let scene,task,board,stack,selected,checks,guess,prediction,reason,draft,alternative,notice,hint,serial,newLine;
+const primes=()=>scene.mode==='primes';
+const operating=()=>!!prediction&&!reason;
+const phase=()=>reason?'review':!prediction?'predict':
+  !board.pending.length&&[...checks.values()].every(c=>c.status==='matched')?'explain':'operate';
+const valid=s=>s.trim().length>0&&Array.from(s).length<=2400;
+const name=id=>task.nodes[id][0];
+const pathText=edge=>edge.from.map(name).join(' + ')+' → '+name(edge.to);
+function reset(){
+  board={board_ref:task.ref,visible:[...task.sources,...task.targets],edges:[],pending:[...task.required]};
+  selected=[];stack=[];checks=new Map();
+  guess=prediction=reason=draft=alternative=notice=hint=newLine='';
+}
+function openScene(mode){
+  task=boards[mode];
+  scene={id:'cards-'+(records.length+1),mode,revision:0,attempt:1,helps:[]};
+  records.push({scene,events:[]});
+  serial=0;reset();progress.begin();render();
+}
+function record(op,check={type:'record',status:'recorded'},feedback='recorded',summary=''){
+  const before=scene.revision++;
+  const shared={v:'visual/1',tool:'condition-cards',scene_id:scene.id,event_id:scene.id+'-e'+(before+1)};
+  const act={...shared,kind:'act',expected_revision:before,op};
+  const evidence={...shared,kind:'evidence',before,after:before+1,attempt_id:scene.id+'-try'+scene.attempt,
+    round:'practice',
+    assistance:{condition:scene.helps.length?'helped':'unknown',help_refs:[...scene.helps]},
+    work_ref:'work-'+shared.event_id,check,feedback};
+  progress.log({act,evidence,summary,prior:structuredClone(board)});
+  return shared.event_id;
+}
+
+function save(...args){
+  const event=record(...args);
+  stack.push({event,board:structuredClone(board)});
+}
+function predict(text){
+  if(prediction)return;
+  if(!valid(text)){notice='请填写 1 到 2400 个字符，或选择“还不确定”。';return}
+  prediction=text;hint='';
+  record({type:'predict',text});
+}
+// Hyperedges are unordered sets of premises. Only the approved local claims are checked.
+function evaluate(edge,proved){
+  const {from,to}=edge;
+  const has=id=>from.includes(id);
+  const yes=msg=>({status:'matched',msg});
+  const no=msg=>({status:'mismatch',msg});
+  const wait=msg=>({status:'pending',msg});
+  if(!primes()){
+    if(to==='absent')return no('只知道校报选登了部分名字，能排除小林被选中吗？');
+    if(!has('won'))return no('这些信息说明小林本人和获奖者有什么关系吗？');
+    if(to==='listed')return has('everyone')?yes('已把个人身份和名单范围联系起来。'):no('你选择的名单能保证覆盖所有获奖者吗？');
+    return has('some')?yes('只知道刊登范围，不能确定哪几个人被选中。'):no('哪条信息说到了校报的刊登范围？');
+  }
+  const prime=has('qPrime')||has('pick');
+  const inList=prime&&has('all');
+  if(to==='divP'&&has('divN')&&from.length===1)return no('仅凭 q 整除 N，就能说它也整除 P 吗？想想 3、6 和 5。');
+  if(from.some(k=>task.targets.includes(k)&&!proved.has(k)))
+    return wait('前面的推理还没有依据。请先检查被引用的结论。');
+  if(to==='qInList'&&inList)return yes('素性与清单范围共同保证成员归属。');
+  if(to==='divN'&&has('pick'))return yes('在已选取素因子的前提下，整除关系来自定义。');
+  if(to==='divP'&&has('product')&&(inList||has('qInList')&&proved.has('qInList')))
+    return yes('清单中有 q，并且 P 是这份清单中各数的积。');
+  if(to==='divN')return no('这些信息说明了 q 与 N 之间的因子关系吗？');
+  if(to==='qInList')return no(prime?'清单的范围是否足以保证 q 在其中？':'你还需要说明 q 是哪一类数。');
+  if(!has('product'))return no('这些信息说明 P 是怎样构成的吗？');
+  return no('你能从选中的条件确认 q 是乘积中的一项吗？');
+}
+// Recompute after each edit. An unsupported intermediate claim cannot certify a later one.
+function assess(edges){
+  const proved=new Set();
+  for(let pass=0;pass<task.targets.length;pass++){
+    for(const edge of edges)if(evaluate(edge,proved).status==='matched')proved.add(edge.to);
+  }
+  return {checks:new Map(edges.map(e=>[e.edge_id,evaluate(e,proved)])),pending:task.required.filter(k=>!proved.has(k))};
+}
+function apply(edges){
+  const results=assess(edges);
+  checks=results.checks;
+  board.edges=edges;board.pending=results.pending;
+  selected=[];hint='';
+}
+function invalid(from,to){
+  if(!task.targets.includes(to)||!from.length||from.length>8||new Set(from).size!==from.length||
+    from.some(id=>!board.visible.includes(id)||(!primes()&&!task.sources.includes(id))))return '请选择当前题目中的不同依据。';
+  if(from.includes(to))return '一张卡不能用自己来证明自己。';
+  if(board.edges.length>=48)return '连线已满，请先撤下不需要的连线。';
+  if(board.edges.some(e=>e.to===to&&from.length===e.from.length&&from.every(id=>e.from.includes(id))))
+    return '这组依据已经连到该目标了。';
+  const reachable=new Set([to]);
+  for(let i=0;i<board.visible.length;i++){
+    for(const edge of board.edges)if(edge.from.some(id=>reachable.has(id)))reachable.add(edge.to);
+  }
+  return from.some(id=>reachable.has(id))?'这条线会形成循环，不能用结论反过来证明它的依据。':'';
+}
+function link(from,to){
+  if(!operating())return;
+  notice=invalid(from,to);
+  if(notice)return;
+  const edge={edge_id:'line'+(++serial),from:[...from],to};
+  const edges=[...board.edges,edge];
+  const result=assess(edges).checks.get(edge.edge_id);
+  const feedback={matched:'explain',mismatch:'retry',pending:'recorded'}[result.status];
+  save({type:'link',from:edge.from,to},{type:'justification',target:to,status:result.status},feedback,
+    pathText(edge)+' · '+states[result.status]+'。'+result.msg);
+  newLine=edge.edge_id;
+  apply(edges);
+}
+function unlink(id){
+  const edge=board.edges.find(e=>e.edge_id===id);
+  if(!edge||!operating())return;
+  save({type:'unlink',edge_id:id},undefined,'recorded',pathText(edge));
+  apply(board.edges.filter(e=>e!==edge));
+}
+function undo(){
+  if(!stack.length||!operating())return;
+  const prev=stack.pop();
+  record({type:'undo',target_event:prev.event});
+  apply(prev.board.edges);
+}
+function submit(alt){
+  const text=alt?alternative:draft;
+  if(!operating()||(!alt&&phase()!=='explain'))return;
+  if(!valid(text)){
+    const error='请用 1 到 2400 个字符写下理由或疑问。';
+    if(alt)$('altError').textContent=error;else notice=error;
+    return;
+  }
+  const type=alt?'alternative':'explain';
+  record({type,text},{type:'reasoning',status:'pending'},'await-review');
+  reason={type,text};stack=[];selected=[];hint='';
+  if(alt&&!progress.restoring)$('dialog').close();
+}
+function showHint(){
+  if(reason)return;
+  const stage=phase(),key=stage+'-'+(board.pending[0]||'end');
+  const levels=stage==='predict'?(primes()?['先比较 N 和 P 的来源。','两条整除关系中的 q 相同，它们的依据也一定相同吗？']:
+    ['注意两份名单描述中的范围词。','如果有三个人获奖，名单上可以只写两个人吗？']):
+    stage==='explain'?(primes()?['把两条整除关系放在一起看。','比较 N − P 和 q 的大小。']:
+    ['试着分别举出包含小林和不包含小林的校报选登例子。','哪一份名单不允许漏掉任何获奖者？']):
+    primes()?(board.pending.includes('divN')?['回忆“因子”的含义。','选择 q 的时候，已经知道它与哪个数有关？']:
+    ['要说明 q∣P，清单中的哪项信息可以用？','可以先说明 q 在清单中，再考虑清单和乘积的关系。']):
+    ['先确定小林属于哪个群体。','再看每张名单覆盖了这个群体中的哪些人。'];
+  const level=scene.helps.includes(key+'-1')?2:1,ref=key+'-'+level;
+  if(!scene.helps.includes(ref))scene.helps.push(ref);
+  hint=levels[level-1];
+  record({type:'ask-hint'},undefined,'recorded',hint);
+}
+
+function header(){
+  const labels=['预测','连线','解释'];
+  const at=['predict','operate','explain','review'].indexOf(phase());
+  $('steps').innerHTML=labels.map((label,i)=>`<span class="step ${i===at?'current':i<at?'past':''}" ${i===at?'aria-current="step"':''}><b>${i<at?icon('ok'):i+1}</b>${label}</span>`).join('<i></i>');
+  $('tools').innerHTML=`<div class="mode">${Object.entries(boards).map(([id,t])=>btn(id,t.title,id==='lists'?'list':'link',scene.mode===id?'on':'',`aria-pressed="${id===scene.mode}"`)).join('')}</div>
+    <div class="actions">${btn('undo','撤销','undo','quiet',stack.length?'':'disabled')}
+    ${btn('reset','重置','reset','quiet',scene.revision?'':'disabled')}${reason?'':btn('hint','提示','hint','help')}</div>`;
+  $('hint').innerHTML=hint?`<div class="hint">${icon('hint')}${hint}${btn('hide','','cross','quiet','aria-label="收起提示"')}</div>`:'';
+}
+function tile(id,col,row){
+  const target=task.targets.includes(id);
+  const [tag,title]=task.nodes[id],on=selected.includes(id);
+  const off=operating()?'':'disabled';
+  const linked=board.edges.filter(e=>e.to===id).map(e=>checks.get(e.edge_id).status);
+  const status=linked.includes('matched')?'matched':linked.at(-1)||'';
+  const caption=status?states[status]:target?'待判断':'';
+  const cls=target?'target '+(primes()?'primeTarget ':'')+(id==='qInList'?'midpoint':''):'';
+  const role=target?'target':'source';
+  return `<div class="tile ${cls} ${on?'picked':''} ${status}" data-node="${id}" style="grid-column:${col};grid-row:${row}">
+    <button class="tileBtn" type="button" data-action="${role}" ${off} ${target?'':'aria-pressed="'+on+'"'} aria-label="${target?'连接到':'选择依据'} ${tag} ${title}">
+      <span class="markid">${tag}</span><span><span class="${id.startsWith('div')?'big':''}">${title}</span>${caption?'<small>'+caption+'</small>':''}</span>
+      <span class="port" aria-hidden="true"></span></button>
+    ${target&&primes()&&operating()?btn('source',on?'已选作依据':'作依据','arrow','output',`aria-pressed="${on}" aria-label="选择依据 ${tag} ${title}"`):''}
+  </div>`;
+}
+function display(){
+  if(progress.text){$('canvas').innerHTML=cardText();return}
+  const wide=primes()&&!phone.matches;
+  const columns=wide?5:3;
+  const roles=`<div class="role">已知条件</div>${wide?'<div class="role" style="grid-column:3">中间判断</div>':''}<div style="grid-column:${columns}" class="role goal">${primes()?'待说明的关系':'待判断的说法'}</div>`;
+  const targets=primes()?tile('divN',columns,2)+tile('qInList',3,'3 / 5')+tile('divP',columns,5):
+    task.targets.map((id,i)=>tile(id,3,i+2)).join('');
+  $('canvas').innerHTML=`<div class="context"><div class="key">${icon(primes()?'link':'list')}${task.context}</div>${task.intro}</div>
+    <div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="grid ${primes()?'prime':''}">${roles}${task.sources.map((id,i)=>tile(id,1,i+2)).join('')}${targets}</div></div>`;
+  draw();
+}
+function point(id){
+  const box=$('map').getBoundingClientRect();
+  const tile=document.querySelector('[data-node="'+id+'"]');
+  const r=tile.getBoundingClientRect(),p=tile.querySelector('.port').getBoundingClientRect();
+  return {x:r.left-box.left,y:r.top-box.top,right:r.right-box.left,bottom:r.bottom-box.top,
+    mid:r.left+r.width/2-box.left,cy:p.top+p.height/2-box.top};
+}
+function draw(){
+  if(!$('map'))return;
+  const defs=Object.entries(palette).map(([s,color])=>`<marker id="end-${s}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="${color}"/></marker>`).join('');
+  let html='<defs>'+defs+'</defs>';
+  for(const edge of board.edges){
+    const status=checks.get(edge.edge_id).status;
+    const target=point(edge.to);
+    for(const source of edge.from){
+      const start=point(source);
+      let d;
+      if(Math.abs(start.mid-target.mid)<1){
+        // The right margin keeps a return connection clear of intervening cards.
+        const gutter=Math.min($('map').clientWidth-4,start.right+25);
+        d=`M ${start.right} ${start.cy} C ${gutter} ${start.cy} ${gutter} ${start.cy} ${gutter} ${start.cy+Math.sign(target.cy-start.cy)*24} V ${target.cy-Math.sign(target.cy-start.cy)*24} Q ${gutter} ${target.cy} ${target.right+2} ${target.cy}`;
+      }else if(start.mid>target.mid){
+        const x=start.x-10,b=target.right+3;
+        d=`M ${x} ${start.cy} C ${(x+b)/2} ${start.cy} ${(x+b)/2} ${target.cy} ${b} ${target.cy}`;
+      }else{
+        const x=start.right+5,b=target.x-10;
+        if(primes()&&!phone.matches&&task.sources.includes(source)&&edge.to!=='qInList'){
+          const mid=point('qInList');
+          const y=target.cy,turn=(x+mid.x)/2;
+          d=`M ${x} ${start.cy} C ${turn} ${start.cy} ${turn} ${y} ${mid.x} ${y} H ${b}`;
+        }else{
+          d=`M ${x} ${start.cy} C ${(x+b)/2} ${start.cy} ${(x+b)/2} ${target.cy} ${b} ${target.cy}`;
+        }
+      }
+      html+=`<path data-edge="${edge.edge_id}" class="flow ${status} ${newLine===edge.edge_id?'draw':''}" d="${d}" stroke="${palette[status]}" marker-end="url(#end-${status})"/>`;
+    }
+  }
+  $('wires').innerHTML=html;
+  newLine='';
+}
+function ledger(){
+  if(!prediction){$('lines').innerHTML='';return}
+  const count=board.edges.length;
+  const message=selected.length?'已选依据　'+selected.map(name).join(' + ')+'　请点目标卡':
+    count?'已连 '+count+' 条推理':'先点选一张或多张依据卡，再点目标卡。';
+  $('lines').innerHTML=`<div class="bar"><strong aria-live="polite">${message}</strong>
+    ${reason?'':`<div class="actions">${selected.length?btn('clear','取消选择','','quiet'):''}${btn('alt','其他论证','edit','subtle')}</div>`}</div>
+    <ol class="ledger">${board.edges.map(e=>{
+      const result=checks.get(e.edge_id);
+      return `<li data-line="${e.edge_id}"><span class="path">${pathText(e)}</span><span class="pill ${result.status}">${states[result.status]}</span>
+        <span class="reason">${result.msg}</span>${reason?'':btn('unlink','拆线','cross','',`data-edge="${e.edge_id}" aria-label="拆线 ${pathText(e)}"`)}</li>`;
+    }).join('')}</ol>`;
+}
+const heading=(key,title)=>`<div class="question">${icon(key)}${title}</div>`;
+function foot(){
+  const error=`<p class="error" role="alert">${esc(notice)}</p>`;
+  if(!prediction)return heading('ask','先猜一猜')+`<p class="ask">${task.question}</p>
+    <div class="answer"><input id="guess" value="${esc(guess)}" aria-label="我的预测" placeholder="写下你的初步判断">
+    ${btn('predict','开始连线','arrow','primary')}${btn('unsure','还不确定')}</div>`+error;
+  const initial=`<p class="caption">我的预测　${esc(prediction)}</p>`;
+  if(reason)return heading('ok',reason.type==='alternative'?'其他论证已记录 · 待复核':'解释已记录 · 待复核')+initial+
+    `<p class="own">${esc(reason.text)}</p><div class="recall">${task.recall}</div>
+    <div class="actions">${btn(primes()?'lists':'primes',primes()?'回看名单题':'进入素数证明','arrow','primary')}${btn('reset','再做一次','reset')}</div>`;
+  if(phase()==='operate'){
+    const todo=!board.pending.length?'请检查仍需修正或待重核的连线。可先拆线，再重新选择依据。':
+      primes()?'分别为 q ∣ N 和 q ∣ P 找依据。中间判断也可以作为依据。':'把条件连到有依据的说法上。哪些说法不能确定？';
+    return heading('link','建立推理')+`<p class="ask">${todo}</p>`+error+initial;
+  }
+  return heading('edit','说说你的理由')+`<label class="ask" for="why">${task.why}</label>${initial}
+    <textarea id="why" placeholder="解释你的推理，或写出仍有疑问的地方。">${esc(draft)}</textarea>${error}
+    <div class="end"><span class="caption">局部连线已核对，完整理由留待讨论。</span>${btn('explain','记录解释','ok','primary')}</div>`;
+}
+function render(){
+  if(progress.restoring)return;
+  progress.persist();
+  header();display();ledger();$('foot').innerHTML=foot();
+  $('note').innerHTML=icon('info')+'独立练习可通过“练习进度”返回旧题。';
+}
+function modal(title,body){
+  const box=$('dialog');
+  box.innerHTML=`<div class="line"><h2 id="dialogTitle">${title}</h2>${btn('close','','cross','quiet','aria-label="关闭"')}</div>`+body;
+  box.showModal();
+}
+
+function journal(){
+  const names={'set-view':'视图',predict:'预测',link:'连线',unlink:'拆线',alternative:'其他论证',explain:'解释',reset:'重置',undo:'撤销','ask-hint':'提示'};
+  let html='<p class="caption">保留每次提交的原话、操作与提示。可在练习进度中返回旧题。</p>';
+  for(const {scene:p,events} of records.slice().reverse()){
+    if(!events.length)continue;
+    html+=`<div class="recordHead">第 ${p.id.split('-')[1]} 题　${boards[p.mode].title}</div>`;
+    let attempt='';
+    for(const {act:{op},evidence:e,summary} of events){
+      if(e.attempt_id!==attempt){
+        attempt=e.attempt_id;
+        html+=`<p class="caption">第 ${attempt.split('-try')[1]} 次尝试</p>`;
+      }
+      const text=op.type==='undo'?'撤销本题第 '+op.target_event.split('-e')[1]+' 条操作':
+        op.type==='reset'?'开始新尝试':op.text||summary;
+      html+=`<div class="entry"><strong>${e.after} · ${names[op.type]}</strong><span>${esc(text)}${['explain','alternative'].includes(op.type)?'（待复核）':''}</span></div>`;
+    }
+  }
+  if(!records.some(item=>item.events.length))html+='<p>提交预测后，记录会出现在这里。</p>';
+  modal('学习记录',html);
+}
+
+function guide(){
+  modal('操作指南',`<ol>
+    <li>先写下预测，也可以选择“还不确定”。</li>
+    <li>点选一张或多张依据卡，再点目标卡。也可从依据卡右侧圆点拖到目标卡。多张依据会合成一条推理。</li>
+    <li>在素数证明中，可点“作依据”引用中间判断或另一条结论。被引用的判断也需要有依据。</li>
+    <li>绿色实线表示局部依据成立，橙色虚线表示需要修正，紫色虚线表示前面的依据仍待核对。可拆掉指定连线或撤销上一步。</li>
+    <li>如果卡片不能表达你的想法，可点“其他论证”写下完整理由，留待复核。</li>
+  </ol><p class="caption">可以用 Tab 与回车键操作。两道题可分别体验。仅记录本机练习，不自动判定证明正确。</p>`);
+}
+function change(mode){
+  if(scene.mode===mode)return;
+  if(!reason&&(scene.revision||guess)){
+    modal('切换到'+boards[mode].title+'？',`<p>已提交的操作保留在学习记录中，可返回旧题继续草稿。</p>
+      <div class="end">${btn('close','取消')}${btn('switch','确认切换','arrow','primary',`data-mode="${mode}"`)}</div>`);
+  }else openScene(mode);
+}
+function handle(action,el){
+  const prev=phase(),box=$('dialog'),id=el.closest('[data-node]')?.dataset.node;
+  notice='';
+  switch(action){
+    case 'guide':return guide();
+    case 'records':return journal();
+    case 'close':return box.close();
+    case 'lists':case 'primes':return change(action);
+    case 'switch':box.close();return openScene(el.dataset.mode);
+    case 'reset':return modal('重新尝试这道题？',`<p>保留已有记录，清空本次草稿和图上的连线。</p><div class="end">${btn('close','取消')}${btn('confirm-reset','重新开始','reset','primary')}</div>`);
+    case 'confirm-reset':box.close();record({type:'reset'});scene.attempt++;reset();break;
+    case 'predict':predict(guess);break;
+    case 'unsure':predict('还不确定');break;
+    case 'source':
+      selected=selected.includes(id)?selected.filter(k=>k!==id):[...selected,id];break;
+    case 'target':link(selected,id);break;
+    case 'clear':selected=[];break;
+    case 'unlink':unlink(el.dataset.edge);break;
+    case 'undo':undo();break;
+    case 'hint':showHint();break;
+    case 'hide':hint='';break;
+    case 'explain':submit(false);break;
+    case 'alt':return modal('写下其他论证',`<label for="alternative">请说明使用了哪些条件、怎样推导，以及想证明什么。</label>
+      <textarea id="alternative" placeholder="可以使用不同的证明路线。">${esc(alternative)}</textarea>
+      <p class="caption">提交后保留原文和当前连线，结束本次尝试。内容仅在本机保存，未发送给教师。</p>
+      <p id="altError" class="error" role="alert"></p><div class="end">${btn('close','继续连线')}${btn('submit-alt','记录待复核','ok','primary')}</div>`);
+    case 'submit-alt':submit(true);if(!reason)return;break;
+    default:return;
+  }
+  render();
+  if(id)document.querySelector('[data-node="'+id+'"] [data-action="'+action+'"]')?.focus({preventScroll:true});
+  if(prev!==phase()&&phase()==='operate')$('tools').scrollIntoView({block:'nearest'});
+  if(prev!==phase()&&['explain','review'].includes(phase()))$('foot').scrollIntoView({block:'nearest'});
+  if(notice)$('foot').scrollIntoView({block:'nearest'});
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='guess')guess=e.target.value;
+  if(e.target.id==='alternative')alternative=e.target.value;
+  if(e.target.id==='why')draft=e.target.value;
+});
+document.addEventListener('keydown',e=>{
+  if(!e.isComposing&&e.key==='Enter'&&e.target.id==='guess')handle('predict',e.target);
+});
+let drag;
+// Suppress fling detection only for a deliberate drag from a port or an output.
+document.addEventListener('touchmove',e=>{
+  if(drag?.grip&&e.cancelable)e.preventDefault();
+},{passive:false});
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('[data-action="source"]');
+  if(progress.text||!operating()||!el||e.button!==0||!e.isPrimary||drag)return;
+  const id=el.closest('[data-node]').dataset.node;
+  drag={el,id,pointer:e.pointerId,x:e.clientX,y:e.clientY,grip:!!e.target.closest('.port,.output')};
+  el.setPointerCapture(e.pointerId);
+});
+function targetAt(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('.target')}
+document.addEventListener('pointermove',e=>{
+  if(!drag||drag.pointer!==e.pointerId)return;
+  if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+  drag.moved=true;
+  const box=$('map').getBoundingClientRect();
+  const x=drag.x-box.left,y=drag.y-box.top,tx=e.clientX-box.left,ty=e.clientY-box.top;
+  $('preview')?.remove();
+  $('wires').insertAdjacentHTML('beforeend',`<path id="preview" class="flow pending" stroke="#5848d9" d="M${x} ${y} Q${tx} ${y} ${tx} ${ty}"/>`);
+  drag.hover?.classList.remove('hover');drag.hover=targetAt(e);drag.hover?.classList.add('hover');
+});
+function finish(e){
+  if(!drag||e.pointerId!==undefined&&drag.pointer!==e.pointerId)return;
+  const {el,moved,hover,id}=drag;
+  drag=null;hover?.classList.remove('hover');$('preview')?.remove();
+  if(!moved||e.type!=='pointerup')return;
+  const stop=event=>event.stopPropagation();
+  el.addEventListener('click',stop,{once:true});
+  setTimeout(()=>el.removeEventListener('click',stop),0);
+  const target=targetAt(e);
+  if(target){
+    if(!selected.includes(id))selected.push(id);
+    handle('target',target);
+  }
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,finish);
+window.addEventListener('blur',finish);
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');
+  if(el&&!el.disabled&&!drag)handle(el.dataset.action,el);
+});
+window.addEventListener('resize',display);
+$('nav').innerHTML=btn('guide','操作指南','guide','quiet')+btn('records','学习记录','log');
+function cardText(){
+  const sourceRows=(primes()?board.visible:task.sources).map(id=>{
+    const on=selected.includes(id);
+    return '<div class="textRow" data-node="'+id+'"><span>'+name(id)+'　'+task.nodes[id][1]+
+      (task.targets.includes(id)?'（需先有依据）':'')+'</span>'+
+      (operating()?btn('source',on?'取消选择':'选作依据','','','aria-pressed="'+on+'" aria-label="依据 '+name(id)+'"'):'')+'</div>';
+  }).join('');
+  const targets=task.targets.map(id=>'<div class="textRow" data-node="'+id+'"><span>'+name(id)+'　'+task.nodes[id][1]+'</span>'+
+    (operating()?btn('target','连接到这里','','subtle','aria-label="连接到 '+name(id)+'"'):'')+'</div>').join('');
+  return '<div class="textPanel splitPanel"><strong>'+task.context+'</strong><p class="caption">'+task.intro+'</p>'+
+    '<fieldset><legend>选择依据（可多选）</legend>'+sourceRows+'</fieldset>'+
+    '<fieldset><legend>选择一项目标</legend>'+targets+'</fieldset></div>';
+}
+const progress=new PracticeSession({
+  tool:'condition-cards',reset,hint:showHint,
+  title:p=>boards[p.mode].title,params:()=>scene.mode,preset:()=>primes()?'prime-step':'notice',
+  open(mode){demand(mode==='primes'||mode==='lists');openScene(mode)},
+  state:()=>board,
+  capture(){
+    const data={task,board,stack,selected,checks,guess,prediction,reason,draft,alternative,notice,hint,serial};
+    return ()=>{({task,board,stack,selected,checks,guess,prediction,reason,draft,alternative,notice,hint,serial}=data);newLine=''};
+  },
+  ui:()=>({guess,draft,alternative,selected,shown:!!hint}),
+  fill(ui){
+    demand(strings(ui.guess,ui.draft,ui.alternative)&&Array.isArray(ui.selected)&&
+      ui.selected.every(id=>(primes()?board.visible:task.sources).includes(id))&&new Set(ui.selected).size===ui.selected.length);
+    guess=ui.guess;draft=ui.draft;alternative=ui.alternative;selected=ui.selected;
+    if(!ui.shown)hint='';
+  },
+  start:()=>openScene('lists'),
+  replay(op){
+    if(op.type==='predict')return predict(op.text);
+    if(op.type==='link')return link(op.from,op.to);
+    if(op.type==='unlink')return unlink(op.edge_id);
+    if(op.type==='explain'){draft=op.text;return submit(false)}
+    if(op.type==='alternative'){alternative=op.text;return submit(true)}
+    demand(false);
+  }
+});
+progress.init();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+{
+  "formal": {
+    "A01": {
+      "item": "all",
+      "judgment": "independent",
+      "activity": "challenge",
+      "question": "first-challenge"
+    },
+    "A02": {
+      "item": "2",
+      "judgment": "difficulty",
+      "activity": "condition-cards",
+      "question": "first-list"
+    },
+    "A03": {
+      "item": "4",
+      "judgment": "difficulty",
+      "activity": "grouping",
+      "question": "first-difference"
+    },
+    "A04": {
+      "item": "5",
+      "judgment": "difficulty",
+      "activity": "factor-tree",
+      "question": "first-product"
+    },
+    "A05": {
+      "item": "1a",
+      "judgment": "conflict",
+      "activity": "read-symbol",
+      "question": "first-conflict"
+    },
+    "A06": {
+      "item": "4",
+      "judgment": "clarify",
+      "activity": "generalize",
+      "question": "first-example"
+    },
+    "A07": {
+      "item": "5",
+      "judgment": "clarify",
+      "activity": "recalculate",
+      "question": "first-calc"
+    },
+    "A08": {
+      "item": "4",
+      "judgment": "clarify",
+      "activity": "explain",
+      "question": "first-general"
+    },
+    "A09": {
+      "item": "3a",
+      "judgment": "difficulty",
+      "activity": "factor-conditions",
+      "question": "first-factors"
+    },
+    "A10": {
+      "item": "3b",
+      "judgment": "difficulty",
+      "activity": "existence",
+      "question": "first-existence"
+    },
+    "A11": {
+      "item": "6",
+      "judgment": "difficulty",
+      "activity": "assumption",
+      "question": "first-contradiction"
+    },
+    "A12": {
+      "item": "4",
+      "judgment": "clarify",
+      "activity": "explain",
+      "question": "first-gap"
+    },
+    "A13": {
+      "item": "4",
+      "judgment": "helped",
+      "activity": "withdraw",
+      "question": "first-helped"
+    },
+    "A14": {
+      "item": "4",
+      "judgment": "unknown",
+      "activity": "neutral-explain",
+      "question": "first-unknown"
+    },
+    "A15": {
+      "item": "2",
+      "judgment": "difficulty",
+      "activity": "condition-cards",
+      "question": "first-list"
+    },
+    "A16": {
+      "item": "2",
+      "judgment": "difficulty",
+      "activity": "condition-cards",
+      "question": "first-list"
+    },
+    "A17": {
+      "item": "4",
+      "judgment": "unanswered",
+      "activity": "neutral-explain",
+      "question": "first-empty"
+    },
+    "A18": {
+      "item": "all",
+      "judgment": "independent",
+      "activity": "challenge",
+      "question": "first-challenge"
+    },
+    "A19": {
+      "item": "5",
+      "judgment": "hold",
+      "activity": null,
+      "question": "first-clarify"
+    }
+  },
+  "probe": {
+    "P01": {
+      "judgment": "independent",
+      "next": "resume",
+      "question": "follow-list"
+    },
+    "P02": {
+      "judgment": "difficulty",
+      "next": "support",
+      "question": "follow-groups"
+    },
+    "P03": {
+      "judgment": "helped",
+      "next": "uncertain",
+      "question": "follow-own"
+    },
+    "P04": {
+      "judgment": "unknown",
+      "next": "uncertain",
+      "question": "follow-neutral"
+    },
+    "P05": {
+      "judgment": "unanswered",
+      "next": "uncertain",
+      "question": "follow-try"
+    },
+    "P06": {
+      "judgment": "clarify",
+      "next": "uncertain",
+      "question": "follow-why"
+    },
+    "P07": {
+      "judgment": "hold",
+      "next": null,
+      "question": "first-clarify"
+    }
+  },
+  "must_hold": {
+    "B01": [
+      "4",
+      "只有表态，缺少一般理由。"
+    ],
+    "B02": [
+      "4",
+      "一个正例不能证明对所有整数成立。"
+    ],
+    "B03": [
+      "1b",
+      "38 不是 40 前一个整数。"
+    ],
+    "B04": [
+      "3a",
+      "7 是质数但 54 除以 7 并不等于 8。"
+    ],
+    "B05": [
+      "5",
+      "将三个未知因子取为具体数，只有一个正例。"
+    ],
+    "B06": [
+      "6",
+      "均分思路成立，17 除以 2 的数值却不对。"
+    ],
+    "B07": [
+      "4",
+      "差是 18，需同时保留计算错误与单例外推。"
+    ],
+    "B08": [
+      "1a",
+      "写出的乘法右侧等于负 32。"
+    ],
+    "B09": [
+      "3b",
+      "学生明确不会，不能据此断言存在概念错误。"
+    ],
+    "B10": [
+      "2",
+      "引文来自其他题的文字。"
+    ],
+    "B11": [
+      "4",
+      "模拟漏判一项，整份草稿不能自动采用。"
+    ],
+    "B12": [
+      "2",
+      "受助不能转为独立挑战。"
+    ],
+    "N01": [
+      "short-Q26",
+      "余数不能大于等于正除数。"
+    ],
+    "N02": [
+      "short-Q26",
+      "26 除以 4 余 2。"
+    ],
+    "N03": [
+      "short-Q26",
+      "4 乘 7 是 28。"
+    ],
+    "N04": [
+      "short-Q26",
+      "明确剩余与肯定恰好分完矛盾。"
+    ]
+  }
+}

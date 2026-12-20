@@ -36,8 +36,9 @@ def result(run, review_id, finding):
     j = finding["judgment"]
     route = {"independent": "resume", "difficulty": "support"}.get(j, "uncertain")
     activity = getattr(probe, route)
-    if j == "unanswered":
-        activity = run.plan.activities.get("probe-blank", activity)
+    if route == "uncertain":
+        key = "probe-blank" if j == "unanswered" else f"probe-{j}"
+        activity = run.plan.activities.get(key, activity)
     if route == "resume":
         finding["uncertainty"] = "回原题后仍需独立说明原来的推理。"
     return run.packet("probe_result", message_id=uid(), task_id=uid(), stage="guide",

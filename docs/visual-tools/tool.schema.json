@@ -1,0 +1,716 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "参与式导学可视化工具设计 visual/1",
+  "oneOf": [
+    {"$ref":"#/$defs/open"},
+    {"$ref":"#/$defs/act"},
+    {"$ref":"#/$defs/evidence"},
+    {"$ref":"#/$defs/scene"},
+    {"$ref":"#/$defs/view"},
+    {"$ref":"#/$defs/restore"}
+  ],
+  "$defs": {
+    "id": {"type":"string","pattern":"^[a-zA-Z0-9_-]{1,64}$"},
+    "revision": {"type":"integer","minimum":0,"maximum":2147483647},
+    "layout": {"type":"string","enum":["graphic","text"]},
+    "phase": {"type":"string","enum":["predict","operate","explain","review"]},
+    "round": {"type":"string","enum":["practice","support","transfer"]},
+    "tool": {"type":"string","enum":["grouping","factor-tree","condition-cards"]},
+    "toolVersion": {"const":"visual/1"},
+    "answer": {"type":"string","pattern":"\\S","minLength":1,"maxLength":2400},
+    "nodeNumber": {"type":"integer","minimum":1,"maximum":9999},
+    "rowName": {"type":"string","enum":["a","b","difference"]},
+    "board": {"type":"string","enum":["lists-v1","primes-v1"]},
+    "groupParams": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {"const":"divide"},
+            "d": {"type":"integer","minimum":1,"maximum":99},
+            "a": {"type":"integer","minimum":-999,"maximum":999}
+          },
+          "additionalProperties": false,
+          "required": ["mode","d","a"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {"const":"difference"},
+            "d": {"type":"integer","minimum":1,"maximum":99},
+            "a": {"type":"integer","minimum":-999,"maximum":999},
+            "b": {"type":"integer","minimum":-999,"maximum":999}
+          },
+          "additionalProperties": false,
+          "required": ["mode","d","a","b"]
+        }
+      ]
+    },
+    "factorParams": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {"mode":{"const":"number"},"n":{"$ref":"#/$defs/nodeNumber"}},
+          "additionalProperties": false,
+          "required": ["mode","n"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {"const":"covered"},
+            "known": {"type":"integer","minimum":2,"maximum":9999},
+            "covers": {"type":"integer","minimum":1,"maximum":8}
+          },
+          "additionalProperties": false,
+          "required": ["mode","known","covers"]
+        }
+      ]
+    },
+    "cardParams": {
+      "type": "object",
+      "properties": {"board_ref":{"$ref":"#/$defs/board"}},
+      "additionalProperties": false,
+      "required": ["board_ref"]
+    },
+    "common": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {"type":{"const":"predict"},"text":{"$ref":"#/$defs/answer"}},
+          "additionalProperties": false,
+          "required": ["type","text"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"explain"},"text":{"$ref":"#/$defs/answer"}},
+          "additionalProperties": false,
+          "required": ["type","text"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"undo"},"target_event":{"$ref":"#/$defs/id"}},
+          "additionalProperties": false,
+          "required": ["type","target_event"]
+        },
+        {"type":"object","properties":{"type":{"const":"reset"}},"additionalProperties":false,"required":["type"]},
+        {
+          "type": "object",
+          "properties": {"type":{"const":"ask-hint"}},
+          "additionalProperties": false,
+          "required": ["type"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"set-view"},"layout":{"$ref":"#/$defs/layout"}},
+          "additionalProperties": false,
+          "required": ["type","layout"]
+        }
+      ]
+    },
+    "groupOp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const":"arrange"},
+            "row": {"$ref":"#/$defs/rowName"},
+            "groups": {"type":"integer","minimum":-1998,"maximum":1998},
+            "loose": {"type":"integer","minimum":0,"maximum":999}
+          },
+          "additionalProperties": false,
+          "required": ["type","row","groups","loose"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"remove"},"count":{"type":"integer","minimum":1,"maximum":999}},
+          "additionalProperties": false,
+          "required": ["type","count"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"subtract"}},
+          "additionalProperties": false,
+          "required": ["type"]
+        }
+      ]
+    },
+    "factorOp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const":"split"},
+            "parent": {"$ref":"#/$defs/id"},
+            "left": {"$ref":"#/$defs/nodeNumber"},
+            "right": {"$ref":"#/$defs/nodeNumber"}
+          },
+          "additionalProperties": false,
+          "required": ["type","parent","left","right"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const":"regroup"},
+            "nodes": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":2,"maxItems":13,"uniqueItems":true}
+          },
+          "additionalProperties": false,
+          "required": ["type","nodes"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"isolate"},"node":{"$ref":"#/$defs/id"}},
+          "additionalProperties": false,
+          "required": ["type","node"]
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "edge_id": {"$ref":"#/$defs/id"},
+        "from": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":8,"uniqueItems":true},
+        "to": {"$ref":"#/$defs/id"}
+      },
+      "additionalProperties": false,
+      "required": ["edge_id","from","to"]
+    },
+    "cardOp": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {"const":"link"},
+            "from": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":8,"uniqueItems":true},
+            "to": {"$ref":"#/$defs/id"}
+          },
+          "additionalProperties": false,
+          "required": ["type","from","to"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"unlink"},"edge_id":{"$ref":"#/$defs/id"}},
+          "additionalProperties": false,
+          "required": ["type","edge_id"]
+        },
+        {
+          "type": "object",
+          "properties": {"type":{"const":"alternative"},"text":{"$ref":"#/$defs/answer"}},
+          "additionalProperties": false,
+          "required": ["type","text"]
+        }
+      ]
+    },
+    "groupState": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "row": {"$ref":"#/$defs/rowName"},
+              "groups": {"type":"integer","minimum":-1998,"maximum":1998},
+              "loose": {"type":"integer","minimum":0,"maximum":999}
+            },
+            "additionalProperties": false,
+            "required": ["row","groups","loose"]
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "removed": {"type":"integer","minimum":0,"maximum":999},
+        "difference": {"oneOf":[{"type":"null"},{"type":"integer","minimum":-1998,"maximum":1998}]}
+      },
+      "additionalProperties": false,
+      "required": ["rows","removed","difference"]
+    },
+    "leaf": {
+      "type": "object",
+      "properties": {
+        "node": {"$ref":"#/$defs/id"},
+        "value": {"oneOf":[{"$ref":"#/$defs/nodeNumber"},{"const":"covered"}]},
+        "members": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"maxItems":13,"uniqueItems":true}
+      },
+      "additionalProperties": false,
+      "required": ["node","value","members"]
+    },
+    "factorState": {
+      "type": "object",
+      "properties": {
+        "nodes": {"type":"array","items":{"$ref":"#/$defs/leaf"},"minItems":1,"maxItems":25,"uniqueItems":true},
+        "active": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":13,"uniqueItems":true},
+        "isolated": {"oneOf":[{"$ref":"#/$defs/id"},{"const":null}]}
+      },
+      "additionalProperties": false,
+      "required": ["nodes","active","isolated"]
+    },
+    "cardState": {
+      "type": "object",
+      "properties": {
+        "board_ref": {"$ref":"#/$defs/board"},
+        "visible": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":32,"uniqueItems":true},
+        "edges": {"type":"array","items":{"$ref":"#/$defs/edge"},"minItems":0,"maxItems":48,"uniqueItems":true},
+        "pending": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"maxItems":32,"uniqueItems":true}
+      },
+      "additionalProperties": false,
+      "required": ["board_ref","visible","edges","pending"]
+    },
+    "noCheck": {
+      "type": "object",
+      "properties": {"type":{"const":"record"},"status":{"const":"recorded"}},
+      "additionalProperties": false,
+      "required": ["type","status"]
+    },
+    "division": {
+      "type": "object",
+      "properties": {
+        "type": {"const":"division"},
+        "status": {"type":"string","enum":["matched","mismatch"]},
+        "row": {"$ref":"#/$defs/rowName"},
+        "value": {"type":"integer","minimum":-1998,"maximum":1998},
+        "divisor": {"type":"integer","minimum":1,"maximum":99},
+        "quotient": {"type":"integer","minimum":-1998,"maximum":1998},
+        "remainder": {"type":"integer","minimum":0,"maximum":98}
+      },
+      "additionalProperties": false,
+      "required": ["type","status","row","value","divisor","quotient","remainder"]
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "type": {"const":"product"},
+        "status": {"type":"string","enum":["matched","mismatch"]},
+        "node": {"$ref":"#/$defs/id"},
+        "value": {"$ref":"#/$defs/nodeNumber"},
+        "chosen_product": {"type":"integer","minimum":1,"maximum":99980001}
+      },
+      "additionalProperties": false,
+      "required": ["type","status","node","value","chosen_product"]
+    },
+    "argument": {
+      "type": "object",
+      "properties": {
+        "type": {"const":"justification"},
+        "status": {"type":"string","enum":["matched","mismatch","pending"]},
+        "target": {"$ref":"#/$defs/id"}
+      },
+      "additionalProperties": false,
+      "required": ["type","status","target"]
+    },
+    "review": {
+      "type": "object",
+      "properties": {"type":{"const":"reasoning"},"status":{"const":"pending"}},
+      "additionalProperties": false,
+      "required": ["type","status"]
+    },
+    "open": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"open"},
+            "tool": {"const":"grouping"},
+            "request_id": {"$ref":"#/$defs/id"},
+            "binding_ref": {"$ref":"#/$defs/id"},
+            "preset": {"$ref":"#/$defs/id"},
+            "params": {"$ref":"#/$defs/groupParams"}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","request_id","binding_ref","preset","params"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"open"},
+            "tool": {"const":"factor-tree"},
+            "request_id": {"$ref":"#/$defs/id"},
+            "binding_ref": {"$ref":"#/$defs/id"},
+            "preset": {"$ref":"#/$defs/id"},
+            "params": {"$ref":"#/$defs/factorParams"}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","request_id","binding_ref","preset","params"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"open"},
+            "tool": {"const":"condition-cards"},
+            "request_id": {"$ref":"#/$defs/id"},
+            "binding_ref": {"$ref":"#/$defs/id"},
+            "preset": {"$ref":"#/$defs/id"},
+            "params": {"$ref":"#/$defs/cardParams"}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","request_id","binding_ref","preset","params"]
+        }
+      ]
+    },
+    "act": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"act"},
+            "tool": {"const":"grouping"},
+            "event_id": {"$ref":"#/$defs/id"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "expected_revision": {"$ref":"#/$defs/revision"},
+            "op": {"oneOf":[{"$ref":"#/$defs/common"},{"$ref":"#/$defs/groupOp"}]}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","event_id","scene_id","expected_revision","op"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"act"},
+            "tool": {"const":"factor-tree"},
+            "event_id": {"$ref":"#/$defs/id"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "expected_revision": {"$ref":"#/$defs/revision"},
+            "op": {"oneOf":[{"$ref":"#/$defs/common"},{"$ref":"#/$defs/factorOp"}]}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","event_id","scene_id","expected_revision","op"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"act"},
+            "tool": {"const":"condition-cards"},
+            "event_id": {"$ref":"#/$defs/id"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "expected_revision": {"$ref":"#/$defs/revision"},
+            "op": {"oneOf":[{"$ref":"#/$defs/common"},{"$ref":"#/$defs/cardOp"}]}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","event_id","scene_id","expected_revision","op"]
+        }
+      ]
+    },
+    "assistance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "condition": {"const":"helped"},
+            "help_refs": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":1,"maxItems":64,"uniqueItems":true}
+          },
+          "additionalProperties": false,
+          "required": ["condition","help_refs"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "condition": {"type":"string","enum":["independent","unknown"]},
+            "help_refs": {"type":"array","items":{"$ref":"#/$defs/id"},"minItems":0,"maxItems":0,"uniqueItems":true}
+          },
+          "additionalProperties": false,
+          "required": ["condition","help_refs"]
+        }
+      ]
+    },
+    "evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"evidence"},
+            "tool": {"const":"grouping"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "event_id": {"$ref":"#/$defs/id"},
+            "attempt_id": {"$ref":"#/$defs/id"},
+            "before": {"$ref":"#/$defs/revision"},
+            "after": {"$ref":"#/$defs/revision"},
+            "round": {"$ref":"#/$defs/round"},
+            "assistance": {"$ref":"#/$defs/assistance"},
+            "work_ref": {"$ref":"#/$defs/id"},
+            "check": {"oneOf":[{"$ref":"#/$defs/noCheck"},{"$ref":"#/$defs/review"},{"$ref":"#/$defs/division"}]},
+            "feedback": {"$ref":"#/$defs/feedback"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "kind",
+            "tool",
+            "scene_id",
+            "event_id",
+            "attempt_id",
+            "before",
+            "after",
+            "round",
+            "assistance",
+            "work_ref",
+            "check",
+            "feedback"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"evidence"},
+            "tool": {"const":"factor-tree"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "event_id": {"$ref":"#/$defs/id"},
+            "attempt_id": {"$ref":"#/$defs/id"},
+            "before": {"$ref":"#/$defs/revision"},
+            "after": {"$ref":"#/$defs/revision"},
+            "round": {"$ref":"#/$defs/round"},
+            "assistance": {"$ref":"#/$defs/assistance"},
+            "work_ref": {"$ref":"#/$defs/id"},
+            "check": {"oneOf":[{"$ref":"#/$defs/noCheck"},{"$ref":"#/$defs/review"},{"$ref":"#/$defs/product"}]},
+            "feedback": {"$ref":"#/$defs/feedback"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "kind",
+            "tool",
+            "scene_id",
+            "event_id",
+            "attempt_id",
+            "before",
+            "after",
+            "round",
+            "assistance",
+            "work_ref",
+            "check",
+            "feedback"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"evidence"},
+            "tool": {"const":"condition-cards"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "event_id": {"$ref":"#/$defs/id"},
+            "attempt_id": {"$ref":"#/$defs/id"},
+            "before": {"$ref":"#/$defs/revision"},
+            "after": {"$ref":"#/$defs/revision"},
+            "round": {"$ref":"#/$defs/round"},
+            "assistance": {"$ref":"#/$defs/assistance"},
+            "work_ref": {"$ref":"#/$defs/id"},
+            "check": {"oneOf":[{"$ref":"#/$defs/noCheck"},{"$ref":"#/$defs/review"},{"$ref":"#/$defs/argument"}]},
+            "feedback": {"$ref":"#/$defs/feedback"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "kind",
+            "tool",
+            "scene_id",
+            "event_id",
+            "attempt_id",
+            "before",
+            "after",
+            "round",
+            "assistance",
+            "work_ref",
+            "check",
+            "feedback"
+          ]
+        }
+      ]
+    },
+    "feedback": {"type":"string","enum":["recorded","retry","explain","await-review","restore","ask-teacher"]},
+    "scene": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"scene"},
+            "tool": {"const":"grouping"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "revision": {"$ref":"#/$defs/revision"},
+            "phase": {"$ref":"#/$defs/phase"},
+            "layout": {"$ref":"#/$defs/layout"},
+            "preset": {"$ref":"#/$defs/id"},
+            "edition": {"$ref":"#/$defs/id"},
+            "attempt_id": {"$ref":"#/$defs/id"},
+            "round": {"$ref":"#/$defs/round"},
+            "event_ref": {"oneOf":[{"$ref":"#/$defs/id"},{"const":null}]},
+            "state": {"$ref":"#/$defs/groupState"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "kind",
+            "tool",
+            "scene_id",
+            "revision",
+            "phase",
+            "layout",
+            "preset",
+            "edition",
+            "attempt_id",
+            "round",
+            "event_ref",
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"scene"},
+            "tool": {"const":"factor-tree"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "revision": {"$ref":"#/$defs/revision"},
+            "phase": {"$ref":"#/$defs/phase"},
+            "layout": {"$ref":"#/$defs/layout"},
+            "preset": {"$ref":"#/$defs/id"},
+            "edition": {"$ref":"#/$defs/id"},
+            "attempt_id": {"$ref":"#/$defs/id"},
+            "round": {"$ref":"#/$defs/round"},
+            "event_ref": {"oneOf":[{"$ref":"#/$defs/id"},{"const":null}]},
+            "state": {"$ref":"#/$defs/factorState"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "kind",
+            "tool",
+            "scene_id",
+            "revision",
+            "phase",
+            "layout",
+            "preset",
+            "edition",
+            "attempt_id",
+            "round",
+            "event_ref",
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"scene"},
+            "tool": {"const":"condition-cards"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "revision": {"$ref":"#/$defs/revision"},
+            "phase": {"$ref":"#/$defs/phase"},
+            "layout": {"$ref":"#/$defs/layout"},
+            "preset": {"$ref":"#/$defs/id"},
+            "edition": {"$ref":"#/$defs/id"},
+            "attempt_id": {"$ref":"#/$defs/id"},
+            "round": {"$ref":"#/$defs/round"},
+            "event_ref": {"oneOf":[{"$ref":"#/$defs/id"},{"const":null}]},
+            "state": {"$ref":"#/$defs/cardState"}
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "kind",
+            "tool",
+            "scene_id",
+            "revision",
+            "phase",
+            "layout",
+            "preset",
+            "edition",
+            "attempt_id",
+            "round",
+            "event_ref",
+            "state"
+          ]
+        }
+      ]
+    },
+    "view": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"view"},
+            "tool": {"const":"grouping"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "revision": {"$ref":"#/$defs/revision"},
+            "layout": {"$ref":"#/$defs/layout"},
+            "phase": {"$ref":"#/$defs/phase"},
+            "question_ref": {"$ref":"#/$defs/id"},
+            "visible": {"$ref":"#/$defs/groupState"},
+            "feedback": {"$ref":"#/$defs/feedback"}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","scene_id","revision","layout","phase","question_ref","visible","feedback"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"view"},
+            "tool": {"const":"factor-tree"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "revision": {"$ref":"#/$defs/revision"},
+            "layout": {"$ref":"#/$defs/layout"},
+            "phase": {"$ref":"#/$defs/phase"},
+            "question_ref": {"$ref":"#/$defs/id"},
+            "visible": {"$ref":"#/$defs/factorState"},
+            "feedback": {"$ref":"#/$defs/feedback"}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","scene_id","revision","layout","phase","question_ref","visible","feedback"]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {"$ref":"#/$defs/toolVersion"},
+            "kind": {"const":"view"},
+            "tool": {"const":"condition-cards"},
+            "scene_id": {"$ref":"#/$defs/id"},
+            "revision": {"$ref":"#/$defs/revision"},
+            "layout": {"$ref":"#/$defs/layout"},
+            "phase": {"$ref":"#/$defs/phase"},
+            "question_ref": {"$ref":"#/$defs/id"},
+            "visible": {"$ref":"#/$defs/cardState"},
+            "feedback": {"$ref":"#/$defs/feedback"}
+          },
+          "additionalProperties": false,
+          "required": ["v","kind","tool","scene_id","revision","layout","phase","question_ref","visible","feedback"]
+        }
+      ]
+    },
+    "restore": {
+      "type": "object",
+      "properties": {
+        "v": {"$ref":"#/$defs/toolVersion"},
+        "kind": {"const":"restore"},
+        "request_id": {"$ref":"#/$defs/id"},
+        "binding_ref": {"$ref":"#/$defs/id"},
+        "scene_id": {"$ref":"#/$defs/id"},
+        "scene_revision": {"$ref":"#/$defs/revision"},
+        "checkpoint_id": {"$ref":"#/$defs/id"},
+        "checkpoint_revision": {"type":"integer","minimum":1,"maximum":2147483647},
+        "result_ref": {"$ref":"#/$defs/id"}
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "kind",
+        "request_id",
+        "binding_ref",
+        "scene_id",
+        "scene_revision",
+        "checkpoint_id",
+        "checkpoint_revision",
+        "result_ref"
+      ]
+    }
+  }
+}

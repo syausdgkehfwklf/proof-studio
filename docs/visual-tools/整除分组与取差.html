@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>整除分组与取差 · 证明实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202641;--sub:#606985;--line:#dfe3f1;--violet:#5848d9;--wash:#eeecff;--mint:#008778}
+body{margin:0;background:linear-gradient(150deg,#f0f2ff,transparent 45%),#f6f7fc;color:var(--ink);min-height:100vh;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 14px;border:1px solid var(--line);border-radius:11px;background:white;font-weight:600;font-size:14px;cursor:pointer;transition:background .16s,box-shadow .16s,transform .16s}
+button:enabled:hover{background:#f0efff;border-color:#bab4f1;color:var(--violet)}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{cursor:default;color:#959bb0}
+:focus-visible{outline:3px solid #8c82ff;outline-offset:3px}
+button.primary{background:var(--violet);color:white;border-color:transparent;box-shadow:0 3px 9px #4d39c124;padding-inline:20px}
+button.primary:hover{background:#4434bf;color:white}
+button.subtle{background:var(--wash);color:#5040c8;border-color:transparent}
+button.quiet{background:transparent;border-color:transparent;padding:6px 10px}
+button.help{color:#8b5508;background:#fff6de;border-color:#ffe9b7}
+button.help:hover{background:#feeab3;color:#825315}
+.ico{display:inline-block;width:18px;height:18px;flex:none;vertical-align:-.2em}
+.row,nav,.brand,.wrap,.steps,.step,.actions,.mode,.formula,.lead,.tools,.part,.status,.numbers,.batch,.tray,.pile,.pileInner,.pileLabel,.tally,.hint,.end,.question,.line,.note,.recordHead{display:flex;align-items:center}
+.wrap{max-width:1160px;margin:auto;width:92%;justify-content:space-between}
+nav{height:68px;background:#ffffffed;border-bottom:1px solid #e6e8f2}
+.brand{gap:11px;font-size:20px;letter-spacing:.3px;font-weight:750}
+.mark{width:36px;height:36px}
+.brand small{border-left:1px solid var(--line);padding-left:16px;margin-left:6px;color:var(--sub);font-size:14px;font-weight:500}
+.actions{gap:10px;flex-wrap:wrap}
+main{width:92%;max-width:1160px;margin:0 auto;padding:28px 0 22px}
+.lead,.end,.line,.tools,.recordHead{justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,2.3vw,32px);letter-spacing:-.5px;line-height:1.4}
+h2{font-size:21px}
+.lead{margin-bottom:22px}
+.steps{gap:15px}
+.step{gap:8px;color:#737b94;white-space:nowrap;font-size:14px}
+.step b,.tag,.token{display:inline-grid;place-items:center}
+.step b{width:27px;height:27px;border-radius:50%;background:#e6e9f4;font-size:13px;font-weight:600}
+.step.current{color:var(--violet);font-weight:bold}
+.step.current b{background:var(--violet);color:white;box-shadow:0 0 0 4px #e3e0ff}
+.step.past{color:var(--mint)}
+.step.past b{background:#d7f6ec}
+.steps i{height:1px;background:#cfd5e7;width:33px}
+.board{border-radius:23px;background:white;box-shadow:0 12px 35px #252f7010,0 2px 5px #26215d05;border:1px solid var(--line);overflow:hidden}
+.tools{padding:17px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.part{gap:17px}
+.formula{gap:10px;font-size:26px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.formula span{color:var(--violet)}
+.formula .teal{color:var(--mint)}
+.formula em{font-style:normal;color:#737992;font-size:21px}
+.size{border-left:1px solid #d8dceb;padding-left:17px;color:var(--sub);white-space:nowrap}
+.size strong{font-size:21px;color:var(--ink);margin:0 4px}
+.canvas{background-color:#f7f8ff;background-image:radial-gradient(#dce0f6 .85px,transparent 1px);background-size:16px 16px;padding:22px 26px;display:grid;gap:16px}
+.sheet{--c:var(--violet);--rim:#c1bbfb;--pale:#f4f3ff;--light:#9688ff;--dark:#4932b9;display:grid;grid-template-columns:114px minmax(220px,28%) 54px 1fr;gap:12px;align-items:center;background:white;border-radius:17px;padding:18px 20px;border:1px solid #dfe2f1;box-shadow:0 3px 7px #23205305}
+.sheet.b{--c:var(--mint);--rim:#99d8cf;--pale:#edfaf7;--light:#50d8bc;--dark:#04776f}
+.sheet.difference{--c:#305cbb;--rim:#a9c6f5;--pale:#f2f7ff;--light:#73b2ff;--dark:#2153ab}
+.head{display:grid;align-content:center;justify-items:start;gap:6px}
+.tag{font-weight:bold;color:var(--c);background:var(--pale);border-radius:8px;min-height:26px;padding:2px 10px;font-size:13px}
+.n{font-size:30px;font-weight:700;letter-spacing:-.6px;line-height:1.15}
+.unit{font-size:14px;font-weight:500;color:var(--sub);margin-left:5px}
+.pile{flex-direction:column;gap:7px;justify-content:center;min-height:125px}
+.pileInner{justify-content:center;flex-wrap:wrap;max-width:260px;gap:6px;align-content:center}
+.pileLabel,.tally{font-size:13px;color:var(--sub);gap:5px;justify-content:center}
+.pileLabel b,.tally b{color:var(--c);font-size:15px}
+.amount{text-align:center;color:var(--c);font-size:26px;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums}
+.amount small{display:block;color:var(--sub);font-size:13px;font-weight:500}
+.token{width:20px;height:20px;min-height:0;padding:0;border-radius:50%;border:none;background:radial-gradient(circle at 31% 23%,#ffffff80 0 6%,transparent 14%),linear-gradient(145deg,var(--light),var(--c) 75%);box-shadow:inset 0 1px 1px #ffffff80,inset 0 -2px 2px var(--dark),0 2px 2px #20295720;flex-shrink:0}
+.token[data-piece],.batch[data-piece]{touch-action:none;cursor:grab;user-select:none}
+.token[data-piece]:hover{filter:brightness(1.12);transform:translateY(-2px);background:linear-gradient(145deg,var(--light),var(--c))}
+.ghost{background:transparent;border:1.5px dashed var(--rim);box-shadow:none}
+.transfer{display:grid;justify-items:center;gap:6px}
+.transfer .ico{width:25px;height:25px;color:var(--rim)}
+.transfer button{height:38px;width:42px;padding:0;color:var(--c);background:var(--pale);border-color:transparent}
+.transfer button .ico{color:var(--c);width:21px}
+.transfer small{font-size:12px;color:var(--sub)}
+.tray{background:var(--pale);border:1.5px dashed var(--rim);border-radius:13px;min-height:126px;justify-content:center;gap:12px;padding:14px;flex-wrap:wrap;align-content:center;transition:background .18s}
+.tray.activeDrop{outline:3px solid var(--c);outline-offset:1px;background:#fff}
+.placeholder{display:flex;align-items:center;gap:15px;color:var(--c);text-align:left}
+.placeholder small,.caption{display:block;font-size:13px;color:var(--sub);font-weight:400;margin-top:3px}
+.batch{display:grid;gap:4px;grid-template-columns:repeat(var(--cols),16px);background:white;border:1px solid var(--rim);border-radius:11px;padding:8px;justify-content:center;min-height:42px;color:var(--c);font-weight:600}
+.batch.dummy{background:transparent;border-style:dashed}
+.batch .token{height:16px;width:16px}
+.batch.big{display:flex;font-size:14px}
+.batch.gone{opacity:.34;box-shadow:none;position:relative}
+.batch.gone:after{content:"";position:absolute;width:80%;height:2px;left:10%;background:var(--c);transform:rotate(-27deg)}
+.batch[data-piece]:hover{box-shadow:0 2px 8px #31365525;border-color:var(--c)}
+.tray .arrive{animation:arrive .24s ease-out}
+.tray .depart{animation:depart .36s ease-in-out}
+@keyframes depart{from{opacity:1}50%{opacity:.75;transform:translateY(5px) scale(.9)}}
+.reflection{color:var(--violet);background:#f3f2ff;border-radius:10px;padding:11px 14px;margin-top:12px;font-weight:600}
+@keyframes arrive{from{transform:translateY(-6px) scale(.93);opacity:.25}}
+.flying{pointer-events:none;position:fixed;z-index:15;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 5px #25235030)}
+.tally{width:100%;gap:8px}
+.status{grid-column:1/-1;flex-wrap:wrap;gap:9px;padding-top:12px;border-top:1px solid #eef0f7;font-size:14px}
+.status .right{margin-left:auto}
+.status button{min-height:34px;padding-block:5px}
+.correct{color:var(--mint);font-weight:600}
+.equation{font-size:17px;font-variant-numeric:tabular-nums;font-weight:600}
+.error{color:#a04808;font-weight:500;font-size:14px}
+.sheet.compact{grid-template-columns:114px 1fr;min-height:112px}
+.compact .head{grid-row:1}
+.numbers{gap:10px;flex-wrap:wrap;font-size:17px;font-weight:600}
+.numbers label{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--sub)}
+input,textarea{padding:9px 12px;background:white;border:1px solid #cdd3e6;border-radius:9px;min-width:0;font-size:16px}
+.numbers input{width:82px;text-align:center}
+textarea{width:100%;resize:vertical;min-height:85px;display:block;margin:12px 0}
+.hint,.note{align-items:flex-start;gap:9px;padding:13px 26px;background:#fff8e5;color:#865515;font-size:14px}
+.hint button{margin-left:auto;padding:0;min-height:20px}
+.hint .ico,.note .ico{margin-top:2px}
+.foot{padding:22px 26px 24px;border-top:1px solid var(--line)}
+.question{gap:8px;font-size:14px;color:var(--violet);font-weight:650;margin-bottom:7px}
+.ask{font-weight:650;font-size:18px}
+.choices{gap:10px;display:flex;flex-wrap:wrap;margin-top:17px}
+.choices button{min-height:44px;padding-inline:22px;border-radius:12px;color:#4137a4;border-color:#d6d1fa;background:#faf9ff;font-size:15px}
+.choices button:hover{background:var(--wash)}
+.choices button:last-child{color:var(--sub);border-color:var(--line);background:white}
+.choices button:last-child:hover{background:#f5f7fd}
+.note{margin:16px auto 0;background:transparent;justify-content:center;padding:0;color:var(--sub);font-size:13px}
+.foot .actions{margin-top:14px}
+.status .actions{gap:6px}
+.own{white-space:pre-wrap;overflow-wrap:anywhere;margin:9px 0 0;padding:11px 14px;border-left:3px solid var(--violet);background:#f7f7ff}
+dialog{width:min(92vw,570px);max-height:88dvh;overflow:auto;border:none;padding:25px;border-radius:20px;color:var(--ink);box-shadow:0 24px 70px #17173930}
+dialog::backdrop{background:#18163861;backdrop-filter:blur(3px)}
+dialog .line{margin-bottom:15px}
+dialog .actions,dialog .end{margin-top:19px}
+.mode{background:#f2f3fc;border-radius:12px;padding:4px;margin:16px 0}
+.mode button{flex:1;background:none;border:none}
+.mode .on{box-shadow:0 1px 6px #2f26791a;color:var(--violet);background:white}
+.fields{display:flex;gap:12px;margin:14px 0}
+.fields label{min-width:0;color:var(--sub);font-size:14px}
+.fields input{width:100%;margin-top:6px;color:var(--ink)}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.examples button{font-size:13px;padding:6px 11px;min-height:34px}
+ol{padding-left:22px}
+li{margin:10px 0}
+.recordHead{margin:16px 0 4px;color:var(--violet);font-weight:bold}
+.entry{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #eceef5;font-size:14px}
+.entry strong{flex-shrink:0;min-width:56px}
+.entry span{white-space:pre-wrap;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:950px){
+  .sheet{grid-template-columns:83px minmax(178px,30%) 42px 1fr;padding:14px;gap:8px}
+  .tray{gap:8px;padding:10px}.pileInner{gap:5px}.pileInner .token{height:18px;width:18px}
+  .tools,.foot{padding:16px 18px}.canvas{padding:17px}
+  .steps{gap:10px}.steps i{width:19px}.part{gap:10px}
+}
+@media(max-width:760px){
+  nav{height:57px}.brand{font-size:17px;gap:7px}.brand small{display:none}.mark{width:30px;height:30px}
+  .wrap,main{width:94%}main{padding:16px 0}.lead{flex-direction:column;align-items:flex-start;margin:0 5px 16px;gap:12px}
+  .steps{width:100%;justify-content:space-between;gap:8px}.step{font-size:13px;gap:6px}.step b{width:23px;height:23px}
+  .steps i{flex:auto}.board{border-radius:17px}
+  .tools{padding:11px 13px;gap:8px}.part{width:100%;gap:12px}.size{padding-left:12px;font-size:13px}.size strong{font-size:18px}
+  .formula{font-size:22px;gap:6px}.part button{margin-left:auto}.tools .actions{gap:1px}
+  button,button.quiet{padding:6px 9px;font-size:13px;min-height:34px;gap:5px}.actions{gap:4px}
+  .canvas{padding:11px;gap:10px}.sheet,.sheet.compact{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:9px;padding:12px;border-radius:13px}
+  .head{display:flex;align-items:center;gap:9px;grid-column:1/-1}.n{font-size:20px}.unit{font-size:13px}.tag{font-size:12px;min-height:22px}
+  .pile{min-height:95px}.pileInner{gap:4px;max-width:178px}.pileInner .token{height:16px;width:16px}.amount{font-size:22px}
+  .tray{min-height:105px;gap:5px;padding:7px}.batch{grid-template-columns:repeat(var(--cols),11px);gap:2px;border-radius:6px;padding:5px;min-height:20px}
+  .batch .token{width:11px;height:11px}
+  .placeholder{flex-direction:column;gap:5px;font-size:13px;text-align:center}.placeholder small{display:none}
+  .transfer button{width:34px;height:35px}.status .actions{gap:4px}.tally{flex-wrap:wrap;gap:3px;font-size:12px}
+  .tally b{font-size:13px}.numbers{grid-column:1/-1;gap:7px;font-size:15px}.numbers input{width:66px;padding-inline:6px}
+  .numbers label{font-size:13px;gap:4px}.equation{font-size:15px}.correct{font-size:13px}
+  .foot{padding:16px}.ask{font-size:16px}.choices{gap:7px;margin-top:12px}.choices button{flex:auto;min-height:39px;padding:6px;font-size:14px}
+  .hint{padding:11px 14px}.end{flex-wrap:wrap}.note{font-size:12px;padding:0 10px}
+  dialog{padding:18px}.fields{gap:8px}
+}
+@media(max-width:390px){
+  nav button .ico,.choices .ico{display:none}.part{gap:7px;flex-wrap:wrap}.actions{gap:3px}.sheet{padding:10px;gap:6px}
+  .tools{gap:4px}.status button{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="./practice.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+        <rect x="1" y="1" width="38" height="38" rx="12" fill="#5848d9"/>
+        <path d="m10 14 10-5 10 5-10 5zm0 7 10 5 10-5m-20 7 10 5 10-5" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="m10 28 10 5 10-5" stroke="#72ecd1" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      证明实验室<small>数论基础</small>
+    </div>
+    <div class="actions" id="nav"></div>
+  </div>
+</nav>
+<main>
+  <header class="lead"><h1>整除分组与取差</h1><div class="steps" id="steps"></div></header>
+  <section class="board" aria-label="分组实验区">
+    <div class="tools" id="tools"></div>
+    <div id="hint" aria-live="polite"></div>
+    <div class="canvas" id="canvas"></div>
+    <section class="foot" id="foot" aria-label="当前任务"></section>
+  </section>
+  <div class="note" id="note"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script src="./practice.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const icons = {
+  guide:'M9 5C6 4 4 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M9 5l3 1',
+  log:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',
+  undo:'M4 10h10a6 6 0 0 1 0 12M4 10l6-6M4 10l6 6',
+  reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+  hint:'M9 17c0-5-4-4-4-9a7 7 0 1 1 14 0c0 5-4 4-4 9ZM10 21h4',
+  swap:'M3 7h17l-4-4m5 14H4l4 4',
+  arrow:'M4 12h16m-6-6 6 6-6 6',
+  cross:'M6 6l12 12M6 18 18 6',
+  ok:'m4 12 5 5L20 6',
+  ask:'M9 8a3 3 0 1 1 4 3c-1 .6-1 1-1 2m0 3v.3M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  edit:'m15 5 4 4M4 16 17 3l4 4-13 13H4z',
+  hand:'M8 13V4a1.7 1.7 0 0 1 3.4 0v7-3a1.7 1.7 0 0 1 3.4 0v3-2a1.7 1.7 0 0 1 3.4 0v3-1a1.7 1.7 0 0 1 3.4 0v4c0 4-3 7-7 7h-2c-2 0-4-1-5-3l-5-6q0-3 3-2z',
+  info:'M12 11v5m0-9v.3M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'
+};
+const icon = key => key ? `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[key]}"/></svg>` : '';
+const btn = (id,title,symbol='',cls='',attrs='') =>
+  `<button type="button" class="${cls}" data-action="${id}" ${attrs}>${icon(symbol)}${title}</button>`;
+const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt = n => String(n).replace('-','−');
+const term = n => n<0 ? '('+fmt(n)+')' : fmt(n);
+const total = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
+const examples = [
+  ['整组取差',30,12,6],['换个除数',12,9,3],['负差',12,30,6],['零差',12,12,6],
+  ['两数都有余数',14,8,3],['有余数',26,null,4],['负整数',-7,null,4],['整除',24,null,6]
+];
+const names = {a:'被减数',b:'减数',difference:'差'};
+const records = [];
+let scene, state, prediction, explanation, draft, stack, hint, nextMode;
+const division = (x,d) => {
+  const q = Math.floor(x/d);
+  return {quotient:q,remainder:x-q*d};
+};
+const isDiff = () => scene.b!==null;
+const value = row => row==='difference' ? scene.a-scene.b : scene[row];
+const label = row => isDiff() ? names[row] : '被除数';
+const graphic = row => value(row)>0 && value(row)<=60 && scene.d<=12 && Math.floor(value(row)/scene.d)<=12;
+const rows = () => isDiff() ? ['a','b'] : ['a'];
+const equation = p => p.b===null ? fmt(p.a)+' ÷ '+p.d : fmt(p.a)+' − '+term(p.b)+'　每组 '+p.d+' 枚';
+const fact = (n,d,q,r) => fmt(n)+' = '+d+' × '+term(q)+(r?' + '+r:'');
+const grouped = row => state[row].ok;
+const ready = () => rows().every(grouped);
+const removable = () => isDiff() && ready() && scene.a>=scene.b && scene.b>0 && !state.a.r && !state.b.r;
+const complete = () => isDiff() ? grouped('difference') : grouped('a');
+const phase = () => explanation?'review':!prediction?'predict':complete()?'explain':ready()?'subtract':'arrange';
+const emptyRow = () => ({moved:0,ok:false,typed:false,groups:'',loose:'',error:''});
+function restart(){
+  state={a:emptyRow(),b:emptyRow(),difference:emptyRow(),taken:0,removedIndices:[],subtracted:false};
+  prediction=''; explanation=''; draft=''; stack=[]; hint='';
+}
+// Mirrors the grouping entries in catalog.json for direct, offline file use.
+function groupingSpec(a,b,d){
+  if(a===30&&b===12&&d===6)return {preset:'difference-6',round:'practice'};
+  if(a===12&&b===9&&d===3)return {preset:'difference-3',round:'transfer'};
+  if(a===26&&b===null&&d===4)return {preset:'remainder-4',round:'support'};
+  return {preset:'local-grouping',round:'practice'};
+}
+function openScene(a,b,d){
+  scene={id:'local-'+(records.length+1),a,b,d,...groupingSpec(a,b,d),revision:0,attempt:1,helps:[]};
+  records.push({scene,events:[]});
+  restart();
+  progress.begin();
+  render();
+}
+// Local, append-only practice messages. No classroom identity, authorisation or mastery inference.
+function record(op,check={type:'record',status:'recorded'},feedback='recorded'){
+  const before=scene.revision++;
+  const shared={v:'visual/1',tool:'grouping',scene_id:scene.id,event_id:scene.id+'-e'+(before+1)};
+  const act={...shared,kind:'act',expected_revision:before,op};
+  const assistance={condition:scene.helps.length?'helped':'unknown',help_refs:[...scene.helps]};
+  const evidence={...shared,kind:'evidence',attempt_id:scene.id+'-try'+scene.attempt,before,after:before+1,
+    round:scene.round,assistance,work_ref:'work-'+shared.event_id,check,feedback};
+  progress.log({act,evidence,extra:op.type==='arrange'?{fields:rowFields()}:undefined});
+  return shared.event_id;
+}
+// Piece moves are drafts. Only an explicit check submits an arrangement.
+function save(op,check,feedback){
+  const event=op ? record(op,check,feedback) : null;
+  stack.push({state:structuredClone(state),event});
+}
+function undo(){
+  if(explanation || !stack.length) return;
+  const prev=stack.pop();
+  state=prev.state;
+  if(prev.event) record({type:'undo',target_event:prev.event});
+  else progress.current.moves.push('undo');
+}
+function integer(text,min,max){
+  const s=text.trim().replace('−','-');
+  if(!/^[+-]?\d+$/.test(s)) return null;
+  const n=Number(s);
+  return n>=min && n<=max ? n : null;
+}
+function move(row,batch){
+  const t=state[row], n=value(row);
+  if(!prediction || t.ok || t.typed || !graphic(row) || t.moved>=n) return;
+  const count=batch ? scene.d-t.moved%scene.d : 1;
+  if(count>n-t.moved) return;
+  save();
+  progress.current.moves.push([row,batch]);
+  t.moved+=count;
+  t.error='';
+}
+function checkRow(row){
+  const t=state[row], n=value(row), d=scene.d;
+  if(!prediction || t.ok || (row==='difference'&&!state.subtracted)) return;
+  const typing=t.typed || !graphic(row);
+  const q=typing ? integer(t.groups,-1998,1998) : Math.floor(t.moved/d);
+  const r=typing ? integer(t.loose,0,999) : n-q*d;
+  if(q===null || r===null){
+    t.error='请填整数。组数范围为 −1998 到 1998，散余数为 0 到 999。';
+    return;
+  }
+  const exact=division(n,d);
+  const ok=exact.quotient===q && exact.remainder===r;
+  const final=!isDiff() || row==='difference';
+  save({type:'arrange',row,groups:q,loose:r},
+       {type:'division',row,value:n,divisor:d,...exact,status:ok?'matched':'mismatch'},
+       !ok?'retry':final?'explain':'recorded');
+  if(!ok){
+    t.error=q*d+r!==n ? '把整组和散余加起来，能还原这一行的数吗？' :
+      t.moved%d && !typing ? '未满一组的棋子也算散余，试着把这一组补齐。' : '散着的棋子还能再凑一整组吗？';
+    return;
+  }
+  Object.assign(t,{ok:true,q,r,moved:graphic(row)?q*d:0,error:''});
+}
+function take(count,index){
+  if(!removable() || state.subtracted || !Number.isInteger(count) || count<1 || count>state.b.q-state.taken) return;
+  if(index!==undefined && (index<0 || index>=state.a.q || state.removedIndices.includes(index))) return;
+  const next=state.taken+count;
+  const done=next===state.b.q;
+  const n=scene.a-scene.b;
+  const check=done?{type:'division',row:'difference',value:n,divisor:scene.d,...division(n,scene.d),status:'matched'}:undefined;
+  save({type:'remove',count},check,done?'explain':'recorded');
+  progress.current.events.at(-1).extra={index};
+  if(graphic('a') && !state.a.typed){
+    if(index!==undefined) state.removedIndices.push(index);
+    for(let i=0;state.removedIndices.length<next;i++){
+      if(!state.removedIndices.includes(i)) state.removedIndices.push(i);
+    }
+  }
+  state.taken=next;
+  if(done) Object.assign(state.difference,{ok:true,q:state.a.q-next,r:0});
+}
+function subtract(){
+  if(!ready() || !isDiff() || state.taken || state.subtracted) return;
+  save({type:'subtract'});
+  state.subtracted=true;
+}
+function askHint(){
+  if(phase()==='review') return;
+  const key=phase();
+  const messages={
+    predict:['先想想每一行能否分成整组。','不用先算出答案，也可以选择“还不确定”。'],
+    arrange:['每满一组，就把它和剩下的棋子分开看。','组数可以是负整数。散余数要从 0 开始，而且小于每组的数量。'],
+    subtract:state.subtracted?['把差看成一个新的整数，再来分组。','试着用每组数量乘一个整数，再加上非负的散余数。']:
+      ['按被减数、减数的顺序取差。','如果两行都是整组，每组的大小在取差时会改变吗？'],
+    explain:isDiff()?['比较两行的组数和散余数，哪些部分在相减时消去了？','试着把两行分别写成每组数量乘组数，再加上散余数。']:
+      ['先说清楚每一组有多少枚，还有几枚没成组。','散余数与“恰好分完”有什么关系？']
+  };
+  const prefix='hint-'+key+'-'+Number(state.subtracted)+'-';
+  const idx=scene.helps.includes(prefix+1)?2:1;
+  const ref=prefix+idx;
+  hint=messages[key][idx-1];
+  if(!scene.helps.includes(ref)) scene.helps.push(ref);
+  record({type:'ask-hint'});
+  Object.assign(progress.current.events.at(-1),{ref,hint});
+}
+
+function question(){
+  const {a,b,d}=scene;
+  if(!isDiff()) return a<0 ? `${fmt(a)} 能被 ${d} 整除吗？` : `把 ${a} 枚棋子按每组 ${d} 枚分组，能刚好分完吗？`;
+  if(a>=b && b>0 && a%d===0 && b%d===0)
+    return `从 ${a} 枚棋子中整组拿走 ${b} 枚，剩下的还能按 ${d} 枚一组分完吗？`;
+  return `${fmt(a)} − ${term(b)} 的结果能被 ${d} 整除吗？`;
+}
+function steps(){
+  const list=[['predict','预测'],['arrange','分组'],...(isDiff()?[['subtract','取差']]:[]),['explain','解释']];
+  const at=phase()==='review'?list.length:list.findIndex(([k])=>k===phase());
+  $('steps').innerHTML=list.map(([,name],i)=>
+    `<span class="step ${i===at?'current':i<at?'past':''}" ${i===at?'aria-current="step"':''}><b>${i<at?icon('ok'):i+1}</b>${name}</span>`
+  ).join('<i></i>');
+}
+function tools(){
+  $('nav').innerHTML=btn('guide','操作指南','guide','quiet')+btn('records','学习记录','log');
+  $('tools').innerHTML=`<div class="part">
+    <div class="formula"><span>${fmt(scene.a)}</span>${isDiff()?`<em>−</em><span class="teal">${term(scene.b)}</span>`:''}</div>
+    <div class="size">每组<strong>${scene.d}</strong>枚</div>${btn('settings','换数字','swap','subtle')}</div>
+    <div class="actions">${btn('undo','撤销','undo','quiet',stack.length&&!explanation?'':'disabled')}
+    ${btn('reset','重置','reset','quiet',scene.revision?'':'disabled')}
+    ${explanation?'':btn('hint','提示','hint','help')}</div>`;
+  $('hint').innerHTML=hint ? `<div class="hint">${icon('hint')}${hint}${btn('hide','','cross','quiet','aria-label="收起提示"')}</div>` : '';
+}
+const piece = (blank=false)=>`<span class="token ${blank?'ghost':''}" aria-hidden="true"></span>`;
+function batch(size,filled=size,mode='',i=0){
+  const cols=size<=3?size:size<=4?2:size<=6?3:size<=8?4:size===9?3:4;
+  const attrs=mode==='take' ? `data-piece="take" data-action="take" data-index="${i}" aria-label="移走第 ${i+1} 组"` : '';
+  const tag=attrs?'button':'div';
+  return `<${tag} class="batch ${mode}" ${attrs} style="--cols:${cols}">${total(size,j=>piece(j>=filled))}</${tag}>`;
+}
+function pile(row){
+  const t=state[row], n=value(row), d=scene.d;
+  const left=n-t.moved, q=Math.floor(t.moved/d), partial=t.moved%d;
+  const interactive=prediction&&!t.ok;
+  const taking=removable()&&!complete()&&!state.subtracted&&graphic('a')&&graphic('b')&&!state.a.typed&&!state.b.typed;
+  const removed=state.taken && row!=='difference'?state.taken:0;
+  const target=taking && row==='b';
+  const enabled=interactive && left>=d-partial;
+  const balls=total(left,i=>interactive ?
+    `<button data-piece="single" data-action="single" class="token" tabindex="${i?'-1':'0'}" aria-label="移入一枚${label(row)}棋子"></button>` : piece());
+  const gone=i=>row==='a'?state.removedIndices.includes(i):i<removed;
+  let groups=total(q,i=>batch(d,d,gone(i)?'gone':taking && row==='a'?'take':'',i));
+  if(partial) groups+=batch(d,partial);
+  if(!groups && !t.ok){
+    groups=`<div class="placeholder">${batch(d,0,'dummy')}<div><strong>整组区</strong>
+      <small>${prediction?'把左边的棋子拖到这里':'每组放 '+d+' 枚棋子'}</small></div></div>`;
+  }else{
+    const title=target?'待移走':removed?(row==='b'?'已配对':'剩下'):'整组';
+    const shown=removed && row==='b' && !target ? removed : q-removed;
+    groups+=`<div class="tally">${title} <b>${shown}</b> 组 ${partial?' · 未满一组 '+partial+' 枚':''}</div>`;
+  }
+  const amount=removed?(row==='a'?n-removed*d:removed*d):q;
+  const description=removed?(row==='a'?'还剩':'已移走'):'每组 '+d+' 枚';
+  const pileBody=!left&&t.ok ?
+    `<div class="amount"><small>${description}</small>${amount}<span class="unit">${removed?'枚':'组'}</span></div>` :
+    `<div class="pileInner">${balls}</div><div class="pileLabel">${t.ok?'散余':'待分'} <b>${left}</b> 枚</div>`;
+  return `<div class="pile">${pileBody}</div>
+    <div class="transfer">${enabled?
+      btn('batch','','arrow','','aria-label="补齐一组"')+'<small>补一组</small>':icon('arrow')}</div>
+    <div class="tray" data-zone="${target?'take':interactive?'single':'none'}">${groups}</div>`;
+}
+function inputs(row){
+  const t=state[row], d=scene.d;
+  if(!prediction) return `<div class="numbers">${fmt(value(row))} = ${d} × □ ＋ □ <small class="caption">预测后填写组数和散余数</small></div>`;
+  if(t.ok) return `<div class="numbers">${fact(value(row),d,t.q,t.r)}${state.taken && row!=='difference'?'　'+(row==='a'?'还剩 '+(t.q-state.taken):'已移走 '+state.taken)+' 组':''}</div>`;
+  return `<div class="numbers">${fmt(value(row))} = ${d} ×
+    <label>组数<input autocomplete="off" data-field="groups" value="${esc(t.groups)}" placeholder="？"></label>＋
+    <label>散余<input autocomplete="off" inputmode="numeric" data-field="loose" value="${esc(t.loose)}" placeholder="？"></label>
+    <span class="caption">组数可为负整数，散余数满足 0 ≤ 散余数 &lt; ${d}。</span></div>`;
+}
+function sheet(row){
+  const t=state[row], n=value(row), d=scene.d, useBalls=graphic(row)&&!t.typed;
+  const eq=t.ok?fact(n,d,t.q,t.r):'';
+  let status='';
+  if(t.ok){
+    status=`<div class="status">${useBalls&&!progress.text?`<span class="equation">${eq}</span>`:''}
+      <span class="correct">${icon('ok')} ${t.r?'余 '+t.r+'，不能整除':'余 0，可以整除'}</span></div>`;
+  }else if(prediction){
+    const loose=n-d*Math.floor(t.moved/d);
+    status=`<div class="status">
+      ${t.error?`<span class="error" role="alert">${t.error}</span>`:useBalls?
+        `<span>已成组 <b>${Math.floor(t.moved/d)}</b> 组　散余 <b>${loose}</b> 枚</span>`:''}
+      <div class="actions right">${graphic(row)?btn('toggle',t.typed?(progress.text?'逐枚分组':'摆棋子'):'填数字',t.typed?'grid':'edit','quiet'):''}
+      ${btn('check','核对分组','ok','subtle')}</div></div>`;
+  }
+  return `<section class="sheet ${row} ${useBalls&&!progress.text?'':'compact'}" data-row="${row}" aria-label="${label(row)}">
+    <div class="head"><span class="tag">${label(row)}</span><div class="n">${fmt(n)}${n>=0?'<span class="unit">枚</span>':''}</div></div>
+    ${useBalls?(progress.text?groupText(row):pile(row)):inputs(row)}${status}</section>`;
+}
+function task(){
+  const heading=(key,title)=>`<div class="question">${icon(key)}${title}</div>`;
+  const taskText=text=>`<p class="ask">${text}</p>`;
+  const {d,a,b}=scene;
+  if(!prediction){
+    return heading('ask','先猜一猜')+taskText(question())+
+      `<div class="choices">${btn('yes','能整除','ok')}${btn('no','不能整除','cross')}${btn('maybe','还不确定','ask')}</div>`;
+  }
+  const guess=`<p class="caption">${question()}　我的预测 · ${prediction}</p>`;
+  if(!ready() || (state.subtracted && !complete())){
+    const editable=(state.subtracted?['difference']:rows()).filter(row=>!grouped(row));
+    const physical=editable.some(row=>graphic(row)&&!state[row].typed);
+    const title=state.subtracted?`${fmt(a)} − ${term(b)} = ${fmt(a-b)}，再核对差的分组`:'动手分一分';
+    return heading('hand',title)+taskText(physical?(progress.text?'按行移入棋子或填写组数和散余，再逐行核对。':'把棋子拖入整组区，分好后逐行核对。'):'填写组数和散余数，再核对分组。')+guess;
+  }
+  if(!complete()){
+    const physical=removable();
+    const remaining=state.b.q-state.taken;
+    const drag=!progress.text&&physical&&graphic('a')&&graphic('b')&&!state.a.typed&&!state.b.typed;
+    return heading('swap','观察取差')+
+      taskText(physical?`还要移走 ${remaining} 组${drag?'，点紫色组或拖到绿色区。':'。'}`:
+        '按被减数减去减数的顺序取差，再检查差能否整除。')+
+      `<div class="actions">
+        ${physical?btn('take','移走一组','arrow','primary')+(remaining>1?btn('take-all','移走剩余 '+remaining+' 组'):''):''}
+        ${!state.taken?btn('subtract','计算 '+fmt(a)+' − '+term(b),'',physical?'':'primary'):''}
+        ${state.taken?`<span class="equation">${a} − ${state.taken*d} = ${a-state.taken*d}（暂余）</span>`:''}
+      </div>`+guess;
+  }
+  const r=isDiff()?state.difference:state.a;
+  const conclusion=(isDiff()?`${fmt(a)} − ${term(b)} = ${fmt(a-b)}`:fmt(a))+
+    `，${r.r?'除以 '+d+' 余 '+r.r+'，不能被 '+d+' 整除':'能被 '+d+' 整除'}。`;
+  const why=!isDiff()?'你怎样根据散余数判断能否整除？':
+    !state.a.r&&!state.b.r?'两行都能分成整组，为什么它们的差仍是每组数量的整数倍？':
+    '两行的散余数相减后发生了什么？这能说明差是否可以整除吗？';
+  const reflection=isDiff() && !state.a.r && !state.b.r ?
+    `<p class="reflection">从组数看取差　${fmt(a)} − ${term(b)} = ${d} × (${fmt(state.a.q)} − ${term(state.b.q)}) = ${d} × ${term(r.q)}</p>`:'';
+  return heading(explanation?'ok':'edit',explanation?'解释已记录 · 待复核':'说说你的理由')+
+    taskText(conclusion)+guess+(explanation?
+      `<p class="own">${esc(explanation)}</p>${reflection}<div class="actions">${btn('settings','换数字再试','swap','primary')}${btn('reset','再做一次','reset')}</div>`:
+      `<label class="caption" for="explain">${why}</label>
+       <textarea id="explain" placeholder="用自己的话解释，也可以写出还不确定的地方。">${esc(draft)}</textarea>
+       <div class="end"><span id="message" role="status" class="caption">只核对计算，解释留待讨论。</span>${btn('submit','记录解释','ok','primary')}</div>`);
+}
+function render(){
+  if(progress.restoring)return;
+  progress.persist();
+  steps(); tools();
+  $('canvas').innerHTML=rows().map(sheet).join('')+(state.subtracted?sheet('difference'):'');
+  $('foot').innerHTML=task();
+  const text=phase()==='predict'?'先选择预测，再动手验证。预测和解释将分别记录。':
+    phase()==='arrange' && $('canvas').querySelector('[data-piece]')?'可以点按单枚棋子，也可以按箭头补齐一组。未满一组的棋子计入散余。':
+    '可通过“练习进度”返回旧题。';
+  $('note').innerHTML=icon('info')+text;
+}
+
+function modal(title,body){
+  const box=$('dialog');
+  box.innerHTML=`<div class="line"><h2 id="dialogTitle">${title}</h2>${btn('close','','cross','quiet','aria-label="关闭"')}</div>`+body;
+  box.showModal();
+}
+function settings(mode=isDiff(),a=scene.a,b=scene.b??0,d=scene.d){
+  nextMode=mode;
+  const field=(id,title,n)=>`<label>${title}<input id="${id}" value="${esc(n)}" autocomplete="off"></label>`;
+  modal('换数字',
+    `<div class="mode">${btn('difference','两数取差','',mode?'on':'')}${btn('divide','单数分组','',!mode?'on':'')}</div>
+    <p>试试这些例子</p><div class="examples">${examples.map(([title,x,y,z],i)=>
+      (y!==null)===mode?btn('example',title+' · '+(mode?fmt(x)+' − '+y:fmt(x)+' ÷ '+z),'','',`data-index="${i}"`):'').join('')}</div>
+    <div class="fields">${field('a',mode?'被减数':'被除数',a)}${mode?field('b','减数',b):''}${field('d','每组数量',d)}</div>
+    <p class="caption">两数可取 −999 到 999 的整数，每组可放 1 到 99 枚。负数、零或棋子较多时，请直接填写组数和散余数。</p>
+    <p class="caption">换题后保留已提交的记录，可返回旧题继续草稿。</p><p id="invalid" role="alert" class="error"></p>
+    <div class="end">${btn('close','取消')}${btn('start','开始新题','arrow','primary')}</div>`);
+}
+function start(){
+  const a=integer($('a').value,-999,999), b=nextMode?integer($('b').value,-999,999):null;
+  const d=integer($('d').value,1,99);
+  if(a===null || (nextMode&&b===null) || d===null){
+    $('invalid').textContent=d===null?'每组数量必须是 1 到 99 的整数。':'请填写 −999 到 999 之间的整数。';
+    return;
+  }
+  $('dialog').close();
+  openScene(a,b,d);
+}
+function entry({act,evidence,hint}){
+  const op=act.op, c=evidence.check;
+  let name, content;
+  switch(op.type){
+    case 'set-view': name='视图'; content=op.layout==='text'?'文字操作':'图形操作'; break;
+    case 'predict': name='预测'; content=op.text; break;
+    case 'ask-hint': name='看提示'; content=hint; break;
+    case 'arrange':
+      name=op.row==='difference'?'差':op.row==='b'?'第二行':'第一行';
+      content=`${fmt(op.groups)} 组，散余 ${op.loose}。${c.status==='matched'?'分组成立':'需再检查'}`; break;
+    case 'remove': name='移组'; content=`移走 ${op.count} 组`+(c.status==='matched'?'，已移完，差为 '+fmt(c.value):''); break;
+    case 'subtract': name='取差'; content='按行序相减'; break;
+    case 'undo': name='撤销'; content='撤销本题第 '+op.target_event.split('-e')[1]+' 条操作'; break;
+    case 'reset': name='重置'; content='回到预测，保留已有记录'; break;
+    case 'explain': name='解释'; content=op.text+'（待复核）'; break;
+  }
+  return `<div class="entry"><strong>${evidence.after} · ${name}</strong><span>${esc(content)}</span></div>`;
+}
+function journal(){
+  let body='<p class="caption">仅显示已提交的内容和已看提示。摆放中的草稿不计为作答。可在练习进度中返回旧题。</p>';
+  for(const {scene:p,events} of records.slice().reverse()){
+    if(!events.length) continue;
+    body+=`<div class="recordHead">第 ${p.id.split('-')[1]} 题　${equation(p)}</div>`;
+    let last='',i=0;
+    for(const event of events){
+      const {attempt_id}=event.evidence;
+      if(attempt_id!==last){
+        last=attempt_id;
+        body+=`<p class="caption">第 ${++i} 次尝试</p>`;
+      }
+      body+=entry(event);
+    }
+  }
+  if(!records.some(item=>item.events.length)) body+='<p>完成第一次预测后，就能在这里看到记录。</p>';
+  modal('学习记录',body);
+}
+function guide(){
+  modal('操作指南',`<ol>
+    <li><b>先预测。</b> 选择自己现在的判断。拿不准也可以开始。</li>
+    <li><b>再分组。</b> 把单枚棋子拖进同一行的整组区，或点棋子、按箭头补齐一组。未满一组的棋子仍算散余。点“核对分组”提交这一行。</li>
+    <li><b>也可以填数字。</b> 使原数等于每组数量乘组数再加散余数。小于零的数允许负组数，散余数始终非负且小于每组数量。</li>
+    <li><b>取差。</b> 两行分好后，按提示移走整组，或按原顺序相减，再核对差的分组。单数分组直接进入解释。</li>
+    <li><b>解释观察。</b> 写下自己的理由或困惑。提交前可逐步撤销，重置会开始一次新尝试。</li>
+  </ol><p class="caption">可用 Tab 键选择按钮，用回车键操作。换数字可以尝试新的题目。演示页不联网，不向教师发送记录。</p>`);
+}
+function handle(action,el){
+  const row=el.closest('[data-row]')?.dataset.row;
+  const before=phase();
+  const box=$('dialog');
+  switch(action){
+    case 'guide': return guide();
+    case 'records': return journal();
+    case 'close': return box.close();
+    case 'settings': return settings();
+    case 'difference': case 'divide': return settings(action==='difference',$('a').value,$('b')?.value??0,$('d').value);
+    case 'example': {
+      const [,a,b,d]=examples[Number(el.dataset.index)];
+      return settings(b!==null,a,b,d);
+    }
+    case 'start': return start();
+    case 'reset': return modal('重新尝试这道题？',
+      `<p>保留已提交的预测、分组、提示和解释，清空当前草稿并回到预测。</p>
+      <div class="end">${btn('close','取消')}${btn('confirm-reset','重新开始','reset','primary')}</div>`);
+    case 'confirm-reset': box.close(); record({type:'reset'}); scene.attempt++; restart(); break;
+    case 'undo': undo(); break;
+    case 'hint': askHint(); break;
+    case 'hide': hint=''; break;
+    case 'yes': case 'no': case 'maybe':
+      if(prediction) return;
+      prediction=el.textContent;
+      record({type:'predict',text:prediction});
+      break;
+    case 'single': case 'batch': move(row,action==='batch'); break;
+    case 'check': checkRow(row); break;
+    case 'toggle':
+      state[row].typed=!state[row].typed;
+      state[row].error='';
+      break;
+    case 'take': take(1,el.dataset.index===undefined?undefined:Number(el.dataset.index)); break;
+    case 'take-all': take(state.b.q-state.taken); break;
+    case 'subtract': subtract(); break;
+    case 'submit':
+      if(!complete() || explanation) return;
+      if(!draft.trim() || Array.from(draft).length>2400){
+        $('message').textContent='请写下 1 到 2400 个字符的解释或困惑。'; $('explain').focus(); return;
+      }
+      explanation=draft;
+      record({type:'explain',text:explanation},{type:'reasoning',status:'pending'},'await-review');
+      stack=[];
+      break;
+    default: return;
+  }
+  if(before!==phase() || action==='subtract') hint='';
+  render();
+  const root=row?document.querySelector('[data-row="'+row+'"]'):document;
+  const next=root?.querySelector('[data-action="'+action+'"]:enabled');
+  if(action==='single' || action==='batch') root.querySelector('.tray .batch:last-of-type')?.classList.add('arrive');
+  if(action==='take' || action==='take-all'){
+    const first=action==='take-all'?0:state.taken-1;
+    state.removedIndices.slice(first).forEach(i=>document.querySelectorAll('.a .tray .batch')[i]?.classList.add('depart'));
+    document.querySelectorAll('.b .tray .gone').forEach((item,i)=>{if(i>=first)item.classList.add('depart')});
+  }
+  if(next) next.focus({preventScroll:true});
+  if(action==='toggle' || action==='check' && state[row].error) root?.querySelector('input')?.focus({preventScroll:true});
+  if(action==='subtract') document.querySelector('[data-row="difference"]').scrollIntoView({block:'nearest'});
+  else if(before!==phase() && phase()==='arrange') $('tools').scrollIntoView({block:'nearest'});
+  else if(before!==phase() && ['subtract','explain','review'].includes(phase())) $('foot').scrollIntoView({block:'nearest'});
+}
+document.addEventListener('input',e=>{
+  const field=e.target.dataset.field;
+  if(field) state[e.target.closest('[data-row]').dataset.row][field]=e.target.value;
+  if(e.target.id==='explain') draft=e.target.value;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter' || e.isComposing || e.target.tagName!=='INPUT') return;
+  e.preventDefault();
+  if($('dialog').open) start();
+  else handle('check',e.target);
+});
+let drag=null;
+// On a touchscreen a fast drag may otherwise be interpreted as a fling,
+// causing the browser to consume the next tap to stop scrolling.
+document.addEventListener('touchmove',e=>{
+  if(drag && e.cancelable) e.preventDefault();
+},{passive:false});
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('[data-piece]');
+  if(!el || e.button!==0 || drag || !e.isPrimary) return;
+  drag={el,id:e.pointerId,x:e.clientX,y:e.clientY};
+  el.setPointerCapture(e.pointerId);
+});
+function zoneAt(e){
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-zone]');
+  if(!target || target.dataset.zone!==drag.el.dataset.piece) return null;
+  return target.dataset.zone==='take' || target.closest('.sheet')===drag.el.closest('.sheet') ? target : null;
+}
+document.addEventListener('pointermove',e=>{
+  if(!drag || drag.id!==e.pointerId) return;
+  if(!drag.copy && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5){
+    drag.copy=drag.el.cloneNode(true);
+    drag.copy.removeAttribute('data-piece');
+    drag.copy.tabIndex=-1;
+    drag.copy.classList.add('flying');
+    drag.copy.setAttribute('aria-hidden','true');
+    drag.el.closest('.sheet').append(drag.copy);
+    drag.el.style.opacity='.4';
+  }
+  if(!drag.copy) return;
+  Object.assign(drag.copy.style,{left:e.clientX+'px',top:e.clientY+'px'});
+  drag.zone?.classList.remove('activeDrop');
+  drag.zone=zoneAt(e);
+  drag.zone?.classList.add('activeDrop');
+});
+function endDrag(e){
+  if(!drag || e.pointerId!==undefined && e.pointerId!==drag.id) return;
+  const {el,copy,zone}=drag;
+  const valid=copy && e.type==='pointerup' && zoneAt(e);
+  zone?.classList.remove('activeDrop');
+  copy?.remove();
+  el.style.opacity='';
+  drag=null;
+  if(copy){
+    // A pointer release on a captured piece may also create a synthetic click.
+    el.addEventListener('click',cancelClick,{once:true});
+    setTimeout(()=>el.removeEventListener('click',cancelClick),0);
+    if(valid) handle(el.dataset.action,el);
+  }
+}
+function cancelClick(e){e.stopPropagation();e.preventDefault()}
+for(const type of ['pointerup','pointercancel','lostpointercapture']) document.addEventListener(type,endDrag);
+window.addEventListener('blur',endDrag);
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');
+  if(el && !el.disabled && !drag) handle(el.dataset.action,el);
+});
+function groupText(row){
+  const t=state[row],n=value(row),d=scene.d,partial=t.moved%d;
+  const remaining=n-t.moved;
+  if(!prediction)return '<div>每组 '+d+' 枚，预测后分组。</div>';
+  if(t.ok)return inputs(row);
+  return '<div class="textPanel"><p>已移入 '+t.moved+' 枚，待分 '+remaining+' 枚。'+
+    (partial?'未满的一组有 '+partial+' 枚，仍计入散余。':'')+'</p><div class="actions">'+
+    (remaining?btn('single','移入一枚'):'')+(remaining>=d-partial?btn('batch','补齐一组','','subtle'):'')+'</div></div>';
+}
+function rowFields(){
+  return Object.keys(names).map(k=>{
+    const {groups,loose,typed}=state[k];
+    return {groups,loose,typed};
+  });
+}
+function restoreFields(fields){
+  demand(Array.isArray(fields)&&fields.length===3);
+  fields.forEach(({groups,loose,typed},i)=>{
+    demand(strings(groups,loose)&&typeof typed==='boolean');
+    Object.assign(state[Object.keys(names)[i]],{groups,loose,typed});
+  });
+}
+const progress=new PracticeSession({
+  tool:'grouping',reset:restart,hint:askHint,title:equation,
+  params:()=>[scene.a,scene.b,scene.d],
+  preset:()=>scene.preset,round:()=>scene.round,
+  storageEdition:2,
+  upgradeItem(edition,{frame,events}){
+    // The first storage format always wrote practice, even for transfer and support.
+    demand(edition===1&&frame.round==='practice'&&events.every(e=>e.evidence.round==='practice'));
+    frame.round=scene.round;
+    for(const {evidence} of events)evidence.round=scene.round;
+  },
+  open(p){
+    demand(Array.isArray(p)&&p.length===3&&between(p[0],-999,999)&&(p[1]===null||between(p[1],-999,999))&&between(p[2],1,99));
+    openScene(...p);
+  },
+  state(){
+    const done=Object.keys(names).filter(k=>state[k].ok);
+    return {rows:done.map(row=>({row,groups:state[row].q,loose:state[row].r})),removed:state.taken,
+      difference:state.subtracted||state.difference.ok?value('difference'):null};
+  },
+  capture(){
+    const data={state,stack,prediction,explanation,draft,hint};
+    return ()=>{({state,stack,prediction,explanation,draft,hint}=data)};
+  },
+  ui:()=>({draft,fields:rowFields(),shown:!!hint}),
+  fill(ui){
+    demand(strings(ui.draft));draft=ui.draft;
+    restoreFields(ui.fields);
+    if(!ui.shown)hint='';
+  },
+  start:()=>openScene(30,12,6),
+  gesture(g){
+    if(g==='undo'){demand(stack.length&&!stack.at(-1).event);undo();return}
+    demand(Array.isArray(g)&&g.length===2&&Object.hasOwn(names,g[0])&&typeof g[1]==='boolean');
+    const [row,batch]=g;
+    demand(rows().includes(row)||row==='difference'&&state.subtracted);
+    state[row].typed=false;
+    const depth=stack.length;
+    move(row,batch);
+    demand(stack.length===depth+1);
+  },
+  replay(op,extra){
+    if(op.type==='predict'){
+      demand(['能整除','不能整除','还不确定'].includes(op.text));
+      prediction=op.text;record(op);return;
+    }
+    if(op.type==='arrange'){
+      demand(rows().includes(op.row)||op.row==='difference'&&state.subtracted);
+      restoreFields(extra.fields);
+      return checkRow(op.row);
+    }
+    if(op.type==='remove'){
+      demand(extra.index===undefined||between(extra.index,0,11)&&op.count===1);
+      return take(op.count,extra.index);
+    }
+    if(op.type==='subtract')return subtract();
+    if(op.type==='explain'){
+      demand(complete());
+      draft=explanation=op.text;
+      record(op,{type:'reasoning',status:'pending'},'await-review');stack=[];return;
+    }
+    demand(false);
+  }
+});
+progress.init();
+</script>
+</body>
+</html>

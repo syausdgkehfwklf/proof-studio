@@ -1,0 +1,140 @@
+{
+  "v": "visual/1",
+  "edition": "chapter1-demo-v1",
+  "mode": "simulation",
+  "common": [
+    "predict",
+    "explain",
+    "undo",
+    "reset",
+    "ask-hint",
+    "set-view"
+  ],
+  "tools": {
+    "grouping": {
+      "goal": "辨别分组后的余量，解释公因子为何整除差。",
+      "actions": [
+        "arrange",
+        "remove",
+        "subtract"
+      ]
+    },
+    "factor-tree": {
+      "goal": "找出一个因子，重组其余因子，解释商为什么是整数。",
+      "actions": [
+        "split",
+        "regroup",
+        "isolate"
+      ]
+    },
+    "condition-cards": {
+      "goal": "区分完整清单、个体归属和乘积关系，为每条推理找足条件。",
+      "actions": [
+        "link",
+        "unlink",
+        "alternative"
+      ]
+    }
+  },
+  "presets": {
+    "difference-6": {
+      "tool": "grouping",
+      "round": "practice",
+      "question_ref": "first-difference",
+      "node_id": "p011-2",
+      "params": {
+        "mode": "difference",
+        "d": 6,
+        "a": 30,
+        "b": 12
+      }
+    },
+    "difference-3": {
+      "tool": "grouping",
+      "round": "transfer",
+      "question_ref": "demo-change-d",
+      "node_id": "p011-2",
+      "params": {
+        "mode": "difference",
+        "d": 3,
+        "a": 12,
+        "b": 9
+      }
+    },
+    "remainder-4": {
+      "tool": "grouping",
+      "round": "support",
+      "question_ref": "follow-groups",
+      "node_id": "p010-2",
+      "params": {
+        "mode": "divide",
+        "d": 4,
+        "a": 26
+      }
+    },
+    "covered-11": {
+      "tool": "factor-tree",
+      "round": "practice",
+      "question_ref": "first-product",
+      "node_id": "p015-4-product",
+      "params": {
+        "mode": "covered",
+        "known": 11,
+        "covers": 3
+      }
+    },
+    "number-210": {
+      "tool": "factor-tree",
+      "round": "transfer",
+      "question_ref": "demo-rebuild",
+      "node_id": "p015-4-product",
+      "params": {
+        "mode": "number",
+        "n": 210
+      }
+    },
+    "notice": {
+      "tool": "condition-cards",
+      "round": "practice",
+      "question_ref": "first-list",
+      "node_id": "p015-4-product",
+      "params": {
+        "board_ref": "lists-v1"
+      }
+    },
+    "prime-step": {
+      "tool": "condition-cards",
+      "round": "practice",
+      "question_ref": "demo-compare-lines",
+      "node_id": "p015-4-product",
+      "params": {
+        "board_ref": "primes-v1"
+      }
+    }
+  },
+  "local_questions": {
+    "demo-change-d": "12 个物件中拿走 9 个，剩下的能按 3 个一组分完吗？请说明理由。",
+    "demo-rebuild": "从 210 的素因子中选一个，怎样重组其余因子来说明你的选择？",
+    "demo-compare-lines": "你会给这两条整除关系分别选哪些依据？"
+  },
+  "resume_only": {
+    "follow-list": {
+      "tool": "condition-cards",
+      "preset": "prime-step",
+      "node_id": "p015-4-product"
+    }
+  },
+  "no_auto_open": [
+    "challenge",
+    "explain",
+    "neutral-explain",
+    "withdraw",
+    "generalize",
+    "recalculate",
+    "read-symbol",
+    "neighbors",
+    "factor-conditions",
+    "existence",
+    "assumption"
+  ]
+}

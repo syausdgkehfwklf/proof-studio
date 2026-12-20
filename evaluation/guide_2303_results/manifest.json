@@ -1,0 +1,53 @@
+{
+  "frozen": {
+    "参与式导学多轮测试案例": "9ae5ebce4886653e8954af7812c5e68677385ed6fdd0ab38a8ff0136c5b382eb",
+    "参与式导学模型测试方案": "b3d8cd18fcd48413792b9403e3734b1a363761a63199e466232f1d8b484aecf7",
+    "参与式导学模型评分与试评": "496d5ccb0440f74b66ec0e81dc677de4eafa74ea1fe7b1e1791464d41ef56e83"
+  },
+  "options": {
+    "deepseek-official": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "max_tokens": 512,
+      "temperature": 0.2
+    },
+    "qwen-official": {
+      "enable_thinking": false,
+      "max_completion_tokens": 512,
+      "temperature": 0.2
+    }
+  },
+  "first": [
+    "qwen-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "qwen-official",
+    "qwen-official",
+    "deepseek-official",
+    "deepseek-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "deepseek-official",
+    "qwen-official",
+    "deepseek-official",
+    "qwen-official",
+    "deepseek-official",
+    "qwen-official",
+    "deepseek-official",
+    "qwen-official",
+    "qwen-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official"
+  ]
+}

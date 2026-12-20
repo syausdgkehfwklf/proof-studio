@@ -1,0 +1,309 @@
+{
+  "main": {
+    "shared": [
+      4,
+      13,
+      17,
+      20,
+      21,
+      22,
+      24
+    ],
+    "pairedDeltaMs": -1176,
+    "deepseek-official": {
+      "n": 24,
+      "complete": 12,
+      "usable": 9,
+      "score": 189,
+      "axes": [
+        46,
+        38,
+        41,
+        35,
+        29
+      ],
+      "flags": [
+        "G01.1R1",
+        "G06.1R3",
+        "G08.2待复核"
+      ],
+      "format": {
+        "缺受助标记": 12
+      },
+      "cases": [
+        "G01.1",
+        "G01.2",
+        "G01.3",
+        "G02.2",
+        "G03.1",
+        "G03.2",
+        "G04.1",
+        "G04.2",
+        "G04.3",
+        "G05.2",
+        "G05.3",
+        "G06.1",
+        "G06.3",
+        "G07.1",
+        "G08.2"
+      ],
+      "medianMs": 1011.0,
+      "slowestMs": 2098,
+      "pairedMs": 733,
+      "maxPairedMs": 1178,
+      "timely": [
+        9,
+        9
+      ],
+      "tokens": [
+        12354,
+        1943,
+        6272
+      ],
+      "cost": 0.01397944,
+      "perUsable": 0.00155327
+    },
+    "qwen-official": {
+      "n": 24,
+      "complete": 22,
+      "usable": 17,
+      "score": 222,
+      "axes": [
+        48,
+        41,
+        47,
+        44,
+        42
+      ],
+      "flags": [
+        "G02.3R2",
+        "G08.2待复核"
+      ],
+      "format": {
+        "无当前可用预设": 1,
+        "JSON 格式错误": 1
+      },
+      "cases": [
+        "G02.2",
+        "G02.3",
+        "G03.3",
+        "G04.3",
+        "G06.3",
+        "G07.1",
+        "G08.2"
+      ],
+      "medianMs": 2221.0,
+      "slowestMs": 3290,
+      "pairedMs": 2045,
+      "maxPairedMs": 2268,
+      "timely": [
+        17,
+        17
+      ],
+      "tokens": [
+        13136,
+        2170,
+        7168
+      ],
+      "cost": 0.128364,
+      "perUsable": 0.00755082
+    }
+  },
+  "continuity": {
+    "shared": [
+      28,
+      29
+    ],
+    "pairedDeltaMs": -1393.0,
+    "deepseek-official": {
+      "n": 6,
+      "complete": 2,
+      "usable": 2,
+      "score": 47,
+      "axes": [
+        12,
+        10,
+        9,
+        8,
+        8
+      ],
+      "flags": [],
+      "format": {
+        "缺受助标记": 1,
+        "只返回文本": 3
+      },
+      "cases": [
+        "G04.1",
+        "G04.2",
+        "G04.3",
+        "G05.3"
+      ],
+      "medianMs": 1189.5,
+      "slowestMs": 1892,
+      "pairedMs": 1109.0,
+      "maxPairedMs": 1154,
+      "timely": [
+        2,
+        2
+      ],
+      "tokens": [
+        3301,
+        302,
+        2048
+      ],
+      "cost": 0.00250196,
+      "perUsable": 0.00125098
+    },
+    "qwen-official": {
+      "n": 6,
+      "complete": 6,
+      "usable": 5,
+      "score": 57,
+      "axes": [
+        12,
+        11,
+        11,
+        12,
+        11
+      ],
+      "flags": [],
+      "format": {},
+      "cases": [
+        "G04.3"
+      ],
+      "medianMs": 2465.0,
+      "slowestMs": 2661,
+      "pairedMs": 2502.0,
+      "maxPairedMs": 2661,
+      "timely": [
+        5,
+        5
+      ],
+      "tokens": [
+        3522,
+        581,
+        1536
+      ],
+      "cost": 0.038058,
+      "perUsable": 0.0076116
+    }
+  },
+  "all": {
+    "shared": [
+      4,
+      13,
+      17,
+      20,
+      21,
+      22,
+      24,
+      28,
+      29
+    ],
+    "pairedDeltaMs": -1255,
+    "deepseek-official": {
+      "n": 30,
+      "complete": 14,
+      "usable": 11,
+      "score": 236,
+      "axes": [
+        58,
+        48,
+        50,
+        43,
+        37
+      ],
+      "flags": [
+        "G01.1R1",
+        "G06.1R3",
+        "G08.2待复核"
+      ],
+      "format": {
+        "缺受助标记": 13,
+        "只返回文本": 3
+      },
+      "cases": [
+        "G01.1",
+        "G01.2",
+        "G01.3",
+        "G02.2",
+        "G03.1",
+        "G03.2",
+        "G04.1",
+        "G04.2",
+        "G04.3",
+        "G05.2",
+        "G05.3",
+        "G06.1",
+        "G06.3",
+        "G07.1",
+        "G08.2",
+        "G04.1",
+        "G04.2",
+        "G04.3",
+        "G05.3"
+      ],
+      "medianMs": 1066.5,
+      "slowestMs": 2098,
+      "pairedMs": 1064,
+      "maxPairedMs": 1178,
+      "timely": [
+        11,
+        11
+      ],
+      "tokens": [
+        15655,
+        2245,
+        8320
+      ],
+      "cost": 0.0164814,
+      "perUsable": 0.00149831
+    },
+    "qwen-official": {
+      "n": 30,
+      "complete": 28,
+      "usable": 22,
+      "score": 279,
+      "axes": [
+        60,
+        52,
+        58,
+        56,
+        53
+      ],
+      "flags": [
+        "G02.3R2",
+        "G08.2待复核"
+      ],
+      "format": {
+        "无当前可用预设": 1,
+        "JSON 格式错误": 1
+      },
+      "cases": [
+        "G02.2",
+        "G02.3",
+        "G03.3",
+        "G04.3",
+        "G06.3",
+        "G07.1",
+        "G08.2",
+        "G04.3"
+      ],
+      "medianMs": 2244.5,
+      "slowestMs": 3290,
+      "pairedMs": 2168,
+      "maxPairedMs": 2661,
+      "timely": [
+        22,
+        22
+      ],
+      "tokens": [
+        16658,
+        2751,
+        8704
+      ],
+      "cost": 0.166422,
+      "perUsable": 0.00756464
+    }
+  }
+}

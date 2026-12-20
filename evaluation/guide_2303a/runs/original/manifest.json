@@ -1,0 +1,57 @@
+{
+  "first": [
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "qwen-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "qwen-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "qwen-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official",
+    "deepseek-official"
+  ],
+  "frozen": {
+    "design.json": "de2c858e88522d706b61ce741ae8cb27cd04db649c6ab120617e41d85b9bff37",
+    "system.txt": "d69104a39e4f6b12d94b778479275003a5c5ca9daf7e65cb93e95ebf8ce98f10",
+    "protect.py": "cbfc3380a6377d626368026c22236042789d947d1ee775110acafe2095579cec",
+    "trial.py": "8f957648c458cd57acd8a8d19497cd6d55580bd08d8dae187baf284f3b979b6b",
+    "offline-final.json": "cc896d4d91112f3f580e86ceb1a4e42d67115b1829db4f380e0c70dd092a3069",
+    "guide_2303.py": "e796fa7688daf378e78dd22287358507a6ff52eb276bfb7c867d26c346e0daf9",
+    "pretest_2204.py": "59cc718850749b9c0123d4201bb54e2d311e7bcaf44b6070c5ef40feac896077"
+  },
+  "options": {
+    "deepseek-official": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "max_tokens": 512,
+      "temperature": 0.2
+    },
+    "qwen-official": {
+      "enable_thinking": false,
+      "max_completion_tokens": 512,
+      "temperature": 0.2
+    }
+  }
+}

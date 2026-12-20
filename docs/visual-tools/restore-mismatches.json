@@ -1,0 +1,14 @@
+[
+  {"id":"R01","part":"restore","field":"scene_revision","value":6,"note":"原图已经继续修改，保持最新操作。"},
+  {"id":"R02","part":"restore","field":"scene_id","value":"c-other","note":"另一个工具实例不得占用原图。"},
+  {"id":"R03","part":"restore","field":"binding_ref","value":"bind-other","note":"换了学习轮次，重新核对授权。"},
+  {"id":"R04","part":"restore","field":"checkpoint_revision","value":5,"note":"不能用工具修订号替换导学断点版本。"},
+  {"id":"R05","part":"restore","field":"checkpoint_id","value":"cp-other","note":"同一学生的另一次短题也不能换用。"},
+  {"id":"R06","part":"restore","field":"result_ref","value":"msg-result-D","note":"不可把支持分支当成当前直接恢复的回传。"},
+  {"id":"R07","part":"result","field":"issue_id","value":"issue-other","note":"回传针对不同疑点。"},
+  {"id":"R08","part":"result","field":"request_id","value":"msg-other","note":"回传来源不是本次请求。"},
+  {"id":"R09","part":"result","field":"scope_id","value":"scope-other","note":"课次、学生、知识点和轮次必须整体匹配。"},
+  {"id":"R10","part":"result","field":"checkpoint_revision","value":4,"note":"回传引用了另一版断点。"},
+  {"id":"R11","part":"result","field":"review_id","value":"review-superseded","note":"已改判的决定不得继续生效。"},
+  {"id":"R12","part":"scene","field":"edition","value":"chapter1-demo-v2","note":"课例已换版，旧操作不能自动映射。"}
+]

@@ -59,6 +59,13 @@ class Reference(Strict):
     message_id: ID
 
 
+class Receipt(Strict):
+    v: Literal["pretest/1"]
+    kind: Literal["receipt"]
+    message_id: ID
+    status: Literal["waiting", "review", "applied", "closed"]
+
+
 class Question(Strict):
     item_id: ID
     skill: ID

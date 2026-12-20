@@ -200,6 +200,18 @@
       "text": "你愿意再解释一下刚才的想法吗？",
       "recheck": "取得补充说明后再判断。"
     },
+    "probe-helped": {
+      "activity_id": "neutral-explain",
+      "question_ref": "follow-own",
+      "text": "暂时不看提示，你会怎样解释刚才的判断？",
+      "recheck": "等待独立解释。"
+    },
+    "probe-clarify": {
+      "activity_id": "neutral-explain",
+      "question_ref": "follow-why",
+      "text": "你是怎样判断这些棋子能否恰好分完的？",
+      "recheck": "获得具体理由后再判断。"
+    },
     "probe-blank": {
       "activity_id": "neutral-explain",
       "question_ref": "follow-try",
@@ -236,9 +248,9 @@
       },
       "uncertain": {
         "activity_id": "neutral-explain",
-        "question_ref": "follow-own",
-        "text": "暂时不看提示，你会怎样解释刚才的判断？",
-        "recheck": "等待独立解释。"
+        "question_ref": "follow-neutral",
+        "text": "你能用自己的话再说一遍分袋的过程吗？",
+        "recheck": "核实学生能否独立解释，不预设已看过提示。"
       },
       "resume_if": "能独立核实具体整除关系，接着核实清单依据。",
       "support_if": "把有余数也视为恰好分完，先核实整组的含义。"

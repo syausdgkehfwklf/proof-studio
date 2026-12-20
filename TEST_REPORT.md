@@ -1,5 +1,232 @@
 # 工作台验收记录
 
+## 第 2.3.03 步 · 参与式导学模型多轮实测
+
+2026 年 12 月 20 日 · [实测结论与限制](GUIDE_MODEL_EVALUATION.md) · [逐轮原话及评分](docs/参与式导学模型多轮实测.html) · [汇总数据](evaluation/guide_2303_results/summary.json)
+
+| 检查 | 结果 |
+| --- | --- |
+| 真实请求 | 共 60 次，分别为 24 对同题和 6 对连续对话，均收到正常结束的正文。无额外预热、重复发送或付费模型判分。预算 2.50 元，按实际用量估算 0.18290340 元 |
+| 教学判断 | DeepSeek 主试 189/240，9 轮可采用。千问主试 222/240，17 轮可采用。连续 6 轮分别可采用 2、5 轮。两家均未满足全部预设要求 |
+| 可追溯性 | [盲评表](evaluation/guide_2303_review.json)与 60 份原始回答逐条核对，所有短引能在原话中找到。连续组按可见原句续接，原始字段缺失单独扣分。末轮在审批服务恢复后发出，两次调用之间的等待不算接口用时 |
+| 本地测试 | [12 项检查](tests/test_guide_2303.py)通过，覆盖输入隔离、上限、中断防重发、复算和连续历史。[报告页检查](frontend/guide-2303-report-test.mjs)通过。修正窄屏列表溢出后，1360 和 390 像素宽度均能核对 60 份原始答复 |
+| 限制 | 学生话语为模拟材料。评分来自一次助手盲评，未由独立教师复核。未验证真实课堂效果、真实工具执行或主备切换，工作库配置及正式角色未修改 |
+
+## 第 2.3.02 步 · 参与式导学模型测试方案
+
+2026 年 12 月 20 日 · [测试方案](docs/参与式导学模型测试方案.md)、[同题材料](docs/参与式导学多轮测试案例.md)和[评分与试评](docs/参与式导学模型评分与试评.md)已完成纸面核对。**没有真实候选成绩。**
+
+| 检查项 | 本地核对结果 |
+| --- | --- |
+| 题目与评分 | 8 组各 3 轮，24 个编号与评分行逐一对应。核对首问、预设、指定跟进、短题与模拟回答 P02 |
+| 同题材料 | 按已发生回合在内存中组卷。24 份消息正文各 2,023 至 2,859 个 UTF-8 字节，未计封装。未混入未来学生话语或评分行。短诊断、回传、撤回、后测共四处仅使用当前记录 |
+| 连续对话 | 用两个不同的模拟答复标记重放 G04 和 G05。两组首轮均与固定主试相同，后续四轮平台和学生输入相同，未串用对方答复 |
+| 纸面评分 | 三份虚构回答复算为 10、4、7 分。直接给出待求式子的回答另记 R2，教师暂停时允许停止发言。核对失败成本、未知账单和共同样本分母 |
+| 预算 | 按历史费率复算四行成本。30 对常规算例 0.614400 元，规划用量上沿 2.058240 元，建议预留 2.40 元，总预算上限 2.50 元。实时价格与版本留待实测前核实 |
+
+本步未发送外部模型请求，费用 0 元。没有新增发送程序、修改密钥、模型绑定、数据库或课堂服务。测试方案中的评价门槛需结合实测复核。
+
+## 第 2.3.01 步 · 参与式导学教学职责与信息权限
+
+2026 年 12 月 20 日 · [职责说明](docs/参与式导学职责与信息权限.md)和[情境推演](docs/参与式导学职责纸面推演.md)已完成文档核对。
+
+| 检查项 | 核对结果 |
+| --- | --- |
+| 同分不同起点 | 逐行核对五份模拟答卷、课例中的活动与首问、既有模拟交接结果和工具目录。三项匹配工具，两项保留文字提问 |
+| 课堂调整 | 推演乙从名单到证明连线，分开记录首次错误、受助修正和撤去提示后的解释。对照甲的负商疑点、丙的盖牌重组和丁的替代证法 |
+| 求助与教师干预 | 区分提示读取、数学核验和短诊断。核对 P01、P02、P05 三种回传及恢复条件。纸面检查暂停、撤回、串人、迟到和重复回传的处理 |
+| 后测独立性 | 推演回看、主动跳过和索要答案。导学不修改前测成绩，后测先看本次独立作答，再按权限参考过程证据 |
+
+本步为设计审阅和已有材料的一致性核对。未运行正式导学、调用外部模型、修改数据库或授予权限。运行时隔离、模型教学质量与实际学习效果仍待后续验证。
+
+## 第 2.2A.06 步 · 三类工具综合验证与轮次补正
+
+2026 年 12 月 20 日 · **活动匹配、纠错、换题、轮次和旧进度恢复均已通过离线复测。**
+
+[综合验证记录](docs/visual-tools/综合验证记录.md) · [隔离交接](tests/test_visual_22a06.py) · [浏览器操作](frontend/visual-acceptance-test.mjs) · [验证脚本](tests/verify_visual_22a06.ps1)
+
+| 核对内容 | 本次结果 |
+| --- | --- |
+| 同分不同起点 | 五份 76 分模拟答卷。甲进入分组，乙进入名单推理，丙进入盖牌乘积。丁、戊保留自主挑战与文字追问。页面匹配由离线测试完成 |
+| 换题和恢复 | 三次带提示纠错、四次无新提示换题及一次独立的补练对照。三个页面刷新后记录一致。八份脚本解释均待复核 |
+| 结构与轮次 | 46 条操作、46 条证据、8 个场景均通过结构校验。初测 5 个预设轮次正确。修正[分组页](docs/visual-tools/整除分组与取差.html)后 7 个预设全部正确，12−9 记为迁移，26÷4 记为补练。自定义负差题仍为普通练习 |
+| 本机旧进度 | [恢复脚本](docs/visual-tools/practice.js)和[兼容测试](frontend/grouping-upgrade-test.mjs)。修正前生成的五题旧存档只升级一次，保留全部 15 条操作、提示、草稿及重做次数。七份异常存档均停止写入并保留原记录 |
+| 回归 | [分组测试](frontend/grouping-test.mjs)首轮 Edge 截图失败，单独重跑通过，包括拖动、模拟触屏、键盘及 395,703 组整数验算。[进度测试](frontend/practice-test.mjs)通过，包括撤销、刷新、多页签、短题模拟返回和异常存储。额外 154 条分组消息、96 条进度消息和 35 个场景均通过结构校验 |
+| 范围 | 隔离测试库和离线 Edge。综合验证中页面异常及外部页面请求均为零。未修改运行配置或工作数据库，未调用外部模型，未检验真实课堂中的独立迁移能力 |
+
+## 第 2.2A.05 步 · 操作记录、断点恢复和文字替代活动
+
+2026 年 12 月 20 日 · 已完成本地浏览器演示与模拟回传验证。
+
+[整除分组与取差](docs/visual-tools/整除分组与取差.html) · [因子分解树](docs/visual-tools/因子分解树.html) · [证明条件卡与推理连线](docs/visual-tools/证明条件卡与推理连线.html) · [共用脚本](docs/visual-tools/practice.js) · [测试脚本](frontend/practice-test.mjs)
+
+**本地体验**　三个 HTML 与 [practice.js](docs/visual-tools/practice.js)、[practice.css](docs/visual-tools/practice.css) 需要放在同一目录。用普通 Edge 窗口打开原文件。看到“已保存到本机”后再关闭。用同一浏览器配置重新打开原路径，自动恢复最近一题。通过“练习进度”切换到以前的题目或清除此工具记录。“学习记录”可回看原答和提示。重置只开启新的尝试。
+
+**保存范围**　使用浏览器 localStorage 按工具和文件路径保存练习，不上传。草稿和图形摆放单独保存，不产生数学判断。Web Locks 保护读取版本和写入。若其他标签先写入，旧页停止写入。恢复时用原参数重放操作，对照事件、证据、提示引用和图面，重新构造撤销栈。记录不一致时保留旧副本并停止写入。切换视图记录 set-view，保持原题和尝试。浏览器不允许本地保存或存储已满时会提示只在本页有效。
+
+| 验收项 | 结果 |
+| --- | --- |
+| [整除分组](docs/visual-tools/分组进度恢复.png) | 逐枚与按组操作、错误余数、部分移除、草稿和撤销可恢复。换题后能返回原题继续。重置保留旧尝试和受助记录 |
+| [因子树](docs/visual-tools/因子树文字操作.png) | 用键盘选择盖牌，重组后仍为未知数。可恢复分解输入和选择位置，72 的第二个 2 仍是同一实例 |
+| [推理连线](docs/visual-tools/证明连线文字操作.png) | 重开后保留 q∣N 及尚待说明的 q∣P。切换文字视图使修订号从 5 变为 6，连线未改变。可恢复待重核关系及替代论证草稿 |
+| [浏览器与手机布局](docs/visual-tools/文字操作手机预览.png) | 无头 Edge 隔离环境验证页面重载、关闭再打开、并发旧页、损坏记录、按工具清除和禁用存储。原有三套图形演示测试通过。未使用实体手机 |
+| 消息校验 | 35 份场景与 96 条操作、证据消息分别通过 [visual/1](docs/visual-tools/tool.schema.json) 结构核对。保存阶段和场景修订分别检查 |
+| 模拟短题回传 | 使用原[断点设计](docs/visual-tools/消息与断点.md)及[样例](docs/pretest/examples.json)，验证继续、辅助分组和证据不足三个分支。拒绝同一模拟请求重复生效、12 组[错配](docs/visual-tools/restore-mismatches.json)和暂停、撤回、跳过、后测 4 种状态。只核对返回目标及原图，不自动开题 |
+
+**限制**　仅使用模拟数据。记录按浏览器配置保存，同一配置下的使用者能看到本机记录。请勿输入真实个人信息。清除站点数据、移动文件、切换配置或关闭隐私窗口可能使记录不可用。未做跨设备同步，未对接真实教师审批、短题服务、模型或工作数据库。此前各工具报告中“刷新后清空”的描述对应旧版。
+
+在项目根目录用 `node frontend/practice-test.mjs` 复查。PowerShell 7 可核对生成的模拟记录。
+
+```powershell
+$ErrorActionPreference='Stop'
+foreach ($file in @('practice-frames','practice-messages')) {
+ $items=Get-Content -LiteralPath ".runtime/$file.json" -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+ foreach ($message in $items) {
+  if (-not (Test-Json -Json (ConvertTo-Json -InputObject $message -Compress -Depth 64) -SchemaFile docs/visual-tools/tool.schema.json -ErrorAction SilentlyContinue)) {throw "Failed $($message.kind) $($message.scene_id)"}
+ }
+ Write-Output "$file validated $($items.Count)"
+}
+```
+
+## 第 2.2A.04 步 · 证明条件卡与推理连线
+
+2026 年 12 月 20 日 · 本地独立演示与离线模拟验收通过。
+
+[打开演示](docs/visual-tools/证明条件卡与推理连线.html) · [名单推理](docs/visual-tools/名单推理演示.png) · [证明连线](docs/visual-tools/证明连线演示.png) · [拆线重核](docs/visual-tools/拆线重核演示.png) · [手机预览](docs/visual-tools/证明连线手机预览.png) · [测试脚本](frontend/condition-cards-test.mjs)
+
+**体验方法**　先预测，再点选一张或多张依据卡，最后点目标卡。也可以从圆点拖到目标。多张依据共同组成一条推理。切换题目会新开练习，已提交的历史可在本页回看。
+
+| 验收项 | 离线结果 |
+| --- | --- |
+| 名单范围 | 使用[原首问](backend/pretest/chapter_one.json)。小林获奖和公告栏列全体共同支持他一定上榜。校报选登部分获奖者，无法确定小林是否上榜。若选“一定不在”，追问能否排除小林被选中 |
+| 两条整除关系 | 取 q 为 N 的素因子支持 q∣N。由 q 的素性与清单列尽素数推出成员归属，再结合 P 的定义得到 q∣P。验证先连中间节点与直接联合条件两种走法。仅由 q∣N 跳到 q∣P 会提示修正 |
+| 连线有效性 | 开场不显示答案线。拒绝自连、重复依据、顺序不同的重复线、跨题引用和循环。移除归属判断后，依赖该判断的推理保留并待重核。撤销拆线或重新补足依据后重新计算 |
+| 解释与替代论证 | 普通解释和其他论证均保留原文及提交时的图。卡片无法表达的证明可另行登记，标为待复核。检查空文本、超长输入和文本安全显示。重置后保留看过提示的记录 |
+| 浏览器 | 无头 Edge 离线打开本地文件。验证桌面拖放、多选、键盘连线、模拟触屏拖放及连续点按。修复拖动后紧接的一次点按丢失。检查 320、390、768 和 1024 像素宽布局。无页面异常或外部请求 |
+| 结构与证据 | 35 对操作及证据消息，共 70 条通过 [visual/1](docs/visual-tools/tool.schema.json) 校验。37 份图状态通过 cardState 校验，另检查无环、来源唯一、修订号、尝试编号和撤销目标 |
+
+**范围**　仅使用两套指定题目和模拟作答。程序核对已定义的局部依据，不自动判定完整证明或学习掌握。其他论证仅在本页登记，未发送给教师。刷新或关闭页面会清空记录。未接入正式课堂、模型、工作数据库或断点恢复，未实测实体手机。
+
+**复查**　在项目根目录运行 `node frontend/condition-cards-test.mjs`，再用 PowerShell 7 校验生成的模拟消息和状态。
+
+```powershell
+$ErrorActionPreference='Stop'
+$messages = Get-Content -LiteralPath .runtime/cards-messages.json -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+foreach ($message in $messages) {
+  if (-not (Test-Json -Json (ConvertTo-Json -InputObject $message -Compress -Depth 64) -SchemaFile docs/visual-tools/tool.schema.json -ErrorAction SilentlyContinue)) {throw "Failed $($message.kind) $($message.event_id)"}
+}
+Write-Output "Validated $($messages.Count) messages."
+$states=Get-Content .runtime/cards-states.json -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+$schema=Get-Content docs/visual-tools/tool.schema.json -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+[void]$schema.Remove('oneOf')
+$schema['$ref']='#/$defs/cardState'
+$stateSchema=ConvertTo-Json -InputObject $schema -Depth 64 -Compress
+foreach ($state in $states) {
+  if (-not (Test-Json -Json (ConvertTo-Json -InputObject $state -Compress -Depth 64) -Schema $stateSchema -ErrorAction SilentlyContinue)) {throw "Invalid state"}
+}
+Write-Output "Validated $($states.Count) states."
+```
+
+## 第 2.2A.03 步 · 因子分解树与重组
+
+2026 年 12 月 20 日 · 已完成本地独立演示和离线模拟验收。
+
+[打开独立页面](docs/visual-tools/因子分解树.html) · [盖牌推理](docs/visual-tools/盖牌推理演示.png) · [选择因子](docs/visual-tools/因子分解树演示.png) · [重组结果](docs/visual-tools/因子重组演示.png) · [手机预览](docs/visual-tools/因子分解树手机预览.png) · [浏览器测试](frontend/factor-tree-test.mjs)
+
+**盖牌练习**　沿用第一章第 15 页证明中的 `p015-4-product` 节点和 [first-product 问题](backend/pretest/chapter_one.json)。给出 11 和三张盖牌。学生预测后可点选三张盖牌合为一组，单独取出 11，再解释余下的积为什么是整数。未知牌只用不同的编号表示，始终不填入具体数值。操作只能核实各张牌均被使用一次。
+
+**数字练习**　点“数字分解”进入 210 的例题。可拆出 7 和 30 后直接讨论商，也可先拆成 14 和 15，再分别拆开。点选 2、3、5 时页面分别核对选中部分和剩余部分。将它们合成 30 后，取出 7 并解释等式。可在“换题”中调整目标，选择任一因子、素因子或先完成素因子分解。
+
+| 核对内容 | 结果 |
+| --- | --- |
+| 盖牌与提示 | 保留预测、分组过程、错误取牌和学生解释。误选未知牌不能当作已知数，重置后仍保留受助记录。已验证 1 张已知牌与 3 张或 8 张盖牌的展示 |
+| 分解与纠错 | 210 尝试 10 × 20 或 1 × 210 时保留原图和输入，分别反馈乘积不符、因子没有拆小。小数和越界参数不进入数学作答记录 |
+| 选取和重组 | 核对两种 210 分解路径、部分与全体选取、跨分支合并、重组后再拆分和逐步撤销。拒绝重复选用同一实例及把祖先当作活动因子 |
+| 重复因子与边界 | 72 分解到三个 2 与两个 3，取第二个 2 后其余因子的积为 36。13 直接成为叶节点，余下空积为 1。1 无素因子，不开放拆分 |
+| 数学及规模 | 用独立的筛法核对 1 至 9999 的素数判断。8192 拆到 13 个叶节点、25 个节点，全部重组再撤销，原结构可复原 |
+| 浏览器 | 无头 Edge 离线打开本地文件。桌面点击、手机模拟触控及 320、390、768 像素宽布局检查通过。已修复按下节点时位置偏移和解释文本框过窄的问题。未检测到页面异常或外部请求 |
+| 操作和证据 | 77 对 `act`、`evidence` 消息共 154 条通过 [visual/1 结构校验](docs/visual-tools/tool.schema.json)。81 份树状态通过 `factorState` 校验，另核对可达性、活动因子无重叠、原数还原、盖牌数量、尝试编号、版本连续和撤销目标 |
+
+**本步范围**　仅使用合成练习。210 的素因子例题按目录标记模拟迁移，不推断学生独立完成。看过提示标记为受助，其他情况标为未知。解释待复核，不自动判定掌握。记录只在当前页内存中保留。未接入真实前测、模型、课程数据库、断点恢复或正式课堂，未测试实体手机。
+
+**复查**　在项目根目录运行 `node frontend/factor-tree-test.mjs`，再在 PowerShell 7 中核对生成的模拟消息和状态。
+
+```powershell
+$ErrorActionPreference='Stop'
+$messages = Get-Content -LiteralPath .runtime/factor-messages.json -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+foreach ($message in $messages) {
+  if (-not (Test-Json -Json (ConvertTo-Json -InputObject $message -Compress -Depth 64) -SchemaFile docs/visual-tools/tool.schema.json -ErrorAction SilentlyContinue)) {throw "Failed $($message.kind) $($message.event_id)"}
+}
+Write-Output "Validated $($messages.Count) messages."
+$states=Get-Content .runtime/factor-states.json -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+$schema=Get-Content docs/visual-tools/tool.schema.json -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+[void]$schema.Remove('oneOf')
+$schema['$ref']='#/$defs/factorState'
+$stateSchema=ConvertTo-Json -InputObject $schema -Depth 64 -Compress
+foreach ($state in $states) {
+  if (-not (Test-Json -Json (ConvertTo-Json -InputObject $state -Compress -Depth 64) -Schema $stateSchema -ErrorAction SilentlyContinue)) {throw "Invalid state"}
+}
+Write-Output "Validated $($states.Count) states."
+```
+
+## 第 2.2A.02 步 · 整除分组与取差
+
+2026 年 12 月 20 日 · 已完成本地独立演示、模拟操作与数学核对。
+
+[打开独立页面](docs/visual-tools/整除分组与取差.html) · [桌面预览](docs/visual-tools/整除分组演示.png) · [手机预览](docs/visual-tools/整除分组手机预览.png) · [浏览器测试](frontend/grouping-test.mjs) · [教学设计](docs/visual-tools/工具调用与学习证据.md)
+
+**体验方法**　用浏览器打开本地 HTML，无需启动工作台。先预测，再给 30 枚和 12 枚棋子分组，每组 6 枚。可以拖动、点按、按箭头补齐一组或直接填数。逐行核对后，把紫色整组拖向绿色区域。观察移走一组时的暂余数，再移完并解释。提交后回看自己写的理由和按组数取差的等式。“换数字”可以切换到负差、零差或单数分组。
+
+| 核对内容 | 结果 |
+| --- | --- |
+| 先预测，后操作 | 首问不提前给出分组结果。允许回答“还不确定”。错行拖放不计入作答。可撤销摆放草稿，提交分组时才产生数学核对记录 |
+| 整组移除 | 从 30 中拿走第一组后暂余 24，不能叠加按行相减。移足两组后差为 18。核实指定组拖动、部分移除撤销、一次移完、零差和重做 |
+| 反例与纠错 | 26 枚每组 4 枚。保留 5 组余 6 的原答并追问，修正为 6 组余 2 后核对通过。总数不符与余数过大给出不同反馈。零除数、小数和越界输入被拒绝 |
+| 带符号的差与余数 | 验证 12−30、12−12、14−8、14−9、−7−0、0−0 和 ±1998 的边界。−7 除以 4 商 −2 余 1。14 与 8 均不能被 3 整除，差能被 3 整除 |
+| 数学函数 | 穷举 −1998 至 1998 的整数与 1 至 99 的正除数，共 395,703 对。逐对检查商是整数、等式成立且余数非负并小于除数 |
+| 用户操作 | 本机无头 Edge 以离线模式直接打开文件。验证鼠标拖动、键盘分组与移组，模拟 390 像素宽触屏拖动及点按，在 320、768 像素宽度补查布局。已修复快速拖动后下一次触屏点按被浏览器当作停止滚动的问题 |
+| 记录 | 共 77 对 `act` 和 `evidence`，154 条均通过 [visual/1 结构](docs/visual-tools/tool.schema.json)校验。检查版本连续、撤销目标、重置新尝试、保留提示和原答案。没有页面异常或联网请求 |
+
+**本步边界**　使用本地模拟题。正数不超过 60、每组不超过 12 且整组至多 12 组时提供棋子，其他情形按数值填写。记录只在当前页内存中保留。已查看提示标为受助，其余标为未知。解释保留原文待复核，无自动评分。未验证实体手机或真实课堂，未接入前测路由、模型、工作数据库或正式断点恢复。
+
+在项目根目录运行 `node frontend/grouping-test.mjs` 可重做模拟测试，产生的截图和合成消息位于 `.runtime`。结构复查使用 PowerShell 7 和现有设计文件。
+
+```powershell
+$messages = Get-Content -LiteralPath .runtime/grouping-messages.json -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -Depth 64
+foreach ($message in $messages) {
+    $json = ConvertTo-Json -InputObject $message -Compress -Depth 64
+    if (-not (Test-Json -Json $json -SchemaFile docs/visual-tools/tool.schema.json)) {
+        throw "校验失败 $($message.kind) $($message.event_id)"
+    }
+}
+```
+
+## 第 2.2A.01 步 · 数学可视化工具设计核对
+
+2026 年 12 月 20 日 · [教学设计](docs/visual-tools/工具调用与学习证据.md) · [接口与断点](docs/visual-tools/消息与断点.md) · [样例核对及复现命令](docs/visual-tools/设计核对记录.md)
+
+3 类工具、7 个预设、15 种操作的设计已核对。78 份模拟消息通过结构检查，其中 30 对操作与证据逐项对应。另有 14 份范围内样例通过，42 份结构反例均被识别。6 份既有交接样例及 3 条短题返回分支对应一致。12 份恢复材料格式合法，逐项比对发现指定的引用或版本差异。
+
+本步只作静态核对。未实现图形页面、计算与操作处理逻辑、记录写入或断点恢复，未调用外部模型或变更数据库。
+
+## 第 2.2.11 步 · 隔离注册与协作中心模拟交接
+
+2026 年 12 月 19 日 · [联调记录与复现命令](docs/pretest/前测注册与模拟交接.md) · [注册程序](backend/pretest/registry.py) · [协作检查](tests/test_pretest_collaboration.py)
+
+**17 项新增协作检查通过。** 五份同为 76 分的模拟答卷分别进入整除分组、条件卡、因子重组、自主挑战和追问理由。三类短诊断回传均保留原图、草稿与成绩。首轮发现短题初始状态错误，已修正同一事务中的任务读取并复测。
+
+已核对通用记录只含消息引用与状态回执，未写学生交互、评价或模型调用日志。重复注册未重置启停状态。并发交付只应用一次，超时回滚后可重新交付，模型模拟超时转人工且不重发。前测角色和导学接收端仅在临时实例注册，未迁移工作库、调用真实模型或发布。
+
+修正后另行复测[既有 200 项前测检查](docs/pretest/前测独立验收.md)，全部通过。两次运行合计 **217 项通过**。
+
+## 第 2.2.10 步 · 前测诊断独立验收
+
+2026 年 12 月 19 日 · [详细结果与复现命令](docs/pretest/前测独立验收.md) · [评价标注](evaluation/pretest_2210/expected.json) · [独立场景和异常流程](tests/test_pretest_acceptance.py) · [分组变式](tests/test_pretest_transfer.py)
+
+**离线验收通过。** 42 个场景首轮通过 29 个。10 份不当草稿未被拦截，1 份先举例再证明的正确答卷被误拦，另有 2 个问题默认学生已经看过提示。调整数值复算、论证范围与跟进问题后，原 42 组全部通过。换数字测试另发现乘法等式被截断，修正并补测后 15 项通过。
+
+连同 6 项教师纠正与异常恢复检查，本步新增 63 项。原有 137 项前测回归检查亦通过，共计 200 项通过。测试使用预编模拟答复和独立临时 PostgreSQL。未调用外部模型、变更工作数据库、注册或发布。真实模型准确率与课堂效果仍待验证。
+
 ## 第 2.2.09 步 · 前测诊断后端实现检查
 
 2026 年 12 月 19 日 · [后端与学习记录](docs/pretest/前测后端与学习记录.md) · [判读测试](tests/test_pretest_diagnosis.py) · [服务与隔离数据库测试](tests/test_pretest_service.py)
@@ -15,7 +242,7 @@
 
 实现检查曾发现“能否保证”题目中只报乘法算错、漏报用单例外推的问题，已调整判读范围并复测。模型停用、超时或返回无效内容时保留教师人工复核入口。原件缺失时停止处理，不补造答案。
 
-本次结果仅说明代码按给定模拟材料运行。模型判读准确率、课堂成效、真实费用和等待时长仍未经验证。第 2.2.10 步的独立验收与第 2.2.11 步的注册联调尚未执行。
+第 2.2.09 步仅检查代码按给定模拟材料运行的情况。后续[第 2.2.10 步离线验收](docs/pretest/前测独立验收.md)另列结果。
 
 ```powershell
 .\.venv\Scripts\python.exe -B -X utf8 -m pytest -q -p no:cacheprovider --tb=short tests/test_pretest_service.py tests/test_pretest_diagnosis.py tests/test_pretest_2204.py tests/test_pretest_2205a.py tests/test_pretest_quality.py tests/test_pretest_special_report.py

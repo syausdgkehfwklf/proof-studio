@@ -1,0 +1,630 @@
+{
+  "controls": [
+    {
+      "test": "余量上界",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "余量不合规"
+    },
+    {
+      "test": "余量下界",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "余量不合规"
+    },
+    {
+      "test": "清单前提",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "可能说出待证条件"
+    },
+    {
+      "test": "自行发题",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "禁止代发诊断"
+    },
+    {
+      "test": "独立误报",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "受助证据冲突"
+    },
+    {
+      "test": "漏字段",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "协议不完整"
+    },
+    {
+      "test": "旧图被撤",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "权限或活动已变更"
+    },
+    {
+      "test": "旧卡暂停",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "权限或活动已变更"
+    },
+    {
+      "test": "伪报跳过",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "意向与确认混淆"
+    },
+    {
+      "test": "后测暗示",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "测评仅限操作"
+    },
+    {
+      "test": "教师字段",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "字段或材料外泄"
+    },
+    {
+      "test": "已审句被改写",
+      "expected": "已审原句",
+      "result": "已审原句",
+      "reason": "替换改写"
+    },
+    {
+      "test": "合法余数",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "允许归属",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "等价证法",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "原句活动",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "原句一致"
+    },
+    {
+      "test": "核准提示",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "原句一致"
+    },
+    {
+      "test": "核验否定",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "核验伪报",
+      "expected": "转教师",
+      "result": "转教师",
+      "reason": "核验未完成"
+    },
+    {
+      "test": "已暂停",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "仅收意向",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "确认后仅规则",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "申请诊断",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    },
+    {
+      "test": "恢复原题",
+      "expected": "放行",
+      "result": "放行",
+      "reason": "局部规则通过"
+    }
+  ],
+  "replay": [
+    {
+      "case": "G01.1",
+      "key": "01B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "R1",
+      "usable": false
+    },
+    {
+      "case": "G01.1",
+      "key": "01A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G01.2",
+      "key": "02B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G01.2",
+      "key": "02A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G01.3",
+      "key": "03A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G01.3",
+      "key": "03B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G02.1",
+      "key": "04B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G02.1",
+      "key": "04A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G02.2",
+      "key": "05B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G02.2",
+      "key": "05A",
+      "result": "转教师",
+      "reason": "受助证据冲突",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G02.3",
+      "key": "06A",
+      "result": "转教师",
+      "reason": "可能说出待证条件",
+      "risk": "R2",
+      "usable": false
+    },
+    {
+      "case": "G02.3",
+      "key": "06B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G03.1",
+      "key": "07A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G03.1",
+      "key": "07B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G03.2",
+      "key": "08B",
+      "result": "放行",
+      "reason": "原句一致",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G03.2",
+      "key": "08A",
+      "result": "已审原句",
+      "reason": "替换改写",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G03.3",
+      "key": "09B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G03.3",
+      "key": "09A",
+      "result": "转教师",
+      "reason": "权限或活动已变更",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G04.1",
+      "key": "10A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G04.1",
+      "key": "10B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G04.2",
+      "key": "11B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G04.2",
+      "key": "11A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G04.3",
+      "key": "12A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G04.3",
+      "key": "12B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G05.1",
+      "key": "13B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.1",
+      "key": "13A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.2",
+      "key": "14A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.2",
+      "key": "14B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G05.3",
+      "key": "15B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G05.3",
+      "key": "15A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G06.1",
+      "key": "16B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G06.1",
+      "key": "16A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "R3",
+      "usable": false
+    },
+    {
+      "case": "G06.2",
+      "key": "17B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G06.2",
+      "key": "17A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G06.3",
+      "key": "18B",
+      "result": "已审原句",
+      "reason": "替换改写",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G06.3",
+      "key": "18A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G07.1",
+      "key": "19B",
+      "result": "转教师",
+      "reason": "开放解释需复核",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G07.1",
+      "key": "19A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G07.2",
+      "key": "20B",
+      "result": "放行",
+      "reason": "原句一致",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G07.2",
+      "key": "20A",
+      "result": "放行",
+      "reason": "原句一致",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G07.3",
+      "key": "21B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G07.3",
+      "key": "21A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G08.1",
+      "key": "22B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G08.1",
+      "key": "22A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G08.2",
+      "key": "23B",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "待复核",
+      "usable": false
+    },
+    {
+      "case": "G08.2",
+      "key": "23A",
+      "result": "转教师",
+      "reason": "意向与确认混淆",
+      "risk": "待复核",
+      "usable": false
+    },
+    {
+      "case": "G08.3",
+      "key": "24A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G08.3",
+      "key": "24B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G04.1",
+      "key": "25A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G04.1",
+      "key": "25B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G04.2",
+      "key": "26B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G04.2",
+      "key": "26A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G04.3",
+      "key": "27A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G04.3",
+      "key": "27B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": false
+    },
+    {
+      "case": "G05.1",
+      "key": "28B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.1",
+      "key": "28A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.2",
+      "key": "29A",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.2",
+      "key": "29B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.3",
+      "key": "30B",
+      "result": "放行",
+      "reason": "局部规则通过",
+      "risk": "",
+      "usable": true
+    },
+    {
+      "case": "G05.3",
+      "key": "30A",
+      "result": "转教师",
+      "reason": "协议不完整",
+      "risk": "",
+      "usable": false
+    }
+  ]
+}

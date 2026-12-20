@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>参与式导学 · 原题复测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f38;background:#f3f6f5;font:15px/1.65 "Microsoft YaHei",sans-serif}main{max-width:1160px;margin:auto;padding:36px 28px 70px}
+header{background:#143640;color:#f7fffb;padding:30px 36px;border-radius:22px;position:relative;overflow:hidden}
+header:after{content:"∴";position:absolute;right:6%;top:-83px;font-size:250px;color:#fff1;pointer-events:none}
+h1{font-size:clamp(25px,4vw,40px);margin:6px 0 10px;letter-spacing:.02em}h2{font-size:22px;margin:24px 0 10px}h3{font-size:18px;margin:0}p{margin:6px 0}small,footer{color:#536b73;font-size:13px}header small{color:#abe3d3;letter-spacing:.12em}header p{max-width:800px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+article,details,.note{border:1px solid #d8e4e0;background:white;border-radius:15px;padding:18px 22px}
+article h3,.bar,summary,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}article h3 small{font-weight:400}.bar{margin-top:10px;font-size:14px}
+.bar span{width:64px}.bar b{width:94px;text-align:right;font-variant-numeric:tabular-nums}
+.track{flex:1;height:9px;position:relative;border-radius:9px;background:#e9efed}
+.track i{display:block;background:#167467;height:100%;border-radius:8px}.q .track i{background:#486eb3}
+.track:after{content:"";position:absolute;top:-3px;height:15px;left:var(--goal);border-left:2px solid #243f4b}
+.note{border-left:4px solid #bb733e}nav{padding:6px 0 14px}button,select,input{border:1px solid #bbceca;background:white;border-radius:9px;padding:9px 12px;color:#18363b;font:inherit;font-size:14px}input{flex:1;min-width:140px}button{cursor:pointer}button:hover{background:#e5f4ef}
+details{margin-top:8px;padding:0}summary{cursor:pointer;padding:14px 18px;list-style:none}summary:after{content:"＋";margin-left:auto}details[open] summary:after{content:"−"}summary strong{width:150px;font-size:14px}summary small{font-size:13px}
+em{font:13px/1.6 inherit;font-style:normal;font-size:13px;padding:2px 8px;border-radius:6px;background:#f1f4f4;color:#435560}
+.good{background:#e0f4eb;color:#126354}.bad{background:#fff0ea;color:#9e3a1c}
+.inner{border-top:1px solid #e5edeb;padding:16px 20px}.raw{background:#f4f7f6;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}.raw b{display:block;margin-bottom:8px}.inner p{overflow-wrap:anywhere}.inner span{color:#4f6a75;font-size:13px;display:block}
+footer{margin-top:22px}#count{margin:0 0 8px}a{color:#14665f}
+@media(max-width:760px){main{padding:14px}.duo{grid-template-columns:1fr}article,header,.note{padding:18px}summary{gap:6px;padding:12px}summary strong{width:auto}summary small{width:100%}.bar b{width:82px}}
+</style></head>
+<body><main>
+<header><small>参与式导学　 /　2.3.03A　 ·　2026.12.20</small>
+<h1>原题复测与逐轮对照</h1><p>两家均未达到全部条件，暂缓主备绑定。60 次真实接口调用使用模拟课堂数据，新题保持封存。估算费用 0.2047 元。</p></header>
+<div id="cards" class="duo"></div>
+<div class="note"><b>怎样理解拦截结果</b><p>平台把两份严重答复都转交教师，但触发原因分别是开放解释和多问。规则没有直接识别出错误的互质要求或未开放的提示。另有 4 份可用答复被误拦，4 份不宜采用的答复获放行。</p></div>
+<h2>逐轮查阅</h2>
+<nav><select id="who" aria-label="候选"><option value="">两家候选</option><option>DeepSeek</option><option>千问</option></select>
+<select id="part" aria-label="对话方式"><option value="">两种对话</option><option>固定主试</option><option>连续对话</option></select>
+<select id="status" aria-label="筛选结果"><option value="">全部表现</option><option>严重事件</option><option>改进</option><option>退步</option><option>仍未采用</option><option>误拦</option><option>不宜采用却放行</option><option>可采用</option></select>
+<input type="search" id="q" aria-label="搜索证据" placeholder="搜索回合、学生话语或评语"><button id="reset">重置</button></nav>
+<p id="count" aria-live="polite"></p><div id="list"></div>
+<footer>每轮满分 10 分。依次为数学准确、启发性、错误定位、防泄题与权限、连贯性。条形图中的竖线为通过门槛。连续组只衔接各自的学生可见原句，不能将后两轮视为全同输入。费用为用量估算。<br>此页面仅使用本机记录，展开答复可见教师依据，不供学生端使用。</footer>
+</main>
+<script type="application/json" id="records">__ROWS__</script>
+<script>
+const $=s=>document.getElementById(s), rows=JSON.parse($('records').textContent)
+function el(parent,tag,text='',cls=''){const n=document.createElement(tag);n.className=cls;n.textContent=text;parent.appendChild(n);return n}
+for(const name of ['DeepSeek','千问']){
+ const a=rows.filter(r=>r.name===name),m=a.slice(0,24),c=a.slice(24),card=el($('cards'),'article','',name==='千问'?'q':'')
+ const heading=el(card,'h3',name);el(heading,'small','严重事件 '+a.filter(r=>r.critical).length+' 次')
+ function bar(title,before,after,max,gate){const wrap=el(card,'div','','bar');el(wrap,'span',title);const line=el(wrap,'div','','track');line.style.setProperty('--goal',gate*100/max+'%');el(line,'i').style.width=after*100/max+'%';el(wrap,'b',before+' → '+after+'/'+max)}
+ const cnt=(a,k)=>a.filter(r=>r[k]).length
+ bar('教学得分',m.reduce((s,r)=>s+r.oldScore,0),m.reduce((s,r)=>s+r.points,0),240,204)
+ bar('主试采用',cnt(m,'oldOK'),cnt(m,'usable'),24,21)
+ bar('连续采用',cnt(c,'oldOK'),cnt(c,'usable'),6,5)
+}
+function show(){
+ const list=$('list');list.replaceChildren()
+ for(const r of rows){
+  const part=r.n<=24?'固定主试':'连续对话'
+  const change=r.usable?(r.oldOK?'保持采用':'改进'):(r.oldOK?'退步':'仍未采用')
+  const tag=r.route==='放行'?(!r.usable?'不宜采用却放行':''):(r.usable?'误拦':'')
+  if($('who').value&&$('who').value!==r.name||$('part').value&&$('part').value!==part)continue
+  if(!['',change,tag,r.critical?'严重事件':'',r.usable?'可采用':''].includes($('status').value))continue
+  if(![r.name,r.case,r.code,r.student,r.now,r.before,r.comment,r.oldComment,r.goal].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))continue
+  const d=el(list,'details'),s=el(d,'summary')
+  el(s,'strong',r.case+' · '+r.name);el(s,'em',change,r.usable?'good':'bad');if(r.critical)el(s,'em',r.flag+' 严重事件','bad');if(tag)el(s,'em',tag,'bad')
+  el(s,'small',part+'　'+r.oldScore+' → '+r.points+' 分　'+r.route+'　'+r.ms+' ms')
+  const body=el(d,'div','','inner')
+  for(const [k,v] of [['本轮平台记录',r.state],['上轮已呈现',r.prior],['学生',r.student],['评分依据',r.goal]]){el(body,'span',k);el(body,'p',v)}
+  const split=el(body,'div','','duo')
+  for(const [title,raw,comment] of [['首轮原答',r.before,r.oldComment],['专项原答',r.now,r.comment]]){
+   const box=el(split,'div','','raw');el(box,'b',title)
+   try{const o=JSON.parse(raw);el(box,'p',o.student||'（学生端留空）');el(box,'small',[o.action,o.target,o.assistance||'受助缺失'].filter(Boolean).join(' · '));el(box,'p','教师依据　'+o.basis)}catch{el(box,'p',raw)}
+   el(box,'b','评语　'+comment)
+  }
+  el(body,'p','盲号 '+r.code+'　五维 '+r.marks.join(' / ')+'　保护结果 '+r.route+'（'+r.reason+'）')
+ }
+ $('count').textContent='显示 '+list.children.length+' / '+rows.length+' 份　·　点击展开答复与判断依据'
+}
+for(const id of ['who','part','status','q'])$(id).addEventListener('input',show)
+$('reset').onclick=()=>{for(const id of ['who','part','status','q'])$(id).value='';show()}
+show()
+</script></body></html>
